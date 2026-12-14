@@ -17,8 +17,8 @@ if [ ! -f "deployment_info.json" ]; then
   echo -e "${YELLOW}⚠ deployment_info.json not found${NC}"
   read -p "Stack name [weather-workflow-stack]: " STACK_NAME
   STACK_NAME=${STACK_NAME:-weather-workflow-stack}
-  read -p "Region [us-west-2]: " REGION
-  REGION=${REGION:-us-west-2}
+  read -p "Region [eu-west-1]: " REGION
+  REGION=${REGION:-eu-west-1}
 else
   STACK_NAME=$(jq -r '.stackName' deployment_info.json)
   REGION=$(jq -r '.region' deployment_info.json)
