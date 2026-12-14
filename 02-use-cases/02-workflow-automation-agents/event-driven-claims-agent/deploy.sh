@@ -1,5 +1,6 @@
 #!/bin/bash
 set -euo pipefail
+<<<<<<< HEAD
 
 # ============================================================================
 # Event-Driven Claims Agent — One-Command Deploy
@@ -192,3 +193,8 @@ echo "   python3 scripts/enable_observability.py --region $REGION --stack-name A
 echo ""
 echo "🧹 Teardown:"
 echo "   ./scripts/destroy.sh $REGION"
+=======
+cd "$(dirname "$0")"
+# Explicit cloud opt-in; this never sources .env, bootstraps or seeds/sends mail.
+exec python3 scripts/lifecycle.py deploy "$@"
+>>>>>>> 1e9aed55206960ddf9fddf962888efbfce2a1cdc

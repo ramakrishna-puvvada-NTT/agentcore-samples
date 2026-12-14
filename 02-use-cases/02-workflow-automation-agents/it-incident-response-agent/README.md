@@ -1,314 +1,123 @@
-# IT Incident Response Agent on Amazon Bedrock AgentCore
+# IT incident response with Amazon Bedrock AgentCore
 
-An event-driven IT assistant built with the **AgentCore CLI-first** workflow.
-Publish a "ticket" to SNS — an AgentCore Runtime agent picks it up, diagnoses
-the issue using a Knowledge Base and Lambda tools (all behind an AgentCore
-Gateway), records an episode in AgentCore Memory, and writes a resolution
-comment back to the ticket store.
+A synthetic incident arrives through SNS. A container-based Strands agent looks
+up the requester and affected service, consults a runbook and past incidents,
+records a justified change request, stores a resolution, and emits a
+`TicketResolved` event. A later incident can use the earlier session's Memory
+summary to recognize recurrence.
 
-## Overview
+![Architecture](images/high-level-arch.png)
 
-### Use case details
+This advanced example uses **AgentCore CLI 1.2.0**, custom CDK infrastructure,
+Runtime, Gateway, Memory, Identity, observability and four online evaluators.
+It is a **fresh-deployment example**, not a v0 upgrade or legacy-stack adoption
+workflow. Offline tests are not deployment or security acceptance.
 
-| Information           | Details                                                                                                            |
-| --------------------- | ------------------------------------------------------------------------------------------------------------------ |
-| Use case type         | event-driven                                                                                                       |
-| Agent type            | Single agent                                                                                                       |
-| Use case components   | tools (MCP Gateway + Lambda), RAG (Knowledge Base), memory, observability, evaluation, guardrails, policy engine   |
-| Use case vertical     | IT operations / ITSM                                                                                               |
-| Example complexity    | Advanced                                                                                                           |
-| SDK used              | Amazon Bedrock AgentCore SDK, AgentCore CLI, Strands Agents SDK, AWS CDK, boto3                                    |
+## Before you start
 
-## Architecture
+- Use a disposable, explicitly authorized AWS account/region and **synthetic data
+  only**. Model, Memory, Knowledge Base, logging and evaluation calls incur costs.
+- Use Node.js 24 LTS, AWS CLI v2, uv 0.9.28 and CLI 1.2.0 locally; use Python 3.12 and the committed
+  `uv.lock`. The Runtime image must run on **Linux ARM64**. An AMD64 build does
+  not establish that gate.
+- Have an authorized operator review the template, effective IAM and dependency
+  findings. The CDK scaffold retains stack-level cdk-nag waivers; synthesis is
+  not a clean security scan or least-privilege acceptance. Do not force-upgrade
+  dependencies to make an audit green.
+- Have the account owner prepare [Transaction Search](docs/online-evaluation.md).
+  Deployment verifies its actual readiness without changing shared settings by
+  default. The helper disables the CLI's automatic account-setting mutation.
+- Use an account and Region already bootstrapped for CDK at version 6 or newer with its default qualifier (`hnb659fds`). The caller needs `ssm:GetParameter` on `/cdk-bootstrap/hnb659fds/version`. This helper does not bootstrap accounts.
+- The deploy CLI uses a private HOME. For an IAM Identity Center profile, sign in in your normal shell, then export short-lived credentials into a deployment subshell (AWS CLI v2 `aws configure export-credentials --profile PROFILE --format env`). Do not copy the SSO cache or print credentials. Unset `AWS_PROFILE` after exporting. The helper checks the private environment before reserving a stack.
+- Choose a unique project name (1–23 alphanumeric characters, starting with a letter) in
+  `agentcore/agentcore.json`. Configure optional authentication **before** deploy.
+  Never rename a deployed project or discard its state to retry this example.
 
-### Demo
-
-<p align="center">
-  <img src="images/demo.gif" alt="IT Incident Response Agent Demo" width="100%">
-</p>
-
-> The agent receives a ticket, applies guardrails, retrieves memory, connects MCP tools, diagnoses the issue, creates a change request, and resolves the ticket — all streamed in real time. On resubmit, AgentCore Memory detects the recurrence and escalates.
-
-![High-Level Architecture](images/high-level-arch.png)
-
-<details>
-<summary>Mermaid diagram of architecture</summary>
-
-```mermaid
-flowchart TB
-    %% Styling
-    classDef aws fill:#FF9900,color:#fff,stroke:#232F3E
-    classDef agentcore fill:#6366F1,color:#fff,stroke:#4338CA
-    classDef lambda fill:#F59E0B,color:#000,stroke:#D97706
-    classDef data fill:#10B981,color:#fff,stroke:#059669
-    classDef external fill:#EC4899,color:#fff,stroke:#BE185D
-
-    EXT([External System]):::external -->|ticket JSON| SNS{{SNS Topic}}:::aws
-    SNS --> TRG[/Trigger Lambda/]:::lambda
-    TRG -->|async| RT[[AgentCore Runtime]]:::agentcore
-
-    subgraph RUNTIME["Agent Workflow"]
-        direction TB
-        R1[Memory Retrieve]
-        R2[Guardrail]
-        R3[Model Select]
-        R4[MCP Connect]
-        R5[Tool Calls]
-        R6[Resolution]
-        R7[Emit Event]
-        R1 --> R2 --> R3 --> R4 --> R5 --> R6 --> R7
-    end
-
-    RT --> RUNTIME
-
-    subgraph GW["AgentCore Gateway"]
-        direction TB
-        T1[/lookup_user/]:::lambda
-        T2[/get_process_info/]:::lambda
-        T3[/create_change_request/]:::lambda
-        T4[/query_kb/]:::lambda
-    end
-
-    R5 -->|MCP| GW
-
-    T1 --> DDB[(DynamoDB)]:::data
-    T2 --> DDB
-    T3 --> DDB
-    T4 --> KB[(Knowledge Base)]:::data
-
-    R6 --> DDB
-    R7 --> EB{{EventBridge}}:::aws
-
-    R5 -.->|SSE opt-in| JIRA([Atlassian MCP]):::external
-```
-</details>
-
-<details>
-<summary>ASCII diagram (full detail)</summary>
-
-```
-┌────────────────────────────────────────────────────────────────────────────────────────┐
-│                              AWS Account (single stack)                                │
-│                                                                                        │
-│  ┌─────────────┐    ┌───────────────┐     ┌────────────────────────────────────────┐   │
-│  │  External   │    │  SNS Topic    │     │       AgentCore Runtime                │   │
-│  │  System     │───▶│  (ticket or   │     │       (Strands Agent container)        │   │
-│  │  (Jira/PD)  │    │  issue_key)   │     │                                        │   │
-│  └─────────────┘    └──────┬────────┘     │  ┌──────────────────────────────────┐  │   │
-│                            │              │  │  Event arrives:                  │  │   │
-│                            ▼              │  │                                  │  │   │
-│                     ┌──────────────┐      │  │  1. Retrieve Memory (enrich)     │  │   │
-│                     │ Trigger      │      │  │  2. Apply Guardrail (PII filter) │  │   │
-│                     │ Lambda       │────▶ │  │  3. Select model (cost routing)  │  │   │
-│                     │              │      │  │  4. Connect Gateway (MCP)        │  │   │
-│                     │ • validate   │      │  │  5. Connect Jira MCP (opt-in)    │  │   │
-│                     │ • persist    │      │  │  6. Call tools (enrich + reason) │  │   │
-│                     │ • DLQ        │      │  │  7. Write resolution             │  │   │
-│                     └──────────────┘      │  │     (DDB or Jira comment)        │  │   │
-│                                           │  │  8. Emit event (EventBridge)     │  │   │
-│                                           │  │  9. Record memory (episodes)     │  │   │
-│                                           │  └───────────────┬──────────────────┘  │   │
-│                                           └─────────────────┬┼─────────────────────┘   │
-│                                                             ││                         │
-│                                              MCP (Gateway)  ││  SSE (Jira, opt-in)     │
-│  ┌──────────────────────────────────────────────────────────┼┼──────────────────────┐  │
-│  │                    AgentCore Gateway                     │╎                      │  │
-│  │       Auth: AWS_IAM (default) or CUSTOM_JWT (Auth0/OIDC) │╎                      │  │
-│  │       Semantic Search: enabled  │  Policy Engine (Cedar) │╎                      │  │
-│  │                         ▼                                │╎                      │  │
-│  │   ┌─────────────┐ ┌────────────────┐ ┌──────────────────┐│╎┌──────────────┐      │  │
-│  │   │ lookup_user │ │get_process_info│ │create_change_req ││╎│  query_kb    │      │  │
-│  │   │   (Lambda)  │ │   (Lambda)     │ │    (Lambda)      ││╎│  (Lambda)    │      │  │
-│  │   └──────┬──────┘ └──────┬─────────┘ └────────┬─────────┘│╎└──────┬───────┘      │  │
-│  └──────────┼───────────────┼────────────────────┼───────────┘╎──────┼──────────────┘  │
-│             │               │                    │            ╎      │                 │
-│             ▼               ▼                    ▼            ╎      ▼                 │
-│  ┌──────────────────────────────────────────────────────┐    ╎┌───────────────────┐    │
-│  │              DynamoDB Tables                         │    ╎│   Bedrock KB      │    │
-│  │  ┌───────┐  ┌──────────┐  ┌────────┐  ┌──────────┐   │    ╎│   (S3 Vectors,    │    │
-│  │  │ Users │  │Processes │  │Tickets │  │ Changes  │   │    ╎│    optional)      │    │
-│  │  └───────┘  └──────────┘  └────────┘  └──────────┘   │    ╎└───────────────────┘    │
-│  └──────────────────────────────────────────────────────┘    ╎                         │
-│                                                              ╎                         │
-└──────────────────────────────────────────────────────────────╎─────────────────────────┘
-                                                               ╎
-                                                               ▼ SSE (opt-in)
-                                                  ┌──────────────────────────────┐
-                                                  │ Atlassian Remote MCP Server  │
-                                                  │ (mcp.atlassian.com/v1/sse)   │
-                                                  │                              │
-                                                  │  • getIssue                  │
-                                                  │  • addComment                │
-                                                  │  • transitionIssue           │
-                                                  │                              │
-                                                  │  Auth: AgentCore Identity    │
-                                                  │  (USER_FEDERATION / 3LO)     │
-                                                  └──────────────────────────────┘
-```
-
-</details>
-
-**Supporting services** (inside the AWS account, not shown in diagram for clarity):
-
-| Service                            | Role                                                                  |
-| ---------------------------------- | --------------------------------------------------------------------- |
-| **AgentCore Memory**               | SUMMARIZATION strategy — episodic recall across incidents per user    |
-| **EventBridge**                    | Emits `TicketResolved` events for dashboards, audit, notifications    |
-| **Bedrock Guardrail**              | PII anonymization + content/prompt-attack filtering on event payloads |
-| **CloudWatch GenAI Observability** | OTEL traces + logs, Online Eval (4 LLM-as-judge evaluators)           |
-
-**AgentCore Services demonstrated (6):**
-
-| #   | Service              | How it's used                                                                                           |
-| --- | -------------------- | ------------------------------------------------------------------------------------------------------- |
-| 1   | **Runtime**          | Strands agent in container, 8-hour sessions, framework-agnostic                                         |
-| 2   | **Gateway + Policy** | MCP protocol, 4 Lambda targets, Cedar policy engine (LOG_ONLY)                                          |
-| 3   | **Memory**           | SUMMARIZATION strategy — episodic recall across incidents per user                                      |
-| 4   | **Identity**         | AWS_IAM default, CUSTOM_JWT toggle via `@requires_access_token`, Atlassian 3LO (USER_FEDERATION) opt-in |
-| 5   | **Observability**    | OTEL auto-instrumentation → CloudWatch GenAI console                                                    |
-| 6   | **Evaluations**      | 4 built-in LLM-as-judge evaluators (continuous, declarative)                                            |
-
-**Resilience features (10):**
-
-| Feature                 | Implementation                                                         |
-| ----------------------- | ---------------------------------------------------------------------- |
-| Idempotency             | Conditional DDB writes (`attribute_not_exists`)                        |
-| DLQ + Retries           | SQS dead-letter queue on trigger Lambda                                |
-| Bounded autonomy        | Gateway + Policy Engine + per-tool IAM                                 |
-| Guardrails              | Bedrock Guardrail (PII anonymize, content filter, prompt attack block) |
-| Event schema discipline | `REQUIRED_FIELDS` validation in trigger                                |
-| Continuous eval         | Online evaluation (4 LLM-as-judge evaluators) on all traces            |
-| Cost shape              | Haiku for LOW priority, Sonnet for MEDIUM+                             |
-| Latency                 | Async invoke (fire-and-forget at trigger)                              |
-| Emit pattern            | EventBridge `TicketResolved` event for downstream                      |
-| Observability           | Full OTEL tracing + CloudWatch alarms                                  |
-
-## CLI-First Approach
-
-This project demonstrates the **recommended** AgentCore development workflow
-using the CLI (`@aws/agentcore`) for all AgentCore-managed resources.
-
-> **Note**: The commands below show how this project was scaffolded. You do NOT
-> need to run them — the configuration is already committed. They serve as a
-> reference for building your own project from scratch.
+## Prepare locally
 
 ```bash
-# How this project was scaffolded:
+npm install --prefix .tools --no-save --ignore-scripts @aws/agentcore@1.2.0
+export AGENTCORE_CLI="$PWD/.tools/node_modules/.bin/agentcore"
+(cd agentcore/cdk && npm ci --ignore-scripts && npm run build)
+(cd app/ITIncidentAgent && uv sync --python 3.12 --frozen --no-dev)
+app/ITIncidentAgent/.venv/bin/python scripts/package_sdk.py
 
-# Scaffold a new AgentCore project with Strands framework, container-based Runtime, and short-term Memory
-agentcore create --name ITIncidentAgent --framework Strands --build Container --memory shortTerm
-
-# Add long-term Memory with a SUMMARIZATION strategy (rolls each session into a
-# per-requester summary that powers cross-incident recall). The memory name
-# becomes the MEMORY_{NAME}_ID env var the L3 injects into the Runtime —
-# here ITIncidentAgentMemory → MEMORY_ITINCIDENTAGENTMEMORY_ID.
-agentcore add memory --name ITIncidentAgentMemory --strategies SUMMARIZATION --expiry 30
-
-# Add a Gateway (MCP protocol) to expose tools to the agent, secured with IAM auth
-agentcore add gateway --name ITIncidentGateway --authorizer-type AWS_IAM
-
-# Register each Lambda tool as a Gateway target so the agent can call it via MCP
-agentcore add gateway-target --name lookup-user --type lambda-function-arn --tool-schema-file ...
-agentcore add gateway-target --name get-process-info --type lambda-function-arn --tool-schema-file ...
-agentcore add gateway-target --name create-change-request --type lambda-function-arn --tool-schema-file ...
-agentcore add gateway-target --name query-kb --type lambda-function-arn --tool-schema-file ...
-
-# Configure continuous online evaluation (LLM-as-judge) tied to the Runtime's trace output
-agentcore add online-eval --name ITIncidentAgentEval --runtime ITIncidentAgent \
-  --evaluator Builtin.Correctness Builtin.Helpfulness Builtin.ToolSelectionAccuracy Builtin.GoalSuccessRate \
-  --sampling-rate 100
-
-# Add a Policy Engine for bounded autonomy (Cedar policies on tool access)
-agentcore add policy-engine --name ITIncidentPolicyEngine \
-  --description "Cedar policy engine for bounded autonomy" \
-  --attach-to-gateways ITIncidentGateway --attach-mode LOG_ONLY
-
-# Add Cedar policies to the engine
-agentcore add policy --name LogAllToolCalls --engine ITIncidentPolicyEngine \
-  --statement 'permit(principal, action, resource is AgentCore::Gateway);' \
-  --validation-mode IGNORE_ALL_FINDINGS
-
-agentcore add policy --name RequireReasonForChangeRequest --engine ITIncidentPolicyEngine \
-  --statement 'forbid(principal, action, resource is AgentCore::Gateway) when { context has "toolName" && context.toolName == "create-change-request" && !(context has "reason") };' \
-  --validation-mode IGNORE_ALL_FINDINGS
-
-# Enable OpenTelemetry instrumentation:
-# OTEL auto-instrumentation is provided by the Dockerfile CMD
-#   ["opentelemetry-instrument", "python", "-m", "main"]  (Container build)
-# Plus runtimes[].envVars[] in agentcore.json for X-Ray and OTEL exporter configuration
+# Set these to YOUR approved fixture. The project must match agentcore.json.
+PROJECT=YourUniqueIT
+TARGET=demo
+ACCOUNT=111111111111
+REGION=us-west-2
+python scripts/configure_targets.py --target "$TARGET" --account "$ACCOUNT" --region "$REGION"
+BIND=(--project "$PROJECT" --target "$TARGET" --account "$ACCOUNT" --region "$REGION")
 ```
 
-Supplementary infrastructure (DynamoDB, S3, SNS, Lambda tools) is integrated
-into the same CDK stack via `InfraConstruct` — deployed together with a single
-`agentcore deploy`.
+The scripts require those four explicit values; ambient account/region or stack
+name conflicts are rejected. They do not automatically source `.env` files.
+See [configuration and commands](docs/commands-reference.md) for optional flags.
 
-## Prerequisites
+## Deploy and follow an incident
 
-1. **AWS account** with CLI configured (`aws sts get-caller-identity` works).
-2. **Bedrock model access** in your region for:
-   - The agent model (default `us.anthropic.claude-sonnet-4-6`).
-   - If using KB: the embedding model (`amazon.titan-embed-text-v2:0`).
-   See [Bedrock model access](https://docs.aws.amazon.com/bedrock/latest/userguide/model-access.html).
-3. **Node.js 20+** and AgentCore CLI: `npm install -g @aws/agentcore@0.30.0`
-node -e 'process.exit(+process.versions.node.split(".")[0] >= 20 ? 0 : 1)' \
-  || { echo "ERROR: Node.js 20+ required by the AgentCore CLI (found $(node -v))"; exit 1; }
-agentcore --version | grep -q '^0\.' \
-  || { echo "ERROR: these samples need AgentCore CLI v0. Run: npm install -g @aws/agentcore@0.30.0"; exit 1; }
-4. **Python 3.11+** and **uv** ([install](https://docs.astral.sh/uv/getting-started/installation/))
-5. **Docker** (for building the agent container image)
-6. **CDK bootstrapped**: `cdk bootstrap aws://ACCOUNT/REGION`
-
-## Getting Started (Quickstart from a fresh clone)
-
-If you just cloned the repo and want the exact path from zero to a deployed
-agent, run these steps in order:
+Run these commands only after the live prerequisites are approved:
 
 ```bash
-# 1. Configure your account/region
-cp .env.example .env
-#    Edit .env → set CDK_DEFAULT_ACCOUNT to your 12-digit account ID
-
-# 2. Install CDK dependencies
-cd agentcore/cdk && npm install
-cd ../..
-
-# 3. Deploy (sources .env, generates aws-targets.json, runs agentcore deploy)
-./scripts/deploy.sh
+# Explicitly acknowledge content capture needed by the online evaluators.
+# Use only synthetic incidents, profiles, runbooks and (if enabled) Jira issues.
+export IT_SAMPLE_EVALUATION_CONTENT=synthetic-only
+./scripts/deploy.sh "${BIND[@]}"
+./scripts/publish_ticket.sh "${BIND[@]}" --ticket seed-data/sample_ticket.json
+./scripts/show_ticket.sh "${BIND[@]}" --ticket-id INC-20260604-001
 ```
 
-That's it. The deploy script handles:
-- Sourcing `.env` so CDK sees your env vars (`agentcore deploy` alone does NOT)
-- Generating `agentcore/aws-targets.json` from the template (via `envsubst`)
-- Validating `CDK_DEFAULT_ACCOUNT` is set
-- Calling `agentcore deploy -y --target dev`
+The deploy helper first reserves a **new** CloudFormation stack with CreateStack,
+records its StackId, and verifies its identity and owner tags before invoking the
+native CLI. It refuses existing/unproven local or remote state. Failed deployment
+leaves its reservation and ledger for cleanup; it is not a reason to reset state.
 
-<details>
-<summary>Alternative (manual path without the wrapper script)</summary>
+Use a new ticket ID for a new incident; republishing the same ID is a duplicate,
+not the cross-session recurrence demonstration.
+
+The agent emits genuine progress stages. `Resolved` requires nonempty output,
+successful tool results, EventBridge acceptance and a persisted resolution.
+Errors require operator review; a claimed/partially processed incident is not
+silently re-run. [Architecture and failure behavior](docs/ARCHITECTURE.md) explains
+the boundaries, including non-atomic external side effects.
+
+## Verify the scenario
 
 ```bash
-set -a && source .env && set +a
-cp agentcore/aws-targets.json.template agentcore/aws-targets.json
-# Edit aws-targets.json → set account + region, name must be "dev"
-agentcore validate
-agentcore deploy -y --target dev
+./scripts/test-e2e.sh "${BIND[@]}"
 ```
 
-</details>
+The full suite submits LOW/HIGH/CRITICAL synthetic incidents, waits for per-session
+Memory extraction, and requires correlated tool results, cross-session recall
+and all four evaluator outcomes. It retains evidence under `.e2e/` even on
+failure. Missing, old, errored or incomplete results fail. `--quick` and
+`--no-eval` report **full E2E NOT RUN**, not success. Scores still need review.
 
-> **Note on `npm install`:** Running it inside `agentcore/cdk/` can leave an
-> empty `package-lock.json` at the project root (an npm quirk when a parent
-> directory has no `package.json`). It's harmless — delete it if it appears.
+## Optional modes
 
-## Configure
+- **Default:** Runtime and Gateway use IAM. No external IdP is needed.
+- **Gateway JWT M2M:** [configure the IdP, allowed scopes and runtime token request](docs/custom-jwt-auth-upgrade.md).
+  Runtime inbound authentication remains IAM.
+- **Jira USER_FEDERATION:** [external secret, consent and tool approval](docs/authentication-guide.md#jira-user_federation).
+  Configured Jira requires three approved synthetic issue fixtures for E2E
+  (`--jira-events`); it is not silently skipped. No client secret is supplied to
+  synthesis. Secret-only rotation uses the
+  recorded stack's parameter, not an unrestricted redeployment.
+- **Knowledge Base:** created from `kb-docs/` by default. An approved `KB_ID` or
+  explicit `SKIP_KB=true` is possible; the full E2E suite still requires query-kb
+  and cannot certify a skipped feature.
+- **Policy:** both Cedar policies remain **LOG_ONLY**. They do not block actions;
+  qualified action/context matching must be reviewed before any enforcement experiment.
 
-Copy `.env.example` to `.env` and set your AWS account ID. All configuration
-options are documented in that file with inline comments.
+## Clean up
 
 ```bash
-cp .env.example .env
-# Edit .env → set CDK_DEFAULT_ACCOUNT=<your-12-digit-account-id>
+python scripts/lifecycle.py inspect "${BIND[@]}"
+./scripts/destroy.sh "${BIND[@]}" --confirm-stack-id '<full recorded StackId>'
 ```
 
+<<<<<<< HEAD
 The deploy script generates `agentcore/aws-targets.json` automatically from
 your `.env` values (this file is gitignored since it contains your account ID).
 
@@ -1008,3 +817,17 @@ The examples provided in this repository are for experimental and educational
 purposes only. They demonstrate concepts and techniques but are not intended for
 direct use in production environments. Make sure to have Amazon Bedrock Guardrails
 in place to protect against [prompt injection](https://docs.aws.amazon.com/bedrock/latest/userguide/prompt-injection.html).
+=======
+Deletion verifies caller identity, stack tags and full StackId, inventories
+resources, and waits for confirmed deletion. Denial, timeout or failed provider
+cleanup is an error. The ledger and CLI state remain. Inspect retained data,
+Jira ownership records, CLI-managed credentials, logs and images separately;
+**stack deletion is not complete cleanup**. Shared Transaction Search and
+bootstrap resources are retained. [Lifecycle details](docs/cli-v1-migration.md).
+
+## Further reading
+
+[Architecture](docs/ARCHITECTURE.md) · [Design decisions](docs/design-decisions.md) ·
+[Authentication](docs/authentication-guide.md) · [Evaluation](docs/online-evaluation.md) ·
+[Command reference](docs/commands-reference.md) · [CDK](agentcore/cdk/README.md)
+>>>>>>> 1e9aed55206960ddf9fddf962888efbfce2a1cdc

@@ -1,9 +1,8 @@
 #!/usr/bin/env bash
-# Tear down all deployed resources.
-# Usage: ./scripts/destroy.sh
+# Delete only the recorded owned StackId; retain state/ledger on every outcome.
 set -euo pipefail
-
 SCRIPT_DIR="$(cd "$(dirname "$0")" && pwd)"
+<<<<<<< HEAD
 PROJECT_DIR="$(dirname "$SCRIPT_DIR")"
 
 # Load .env if present
@@ -81,3 +80,6 @@ echo ""
 echo "=== Cleanup complete ==="
 echo ""
 echo "To redeploy fresh: agentcore deploy -y --target dev"
+=======
+exec python3 "$SCRIPT_DIR/lifecycle.py" destroy "$@"
+>>>>>>> 1e9aed55206960ddf9fddf962888efbfce2a1cdc

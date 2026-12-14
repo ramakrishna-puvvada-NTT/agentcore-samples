@@ -1,5 +1,6 @@
 #!/bin/bash
 set -euo pipefail
+<<<<<<< HEAD
 
 # ============================================================================
 # Event-Driven Claims Agent — Full Teardown
@@ -35,3 +36,6 @@ echo ""
 
 echo "✅ Teardown complete!"
 echo "   All AWS resources destroyed. Local .env preserved (delete manually if desired)."
+=======
+exec python3 "$(dirname "$0")/lifecycle.py" cleanup "$@"
+>>>>>>> 1e9aed55206960ddf9fddf962888efbfce2a1cdc

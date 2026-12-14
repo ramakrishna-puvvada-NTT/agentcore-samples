@@ -1,18 +1,12 @@
 #!/usr/bin/env python3
-"""
-End-to-end test with intermediate step visibility and timing.
+"""Compatibility entrypoint for the strict, target-bound E2E suite.
 
-Publishes a ticket to SNS, then polls DynamoDB and CloudWatch Logs
-to show the agent's processing steps in real time.
-
-Usage:
-    python scripts/e2e_test.py                    # Use default sample ticket
-    python scripts/e2e_test.py --priority LOW     # Override priority
-    python scripts/e2e_test.py --ticket /path/to/ticket.json
-
-Requires: boto3, AWS credentials configured, stack deployed.
+The old best-effort log-tail demo was not proof of tool execution. It now uses
+scripts/test_e2e.py, requiring explicit project/target/account/region. For live
+stage visibility, the agent still emits structured Runtime SSE stage events.
 """
 
+<<<<<<< HEAD
 import argparse
 import json
 import os
@@ -407,6 +401,9 @@ def main():
     print(f"{'─' * 60}\n")
     return 0 if final_item.get("status", {}).get("S") == "Resolved" else 1
 
+=======
+from test_e2e import main
+>>>>>>> 1e9aed55206960ddf9fddf962888efbfce2a1cdc
 
 if __name__ == "__main__":
-    sys.exit(main())
+    main()

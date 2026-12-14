@@ -1,9 +1,8 @@
 #!/usr/bin/env bash
-# Publish a sample ticket to the SNS topic
-# Usage: ./scripts/publish_ticket.sh [path/to/ticket.json]
+# Publish synthetic input only to a verified deployment (--ticket path optional).
 set -euo pipefail
-
 SCRIPT_DIR="$(cd "$(dirname "$0")" && pwd)"
+<<<<<<< HEAD
 PROJECT_DIR="$(dirname "$SCRIPT_DIR")"
 
 TICKET_FILE="${1:-$PROJECT_DIR/seed-data/sample_ticket.json}"
@@ -39,3 +38,6 @@ aws sns publish \
 echo ""
 echo "✅ Ticket published! Check processing with:"
 echo "  agentcore logs --since 5m"
+=======
+exec python3 "$SCRIPT_DIR/lifecycle.py" publish "$@"
+>>>>>>> 1e9aed55206960ddf9fddf962888efbfce2a1cdc

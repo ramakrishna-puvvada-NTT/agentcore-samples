@@ -1,6 +1,7 @@
 #!/usr/bin/env python3
-"""Remove observability deliveries created by enable_observability.py.
+"""Remove only journaled optional identity deliveries, never regional resources.
 
+<<<<<<< HEAD
 Cleans up TRACES + APPLICATION_LOGS delivery chains (deliveries → sources →
 destinations) and vendedlog log groups for:
   - Gateway
@@ -104,7 +105,15 @@ def main():
         pass
 
     print(f"  ✓ Removed {len(source_names)} delivery sources + destinations + log groups")
+=======
+CFN-owned Runtime/Gateway/Memory deliveries are removed with the stack.
+"""
 
+import sys
+>>>>>>> 1e9aed55206960ddf9fddf962888efbfce2a1cdc
+
+from claims_lifecycle import main
 
 if __name__ == "__main__":
+    sys.argv.insert(1, "disable-identity-tracing")
     main()

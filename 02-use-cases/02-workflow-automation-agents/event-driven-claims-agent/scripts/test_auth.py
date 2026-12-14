@@ -1,4 +1,5 @@
 #!/usr/bin/env python3
+<<<<<<< HEAD
 """Authentication pattern tests for the Claims Agent.
 
 Validates the auth architecture:
@@ -385,7 +386,11 @@ def main():
 
     success = run_tests(args.region, args.test)
     sys.exit(0 if success else 1)
+=======
+"""Separate Runtime IAM negatives and Gateway M2M auth checks; no models/emails."""
+>>>>>>> 1e9aed55206960ddf9fddf962888efbfce2a1cdc
 
+from cloud_checks import main
 
 if __name__ == "__main__":
-    main()
+    main("auth")

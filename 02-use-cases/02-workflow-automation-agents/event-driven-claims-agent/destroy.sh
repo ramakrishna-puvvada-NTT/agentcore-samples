@@ -1,5 +1,6 @@
 #!/bin/bash
 set -euo pipefail
+<<<<<<< HEAD
 
 # ============================================================================
 # Event-Driven Claims Agent — One-Command Teardown
@@ -57,3 +58,7 @@ echo ""
 echo "✅ Done! All Claims Agent resources destroyed in $REGION."
 echo ""
 echo "To redeploy: ./deploy.sh $REGION"
+=======
+cd "$(dirname "$0")"
+exec python3 scripts/lifecycle.py cleanup "$@"
+>>>>>>> 1e9aed55206960ddf9fddf962888efbfce2a1cdc

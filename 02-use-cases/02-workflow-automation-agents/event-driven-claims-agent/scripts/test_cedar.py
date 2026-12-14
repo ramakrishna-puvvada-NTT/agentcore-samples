@@ -1,4 +1,5 @@
 #!/usr/bin/env python3
+<<<<<<< HEAD
 """Focused Cedar policy enforcement tests.
 
 Tests:
@@ -200,7 +201,11 @@ def main():
 
     success = run_tests(args.region)
     sys.exit(0 if success else 1)
+=======
+"""Direct Gateway Cedar checks correlated with DynamoDB effects, not model prose."""
+>>>>>>> 1e9aed55206960ddf9fddf962888efbfce2a1cdc
 
+from cloud_checks import main
 
 if __name__ == "__main__":
-    main()
+    main("cedar")

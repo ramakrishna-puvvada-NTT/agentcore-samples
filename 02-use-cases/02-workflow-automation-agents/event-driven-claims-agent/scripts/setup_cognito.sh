@@ -1,5 +1,6 @@
 #!/bin/bash
 set -euo pipefail
+<<<<<<< HEAD
 
 # ============================================================================
 # Cognito User Pool Setup for Claims Agent Gateway Auth
@@ -147,3 +148,7 @@ echo "   Discovery URL:   $DISCOVERY_URL"
 echo ""
 echo "   Values written to: .env"
 echo "   State saved to:    .cognito-state.json (used by teardown)"
+=======
+# Dedicated fresh pool/provider only. Never reuse a pool by name or store secrets.
+exec python3 "$(dirname "$0")/lifecycle.py" setup "$@"
+>>>>>>> 1e9aed55206960ddf9fddf962888efbfce2a1cdc

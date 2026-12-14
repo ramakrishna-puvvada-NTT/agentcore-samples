@@ -1,22 +1,8 @@
 #!/usr/bin/env python3
-"""Event-Driven Claims Agent — Full Resource Cleanup.
+"""Compatibility entrypoint; no orphan sweeps or state deletion."""
 
-Handles the complete teardown lifecycle:
-1. Delete CloudFormation stack (with DELETE_FAILED auto-recovery)
-2. Delete orphaned AgentCore control-plane resources
-3. Delete Cognito User Pool (if script-created)
-4. Clean local state files
-
-Usage:
-    python3 scripts/cleanup_agentcore.py --region us-east-1 --project-dir .
-"""
-
-import argparse
-import json
-import os
-import shutil
-import subprocess
 import sys
+<<<<<<< HEAD
 import time
 
 import boto3
@@ -308,7 +294,11 @@ def main():
 
     # 4. Local state
     clean_local_state(project_dir)
+=======
+>>>>>>> 1e9aed55206960ddf9fddf962888efbfce2a1cdc
 
+from claims_lifecycle import main
 
 if __name__ == "__main__":
+    sys.argv.insert(1, "cleanup")
     main()

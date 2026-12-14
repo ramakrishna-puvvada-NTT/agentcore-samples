@@ -1,6 +1,6 @@
-"""
-Deploy the WebRTC voice agent to Amazon Bedrock AgentCore Runtime V2.
+"""VPC/WebRTC entrypoint for the shared streaming Runtime V2 workflow."""
 
+<<<<<<< HEAD
 Builds the agent container remotely with CodeBuild (linux/arm64, so no local
 Docker is needed) and creates the agent runtime with platformVersion="V2".
 
@@ -20,11 +20,12 @@ import argparse
 import json
 import logging
 import os
+=======
+>>>>>>> 1e9aed55206960ddf9fddf962888efbfce2a1cdc
 import sys
-import time
-from datetime import datetime, timezone
 from pathlib import Path
 
+<<<<<<< HEAD
 import boto3
 import yaml
 
@@ -361,6 +362,10 @@ agent can reach the KVS TURN servers. See README.md for VPC setup.
     log("  3. Enter the Agent ARN above, then click Connect and speak")
     return 0
 
+=======
+sys.path.insert(0, str(Path(__file__).resolve().parents[1] / "utils"))
+import runtime_v2
+>>>>>>> 1e9aed55206960ddf9fddf962888efbfce2a1cdc
 
 if __name__ == "__main__":
-    sys.exit(main())
+    runtime_v2.main(webrtc=True)

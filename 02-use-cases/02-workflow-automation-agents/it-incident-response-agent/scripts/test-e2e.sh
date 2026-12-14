@@ -1,25 +1,8 @@
 #!/usr/bin/env bash
-# End-to-end integration test suite for the IT Incident Response Agent.
-#
-# Tests multiple ticket types to exercise both model tiers:
-#   - LOW priority  → routed to fast model (Haiku)
-#   - HIGH priority → routed to full model (Sonnet)
-#
-# After all tickets resolve, runs on-demand evaluation against the traces.
-#
-# Usage:
-#   ./scripts/test-e2e.sh              # full suite (3 tickets + eval)
-#   ./scripts/test-e2e.sh --quick      # single ticket, no eval
-#   ./scripts/test-e2e.sh --no-eval    # all tickets, skip evaluation
-#
-# Exit codes:
-#   0 = all tests passed
-#   1 = one or more tests failed
-#
-# Requires: AWS credentials, deployed stack (./scripts/deploy.sh)
+# Full correlated synthetic E2E; explicit project/target/account/region required.
 set -euo pipefail
-
 SCRIPT_DIR="$(cd "$(dirname "$0")" && pwd)"
+<<<<<<< HEAD
 PROJECT_DIR="$(dirname "$SCRIPT_DIR")"
 REGION="${AWS_REGION:-eu-west-1}"
 POLL_INTERVAL=10
@@ -282,3 +265,6 @@ if [[ $FAIL -gt 0 ]]; then
   exit 1
 fi
 exit 0
+=======
+exec python3 "$SCRIPT_DIR/test_e2e.py" "$@"
+>>>>>>> 1e9aed55206960ddf9fddf962888efbfce2a1cdc

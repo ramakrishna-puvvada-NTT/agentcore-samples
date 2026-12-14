@@ -1,6 +1,7 @@
 #!/usr/bin/env python3
-"""Enable full observability (tracing + logs) for AgentCore resources.
+"""Optional exact-ID Runtime/Gateway identity deliveries, with no account changes.
 
+<<<<<<< HEAD
 Enables:
 1. CloudWatch Transaction Search (one-time, per-region)
 2. TRACES + APPLICATION_LOGS delivery for:
@@ -258,7 +259,15 @@ def main():
     print("✅ Full observability enabled!")
     print("   Traces: CloudWatch → Application Signals → Transaction Search (aws/spans)")
     print("   GenAI dashboard: CloudWatch → Application Signals → GenAI Observability")
+=======
+Normal Runtime/Gateway/Memory logs/traces are already CloudFormation-owned.
+"""
 
+import sys
+>>>>>>> 1e9aed55206960ddf9fddf962888efbfce2a1cdc
+
+from claims_lifecycle import main
 
 if __name__ == "__main__":
+    sys.argv.insert(1, "identity-tracing")
     main()

@@ -1,7 +1,7 @@
 #!/usr/bin/env bash
-# Show the resolved state of a ticket from DynamoDB.
-# Usage: ./scripts/show_ticket.sh INC-20260604-001
+# Inspect a synthetic ticket in the verified stack; explicit binding required.
 set -euo pipefail
+<<<<<<< HEAD
 
 TICKET_ID="${1:?Usage: show_ticket.sh <ticket_id>}"
 # Stack is deployed to eu-west-1; override AWS_REGION if it points elsewhere
@@ -29,3 +29,7 @@ aws dynamodb get-item \
   --region "$REGION" \
   --key "{\"ticket_id\":{\"S\":\"$TICKET_ID\"}}" \
   --output json | python3 -m json.tool
+=======
+SCRIPT_DIR="$(cd "$(dirname "$0")" && pwd)"
+exec python3 "$SCRIPT_DIR/lifecycle.py" show "$@"
+>>>>>>> 1e9aed55206960ddf9fddf962888efbfce2a1cdc

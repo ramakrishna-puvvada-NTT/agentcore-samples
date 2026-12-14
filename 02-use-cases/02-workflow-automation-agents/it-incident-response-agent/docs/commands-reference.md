@@ -1,164 +1,104 @@
-# Commands & Operations Reference
+# Command reference
 
-A deep dive on the CLI commands used to **scaffold**, **manage**, **operate**, and
-**troubleshoot** this project.
-
-- For the **architecture** (pattern, data flows, file map), see [ARCHITECTURE.md](ARCHITECTURE.md).
-- For the **quickstart** (deploy + run the demo), see the [README](../README.md).
-
----
-
-## How this project was scaffolded (CLI-first)
-
-This project uses the **recommended** AgentCore development workflow: the CLI
-(`@aws/agentcore`) manages all AgentCore-owned resources, and their configuration
-is committed to `agentcore/agentcore.json`.
-
-> **You do NOT need to run these.** The configuration is already committed. They are
-> a reference for building your own project from scratch.
+Use the [README](../README.md) first. All AWS-facing helpers use the same binding:
 
 ```bash
-# Scaffold a new AgentCore project (Strands framework, container Runtime, short-term Memory)
-agentcore create --name ITIncidentAgent --framework Strands --build Container --memory shortTerm
-
-# Add long-term Memory with a SUMMARIZATION strategy (rolls each session into a
-# per-requester summary that powers cross-incident recall). The memory name becomes
-# the MEMORY_{NAME}_ID env var the L3 injects into the Runtime — here
-# ITIncidentAgentMemory → MEMORY_ITINCIDENTAGENTMEMORY_ID.
-agentcore add memory --name ITIncidentAgentMemory --strategies SUMMARIZATION --expiry 30
-
-# Add a Gateway (MCP protocol) to expose tools to the agent, secured with IAM auth
-agentcore add gateway --name ITIncidentGateway --authorizer-type AWS_IAM
-
-# Register each Lambda tool as a Gateway target so the agent can call it via MCP
-agentcore add gateway-target --name lookup-user --type lambda-function-arn --tool-schema-file ...
-agentcore add gateway-target --name get-process-info --type lambda-function-arn --tool-schema-file ...
-agentcore add gateway-target --name create-change-request --type lambda-function-arn --tool-schema-file ...
-agentcore add gateway-target --name query-kb --type lambda-function-arn --tool-schema-file ...
-
-# Configure continuous online evaluation (LLM-as-judge) tied to the Runtime's trace output
-agentcore add online-eval --name ITIncidentAgentEval --runtime ITIncidentAgent \
-  --evaluator Builtin.Correctness Builtin.Helpfulness Builtin.ToolSelectionAccuracy Builtin.GoalSuccessRate \
-  --sampling-rate 100
-
-# Add a Policy Engine for bounded autonomy (Cedar policies on tool access)
-agentcore add policy-engine --name ITIncidentPolicyEngine \
-  --description "Cedar policy engine for bounded autonomy" \
-  --attach-to-gateways ITIncidentGateway --attach-mode LOG_ONLY
-
-# Add Cedar policies to the engine
-agentcore add policy --name LogAllToolCalls --engine ITIncidentPolicyEngine \
-  --statement 'permit(principal, action, resource is AgentCore::Gateway);' \
-  --validation-mode IGNORE_ALL_FINDINGS
-
-agentcore add policy --name RequireReasonForChangeRequest --engine ITIncidentPolicyEngine \
-  --statement 'forbid(principal, action, resource is AgentCore::Gateway) when { context has "toolName" && context.toolName == "create-change-request" && !(context has "reason") };' \
-  --validation-mode IGNORE_ALL_FINDINGS
+PROJECT=YourUniqueIT  # must equal agentcore/agentcore.json name
+TARGET=demo
+ACCOUNT=111111111111
+REGION=us-west-2
+BIND=(--project "$PROJECT" --target "$TARGET" --account "$ACCOUNT" --region "$REGION")
 ```
 
-OTEL auto-instrumentation is provided by the Dockerfile `CMD`
-(`["opentelemetry-instrument", "python", "-m", "main"]`); the OTEL/X-Ray env vars
-are declared in `agentcore.json` → `runtimes[].envVars[]`.
+No helper infers a default deployed stack or accepts an unrelated `STACK_NAME`.
+They do not source `.env` automatically. The native CLI uses a private
+`.sample-cli-home` with Transaction Search auto-setup and telemetry disabled.
+No credential/state/cache is copied there. Explicit AWS config/credential file
+references and environment credentials are preserved. Home-relative SSO caches
+are not imported: use an approved credential mechanism configured for this
+private context, and keep identity checks enabled.
 
-Supplementary infrastructure (DynamoDB, S3, SNS, Lambda tools, EventBridge,
-Guardrail, KB, alarms) is **not** AgentCore-managed — it lives in the same CDK stack
-via `InfraConstruct` and deploys together with one `agentcore deploy`. See
-[ARCHITECTURE.md → Declarative vs Imperative](ARCHITECTURE.md#declarative-vs-imperative-whats-managed-where).
+`AWS_REGION`, `AWS_DEFAULT_REGION`,
+`CDK_DEFAULT_ACCOUNT` and other ambient target settings must agree, if set.
 
----
-
-## Operating the deployed agent
+## Local preparation and preview
 
 ```bash
-agentcore status                          # deployed resources + key outputs
-agentcore logs --since 5m                  # runtime logs
-agentcore traces list                      # recent traces
-agentcore traces get <trace_id>            # a specific trace
-
-./scripts/publish_ticket.sh                # publish the bundled sample ticket to SNS
-./scripts/publish_ticket.sh /tmp/x.json    # publish a custom ticket
-./scripts/show_ticket.sh INC-20260604-001  # read a ticket's resolution from DDB
-python scripts/evaluate.py                 # online-eval scores (last hour; --hours N, --raw)
-./scripts/destroy.sh                       # tear down all resources
+python scripts/configure_targets.py --target "$TARGET" --account "$ACCOUNT" --region "$REGION"
+(cd agentcore/cdk && npm ci --ignore-scripts && npm run build)
+(cd app/ITIncidentAgent && uv sync --python 3.12 --frozen --no-dev)
+app/ITIncidentAgent/.venv/bin/python scripts/package_sdk.py
+(cd agentcore/cdk && IT_SAMPLE_SYNTH_ONLY=true npm run cdk -- synth --no-lookups --telemetry=false --notices=false)
 ```
 
-Inspect what the agent wrote:
+`package_sdk.py` builds a hash-locked pure-Python boto3/botocore layer for the
+infrastructure handlers; their API shapes do not depend on the managed Lambda
+runtime's bundled SDK. Keep/review an old `.lambda-sdk` artifact before rebuilding.
+
+Preview does not authorize direct deployment of that assembly. Use the fresh
+entrypoint, which creates and verifies its reservation first. For optional JWT,
+configure credentials before the first deployment; credential-dependent preview
+may need the recorded credential references that CLI pre-deploy supplies.
+
+## Authorized live operations
 
 ```bash
-aws dynamodb scan --table-name <ChangeRequestsTable> --region $AWS_REGION   # change requests
-aws bedrock-agentcore list-events --memory-id <MemoryId> \
-  --actor-id U-1003 --region $AWS_REGION                                    # memory episodes
+IT_SAMPLE_EVALUATION_CONTENT=synthetic-only ./scripts/deploy.sh "${BIND[@]}"
+./scripts/publish_ticket.sh "${BIND[@]}" --ticket seed-data/sample_ticket.json
+./scripts/show_ticket.sh "${BIND[@]}" --ticket-id INC-20260604-001
+./scripts/test-e2e.sh "${BIND[@]}"
+python scripts/evaluate.py "${BIND[@]}" --hours 1 --summary
+python scripts/lifecycle.py inspect "${BIND[@]}"
+./scripts/destroy.sh "${BIND[@]}" --confirm-stack-id '<recorded full StackId>'
 ```
 
----
+`evaluate.py` reads online results from the owned evaluation configuration's
+actual output log group. It does not perform on-demand scoring and takes no
+positional trace ID. Only the full E2E suite checks current-run correlation and
+completeness. `scripts/e2e_test.py` is a compatibility entrypoint to that suite,
+not the former best-effort/latest-log demo.
 
-## Managing AgentCore resources
-
-### Memory
-
-Memory is declared in `agentcore/agentcore.json` under `memories[]`:
-
-```json
-"memories": [{
-  "name": "ITIncidentAgentMemory",
-  "eventExpiryDuration": 30,
-  "strategies": [
-    { "type": "SUMMARIZATION", "name": "summary_strategy", "namespaces": ["incidents/{actorId}/{sessionId}"] }
-  ]
-}]
-```
-
-To (re)create it via the CLI instead of editing JSON by hand:
+After verifying the binding with `lifecycle.py inspect`, native read-only CLI
+commands can help inspect a fixture (they are not stronger ownership checks):
 
 ```bash
-agentcore add memory --name ITIncidentAgentMemory --strategies SUMMARIZATION --expiry 30
-agentcore validate
-agentcore deploy -y --target dev
+"$AGENTCORE_CLI" status --target "$TARGET"
+"$AGENTCORE_CLI" logs runtime --name ITIncidentAgent --target "$TARGET"
+"$AGENTCORE_CLI" traces runtime list --name ITIncidentAgent --target "$TARGET"
 ```
 
-| Flag | Value / meaning |
-| ---- | --------------- |
-| `--name` | `ITIncidentAgentMemory` — becomes the `MEMORY_{NAME}_ID` env var the L3 injects into the Runtime (`MEMORY_ITINCIDENTAGENTMEMORY_ID`), which `config.py` reads as `MEMORY_ID`. |
-| `--strategies` | `SUMMARIZATION` — rolls each session into a per-requester summary. Comma-separate to add more (e.g. `SEMANTIC,SUMMARIZATION`). |
-| `--expiry` | Event expiry in days (default 30, min 7, max 365). |
+## Deploy-time options
 
-> **SUMMARIZATION requires `{sessionId}`:** a `SUMMARIZATION` strategy's `namespaces`
-> **must** include the `{sessionId}` placeholder, or `CreateMemory` fails validation.
-> This project uses `incidents/{actorId}/{sessionId}`.
+Export only options you have reviewed; see `.env.example` for names.
 
-> **Namespace alignment:** `memory/enrichment.py` retrieves with the prefix
-> `incidents/{requester_id}` (i.e. `incidents/{actorId}`). Because `retrieve_memories`
-> does **prefix** matching, the session-scoped namespace
-> `incidents/{actorId}/{sessionId}` is fully matched by that prefix — so retrieval
-> returns all of a requester's session summaries. If you change the strategy's
-> `namespaces`, keep the `incidents/{actorId}/...` prefix (or update
-> `retrieve_past_incidents()` to match), or retrieval returns nothing.
+| Option | Behavior |
+| --- | --- |
+| `KB_ID` | Use an approved existing Knowledge Base; its lifecycle is external |
+| `SKIP_KB=true` | Omit only query-kb/created KB; full E2E cannot pass this omission |
+| `DESTROY_ON_DELETE=false` | Retain sample data; review the resource ledger separately |
+| `IT_SAMPLE_EVALUATION_CONTENT=synthetic-only` | Explicitly enable content capture for synthetic evaluation |
+| `TXN_SEARCH_ALLOW_MUTATION=true` | Exceptional account-owner-approved mode; not the default |
+| `TXN_SEARCH_ACCOUNT_OWNER_APPROVAL=ACCOUNT/REGION` | Required exact acknowledgment for that mutation mode |
+| `TXN_SEARCH_INDEXING_PERCENTAGE` | Desired and actual percentage must both be observed; default 100 |
+| `JIRA_OAUTH_CLIENT_ID`, `JIRA_OAUTH_SECRET_ARN`, `JIRA_OAUTH_SECRET_VERSION_ID` | Optional external Jira credential configuration |
+| `JIRA_ALLOWED_TOOLS` | Reviewed, space-separated actual Jira MCP names with issue-key schemas |
 
-> **Disable / no-op:** if `memories[]` is empty (and no `MEMORY_ID` is set), the
-> Memory code degrades gracefully to a no-op — tickets are still resolved, just
-> without cross-incident recall. Remove it with
-> `agentcore remove memory --name ITIncidentAgentMemory`.
+Model choices live in `agentcore.json` runtime envVars. Configure Gateway JWT with
+the [local generator](custom-jwt-auth-upgrade.md), not just one environment toggle.
+A conflicting runtime scope/allowedScopes configuration fails synthesis.
 
-**Local dev:** Memory is not available during `agentcore dev`. To test against the
-deployed Memory resource, set `MEMORY_ID=<deployed-id>` in `agentcore/.env.local`
-(get the ID from `agentcore status` or the `MemoryId` stack output).
+## Offline tests
 
-### Knowledge Base
-
-The KB is **auto-created** by default using S3 Vectors (fully managed, zero
-prerequisites). The deploy creates a Bedrock Knowledge Base with
-`amazon.titan-embed-text-v2:0` embeddings, an S3 data source pointing at `kb-docs/`,
-and the `query-kb` Gateway tool. **Ingestion runs automatically on deploy** (the
-seeder custom resource calls `start_ingestion_job` once the KB + data source exist).
-
-Re-index manually (e.g. after editing `kb-docs/` without a redeploy):
+Use the locked application Python environment; these tests use real SDK stubs,
+not real credentials or inference. Run in an isolated network namespace with
+private HOME/config and dummy AWS environment when validating untrusted inputs.
 
 ```bash
-agentcore status   # get KB_ID + DataSourceId from outputs
-aws bedrock-agent start-ingestion-job \
-  --knowledge-base-id <KB_ID> --data-source-id <DataSourceId> --region $AWS_REGION
+(cd agentcore/cdk && npm run build && npm test -- --runInBand)
+app/ITIncidentAgent/.venv/bin/python -m unittest discover -s scripts -p 'test_*.py' -v
 ```
 
+<<<<<<< HEAD
 - **Use a pre-existing KB:** set `KB_ID=<your-kb-id>` in `.env` before deploying.
   Auto-ingestion only applies to the stack-created KB; manage ingestion yourself for
   a reused KB.
@@ -269,3 +209,8 @@ agentcore deploy -y --target dev   # deploys empty state, tears down CloudFormat
 | **Gateway `authorizerType`** | `agentcore.json` declares `AWS_IAM`, but CDK can override to `CUSTOM_JWT` via env var at deploy time. Agent code handles both modes dynamically. |
 | **`query-kb` target** | Always present in `agentcore.json` but gracefully removed by CDK `patchMcpSpecArns()` when no KB is available (`SKIP_KB=true` or no `KB_ID`). |
 | **Jira MCP transport** | Uses SSE (`sse_client`) while the Gateway uses streamable HTTP (`streamablehttp_client`) — intentional, since Atlassian's server uses the SSE protocol. |
+=======
+Package/image builds and tests do not establish cloud readiness. Native ARM64
+image build/startup, live auth negatives and independently reviewed cloud
+verification remain separate gates.
+>>>>>>> 1e9aed55206960ddf9fddf962888efbfce2a1cdc

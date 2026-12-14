@@ -1,15 +1,8 @@
 #!/usr/bin/env bash
-# Deploy the full IT Incident Response Agent
-# Usage: ./scripts/deploy.sh
-#
-# Single-command deployment — `agentcore deploy` handles everything:
-#   - Builds the agent container (Docker → ECR)
-#   - Creates DynamoDB tables, S3 buckets, Lambda tools, SNS trigger (InfraConstruct)
-#   - Creates AgentCore Runtime, Gateway, Memory (AgentCoreApplication + AgentCoreMcp)
-#   - Wires Lambda ARNs into Gateway targets automatically
+# Fresh-only deployment. Explicit --project --target --account --region required.
 set -euo pipefail
-
 SCRIPT_DIR="$(cd "$(dirname "$0")" && pwd)"
+<<<<<<< HEAD
 PROJECT_DIR="$(dirname "$SCRIPT_DIR")"
 
 echo "=== IT Incident Response Agent — Deployment ==="
@@ -59,3 +52,6 @@ echo "  Check status:        agentcore status"
 echo "  View logs:           agentcore logs"
 echo "  Test locally:        agentcore dev"
 echo "  Submit test ticket:  ./scripts/publish_ticket.sh"
+=======
+exec python3 "$SCRIPT_DIR/lifecycle.py" deploy "$@"
+>>>>>>> 1e9aed55206960ddf9fddf962888efbfce2a1cdc
