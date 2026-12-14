@@ -70,7 +70,7 @@ def main() -> None:
     ap = argparse.ArgumentParser()
     ap.add_argument("question")
     ap.add_argument("--user", required=True, help="the user_id to authenticate AS (signed into the token)")
-    ap.add_argument("--region", default="us-west-2")
+    ap.add_argument("--region", default="eu-west-1")
     ap.add_argument("--stack", default="AgentCore-ReceiptsAgent-dev")
     args = ap.parse_args()
     print(ask(args.question, args.user, args.region, args.stack))

@@ -159,7 +159,7 @@ class M2MProviderConfigTests(unittest.TestCase):
 
     TENANT = "11111111-2222-3333-4444-555555555555"
     CLIENT = "66666666-7777-8888-9999-aaaaaaaaaaaa"
-    KMS_ARN = "arn:aws:kms:us-west-2:111122223333:key/abc-123"
+    KMS_ARN = "arn:aws:kms:eu-west-1:111122223333:key/abc-123"
     X5T = "testthumbprintxxxxxxxxxxxxxxxxxxxxxxxxxxxxx"
 
     @classmethod
@@ -221,7 +221,7 @@ class OBOProviderConfigTests(unittest.TestCase):
 
     TENANT = "11111111-2222-3333-4444-555555555555"
     CLIENT = "66666666-7777-8888-9999-aaaaaaaaaaaa"
-    KMS_ARN = "arn:aws:kms:us-west-2:111122223333:key/abc-123"
+    KMS_ARN = "arn:aws:kms:eu-west-1:111122223333:key/abc-123"
     X5T = "testthumbprintxxxxxxxxxxxxxxxxxxxxxxxxxxxxx"
 
     @classmethod
@@ -265,7 +265,7 @@ class ClientProviderConfigTests(unittest.TestCase):
 
     TENANT = "11111111-2222-3333-4444-555555555555"
     WEB_CLIENT = "bbbbbbbb-1111-1111-1111-111111111111"
-    KMS_ARN = "arn:aws:kms:us-west-2:111122223333:key/abc-123"
+    KMS_ARN = "arn:aws:kms:eu-west-1:111122223333:key/abc-123"
     X5T = "testthumbprintxxxxxxxxxxxxxxxxxxxxxxxxxxxxx"
 
     @classmethod

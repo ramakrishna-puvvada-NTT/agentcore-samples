@@ -38,7 +38,7 @@ VPC Lattice's managed Resource Gateway uses your VPC's DNS resolver to look up t
 Set your ACM certificate ARN and the private FQDN it covers:
 
 ```bash
-export CERT_ARN="arn:aws:acm:us-west-2:123456789012:certificate/your-cert-id"
+export CERT_ARN="arn:aws:acm:eu-west-1:123456789012:certificate/your-cert-id"
 export DOMAIN="internal.yourcompany.com"
 
 echo "Cert ARN: $CERT_ARN"

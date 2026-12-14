@@ -57,10 +57,10 @@ A comprehensive implementation of the [Agent-to-Agent (A2A)](https://a2a-protoco
 2. **AWS CLI**: Install and configure AWS CLI with your credentials
    - [Install AWS CLI](https://docs.aws.amazon.com/cli/latest/userguide/getting-started-install.html)
    - [Configure AWS CLI](https://docs.aws.amazon.com/cli/latest/userguide/cli-configure-quickstart.html)
-   - **Important**: Set your region to `us-west-2`
+   - **Important**: Set your region to `eu-west-1`
 
    ```bash
-   aws configure set region us-west-2
+   aws configure set region eu-west-1
    ```
 
 3. **Python 3.8+**: Required to run the deployment scripts
@@ -78,9 +78,9 @@ A comprehensive implementation of the [Agent-to-Agent (A2A)](https://a2a-protoco
 
    | Region Code   | Region Name          | Status      |
    |---------------|----------------------|-------------|
-   | `us-west-2`   | US West (Oregon)     | ✅ Supported |
+   | `eu-west-1`   | US West (Oregon)     | ✅ Supported |
 
-It is important to note that this sample is restricted to us-west-2 region, however Amazon Bedrock AgentCore Runtime supports A2A protocol in various other regions as well. Please find the supported regions [here](https://docs.aws.amazon.com/bedrock-agentcore/latest/devguide/agentcore-regions.html). 
+It is important to note that this sample is restricted to eu-west-1 region, however Amazon Bedrock AgentCore Runtime supports A2A protocol in various other regions as well. Please find the supported regions [here](https://docs.aws.amazon.com/bedrock-agentcore/latest/devguide/agentcore-regions.html). 
 
 ## Quick Start Deployment
 
@@ -99,7 +99,7 @@ The deployment script will:
 
 1. ✅ Verify AWS CLI is installed and configured
 2. ✅ Check AWS credentials are valid
-3. ✅ Confirm region is set to `us-west-2`
+3. ✅ Confirm region is set to `eu-west-1`
 4. ✅ Interactively collect all required parameters
 5. ✅ Generate unique S3 bucket names
 6. ✅ Save configuration to `.a2a.config`

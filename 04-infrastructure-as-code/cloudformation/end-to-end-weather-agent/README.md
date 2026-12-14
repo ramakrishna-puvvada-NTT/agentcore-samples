@@ -130,17 +130,17 @@ aws cloudformation create-stack \
   --stack-name weather-agent-demo \
   --template-body file://end-to-end-weather-agent.yaml \
   --capabilities CAPABILITY_NAMED_IAM \
-  --region us-west-2
+  --region eu-west-1
 
 # Wait for stack creation
 aws cloudformation wait stack-create-complete \
   --stack-name weather-agent-demo \
-  --region us-west-2
+  --region eu-west-1
 
 # Get all outputs
 aws cloudformation describe-stacks \
   --stack-name weather-agent-demo \
-  --region us-west-2 \
+  --region eu-west-1 \
   --query 'Stacks[0].Outputs'
 ```
 
@@ -171,19 +171,19 @@ aws cloudformation describe-stacks \
 # Get the Runtime ID from stack outputs and construct ARN
 RUNTIME_ID=$(aws cloudformation describe-stacks \
   --stack-name weather-agent-demo \
-  --region us-west-2 \
+  --region eu-west-1 \
   --query 'Stacks[0].Outputs[?OutputKey==`AgentRuntimeId`].OutputValue' \
   --output text)
 
 # Get account ID and construct the ARN
 ACCOUNT_ID=$(aws sts get-caller-identity --query Account --output text)
-REGION="us-west-2"
+REGION="eu-west-1"
 RUNTIME_ARN="arn:aws:bedrock-agentcore:${REGION}:${ACCOUNT_ID}:runtime/${RUNTIME_ID}"
 
 # Get the S3 bucket name
 BUCKET_NAME=$(aws cloudformation describe-stacks \
   --stack-name weather-agent-demo \
-  --region us-west-2 \
+  --region eu-west-1 \
   --query 'Stacks[0].Outputs[?OutputKey==`ResultsBucket`].OutputValue' \
   --output text)
 
@@ -195,7 +195,7 @@ aws bedrock-agentcore invoke-agent-runtime \
   --agent-runtime-arn $RUNTIME_ARN \
   --qualifier DEFAULT \
   --payload $PAYLOAD \
-  --region us-west-2 \
+  --region eu-west-1 \
   response.json
 
 # View the immediate response
@@ -324,15 +324,15 @@ Before deletion, verify the account, Region and stack ID against your creation r
 # Step 1: Identify the versioned results bucket owned by this stack
 BUCKET_NAME=$(aws cloudformation describe-stacks \
   --stack-name weather-agent-demo \
-  --region us-west-2 \
+  --region eu-west-1 \
   --query 'Stacks[0].Outputs[?OutputKey==`ResultsBucket`].OutputValue' \
   --output text)
 
 # Review versions and delete markers. Use S3's Empty action only after verifying
 # this is the dedicated stack bucket and nothing in it needs to be retained.
-aws s3api list-object-versions --bucket "$BUCKET_NAME" --region us-west-2
+aws s3api list-object-versions --bucket "$BUCKET_NAME" --region eu-west-1
 # For each reviewed results.md version or delete marker that belongs to this run:
-# aws s3api delete-object --bucket "$BUCKET_NAME" --key results.md --version-id "$VERSION_ID" --region us-west-2
+# aws s3api delete-object --bucket "$BUCKET_NAME" --key results.md --version-id "$VERSION_ID" --region eu-west-1
 # List again and verify both Versions and DeleteMarkers are empty before stack deletion.
 # Stop if other keys remain; do not delete unrelated objects.
 
@@ -340,31 +340,31 @@ aws s3api list-object-versions --bucket "$BUCKET_NAME" --region us-west-2
 # Get the Browser ID
 BROWSER_ID=$(aws cloudformation describe-stacks \
   --stack-name weather-agent-demo \
-  --region us-west-2 \
+  --region eu-west-1 \
   --query 'Stacks[0].Outputs[?OutputKey==`BrowserId`].OutputValue' \
   --output text)
 
 # List active sessions
 aws bedrock-agentcore list-browser-sessions \
   --browser-identifier "$BROWSER_ID" \
-  --region us-west-2
+  --region eu-west-1
 
 # Terminate each active session (replace SESSION_ID with actual session ID from list command)
 # Repeat this command for each active session
 aws bedrock-agentcore stop-browser-session \
   --browser-identifier "$BROWSER_ID" \
   --session-id SESSION_ID \
-  --region us-west-2
+  --region eu-west-1
 
 # Step 3: Delete the stack
 aws cloudformation delete-stack \
   --stack-name weather-agent-demo \
-  --region us-west-2
+  --region eu-west-1
 
 # Wait for deletion to complete
 aws cloudformation wait stack-delete-complete \
   --stack-name weather-agent-demo \
-  --region us-west-2
+  --region eu-west-1
 ```
 
 **Important**: Browser sessions are automatically created when the agent uses the browser tool. Always terminate active sessions before deleting the stack to avoid deletion failures.

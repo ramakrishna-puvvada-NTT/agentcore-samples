@@ -6,7 +6,7 @@
 set -e
 
 # Default values
-AWS_REGION="${1:-us-west-2}"
+AWS_REGION="${1:-eu-west-1}"
 
 echo "Setting up .env file..."
 echo "AWS Region: $AWS_REGION"

@@ -16,7 +16,7 @@ sys.path.insert(0, os.path.abspath(os.path.join(os.path.dirname(__file__), "..")
 from migration_common import preflight
 
 SOURCE = {"accountId": "111122223333", "region": "us-east-1", "registryId": "src-1"}
-TARGET = {"accountId": "111122223333", "region": "us-west-2", "registryId": "tgt-1"}
+TARGET = {"accountId": "111122223333", "region": "eu-west-1", "registryId": "tgt-1"}
 
 
 def mapping(mapping_id="map-a", source=None, target=None):
@@ -152,11 +152,11 @@ class MappingShapeChecks(unittest.TestCase):
     def test_cross_region_mapping_warns(self):
         # Record content is copied verbatim, so a region-bound ARN inside a credential provider
         # would still point at the source region. Allowed, but the operator should know.
-        results = preflight.check_mapping_shapes([mapping()])  # us-east-1 -> us-west-2
+        results = preflight.check_mapping_shapes([mapping()])  # us-east-1 -> eu-west-1
         self.assertEqual(statuses(results, "map-a.crossRegion"), [preflight.WARN])
         warning = next(r for r in results if r.name.endswith("crossRegion"))
         self.assertIn("us-east-1", warning.detail)
-        self.assertIn("us-west-2", warning.detail)
+        self.assertIn("eu-west-1", warning.detail)
         self.assertIn("credential provider", warning.remedy)
 
     def test_same_region_mapping_does_not_warn(self):

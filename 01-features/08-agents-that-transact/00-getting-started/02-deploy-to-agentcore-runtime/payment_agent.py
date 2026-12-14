@@ -41,7 +41,7 @@ load_dotenv(os.path.join(os.path.dirname(__file__), "..", ".env"), override=True
 app = BedrockAgentCoreApp()
 
 # Only non-payment config comes from env — model and region
-REGION = os.environ.get("AWS_REGION", "us-west-2")
+REGION = os.environ.get("AWS_REGION", "eu-west-1")
 MODEL_ID = os.environ.get("MODEL_ID", "us.anthropic.claude-sonnet-4-6")
 
 SYSTEM_PROMPT = """You are a helpful research assistant with the ability to access paid APIs.

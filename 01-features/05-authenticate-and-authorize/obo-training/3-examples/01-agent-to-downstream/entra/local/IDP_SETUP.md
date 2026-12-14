@@ -87,7 +87,7 @@ The credential provider you'll create in step 01 will print a callback URL. Come
 | `AGENT_CLIENT_SECRET` | Secret value (not ID) |
 | `AGENT_SCOPE` | `api://<agent-client-id>/access_as_user` |
 | `GRAPH_SCOPE` | `https://graph.microsoft.com/User.Read` |
-| `AWS_REGION` | Your AgentCore region, e.g. `us-west-2` |
+| `AWS_REGION` | Your AgentCore region, e.g. `eu-west-1` |
 | `USER_ALIAS` | A short identifier for the test user, e.g. `demo-user` |
 | `WORKLOAD_NAME` | A name for the workload identity, e.g. `obo-usecase1-entra` |
 | `CLIENT_PROVIDER_NAME` | Credential provider name for the frontend/3LO, e.g. `obo-uc1-entra-client` |

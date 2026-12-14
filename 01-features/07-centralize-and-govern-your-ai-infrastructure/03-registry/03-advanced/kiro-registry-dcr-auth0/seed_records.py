@@ -35,7 +35,7 @@ load_dotenv(Path(__file__).parent / ".env")
 logging.basicConfig(level=logging.INFO, format="%(asctime)s %(levelname)s %(message)s")
 logger = logging.getLogger(__name__)
 
-REGION = os.getenv("AWS_REGION", "us-west-2")
+REGION = os.getenv("AWS_REGION", "eu-west-1")
 ACCOUNT_ID = os.getenv("AWS_ACCOUNT_ID")
 AUTH0_DOMAIN = os.getenv("AUTH0_DOMAIN")
 AUDIENCE = os.getenv("AUTH0_AUDIENCE")

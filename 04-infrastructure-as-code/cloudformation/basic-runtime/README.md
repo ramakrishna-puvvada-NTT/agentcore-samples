@@ -105,17 +105,17 @@ aws cloudformation create-stack \
   --stack-name basic-agent-demo \
   --template-body file://template.yaml \
   --capabilities CAPABILITY_NAMED_IAM \
-  --region us-west-2
+  --region eu-west-1
 
 # Wait for stack creation
 aws cloudformation wait stack-create-complete \
   --stack-name basic-agent-demo \
-  --region us-west-2
+  --region eu-west-1
 
 # Get the Runtime ID
 aws cloudformation describe-stacks \
   --stack-name basic-agent-demo \
-  --region us-west-2 \
+  --region eu-west-1 \
   --query 'Stacks[0].Outputs[?OutputKey==`AgentRuntimeId`].OutputValue' \
   --output text
 ```
@@ -146,13 +146,13 @@ aws cloudformation describe-stacks \
 # Get the Runtime ID from stack outputs
 RUNTIME_ID=$(aws cloudformation describe-stacks \
   --stack-name basic-agent-demo \
-  --region us-west-2 \
+  --region eu-west-1 \
   --query 'Stacks[0].Outputs[?OutputKey==`AgentRuntimeId`].OutputValue' \
   --output text)
 
 # Get account ID and construct the ARN
 ACCOUNT_ID=$(aws sts get-caller-identity --query Account --output text)
-REGION="us-west-2"
+REGION="eu-west-1"
 RUNTIME_ARN="arn:aws:bedrock-agentcore:${REGION}:${ACCOUNT_ID}:runtime/${RUNTIME_ID}"
 
 # Prepare the payload (base64 encoded, note the -n flag to avoid newlines)
@@ -163,7 +163,7 @@ aws bedrock-agentcore invoke-agent-runtime \
   --agent-runtime-arn $RUNTIME_ARN \
   --qualifier DEFAULT \
   --payload $PAYLOAD \
-  --region us-west-2 \
+  --region eu-west-1 \
   response.json
 
 # View the response
@@ -233,12 +233,12 @@ chmod +x cleanup.sh
 ```bash
 aws cloudformation delete-stack \
   --stack-name basic-agent-demo \
-  --region us-west-2
+  --region eu-west-1
 
 # Wait for deletion to complete
 aws cloudformation wait stack-delete-complete \
   --stack-name basic-agent-demo \
-  --region us-west-2
+  --region eu-west-1
 ```
 
 ### Using AWS Console

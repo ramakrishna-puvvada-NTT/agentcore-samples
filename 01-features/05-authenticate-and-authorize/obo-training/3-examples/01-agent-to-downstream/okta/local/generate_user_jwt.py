@@ -43,7 +43,7 @@ def decode_claims(token: str) -> dict:
 
 def main() -> None:
     load_dotenv()
-    region = os.environ.get("AWS_REGION", "us-west-2")
+    region = os.environ.get("AWS_REGION", "eu-west-1")
     workload_name = must_env("WORKLOAD_NAME")
     client_provider_name = must_env("CLIENT_PROVIDER_NAME")
     upstream_scope = must_env("UPSTREAM_SCOPE")

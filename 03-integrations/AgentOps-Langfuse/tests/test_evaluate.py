@@ -10,7 +10,7 @@ from langfuse import Langfuse
 from opentelemetry.sdk.trace import TracerProvider
 from opentelemetry.sdk.trace.export.in_memory_span_exporter import InMemorySpanExporter
 
-ARN = "arn:aws:bedrock-agentcore:us-west-2:111111111111:runtime/docagent-0123456789"
+ARN = "arn:aws:bedrock-agentcore:eu-west-1:111111111111:runtime/docagent-0123456789"
 ITEM = {
     "input": {"question": "Where are the docs?"},
     "expected_output": {"response_facts": ["example docs", "not present"]},
@@ -54,7 +54,7 @@ class EvaluationTests(unittest.TestCase):
 
     def test_cli_uses_real_runtime_client(self):
         runtime = boto3.client(
-            "bedrock-agentcore", region_name="us-west-2", aws_access_key_id="fixture", aws_secret_access_key="fixture"
+            "bedrock-agentcore", region_name="eu-west-1", aws_access_key_id="fixture", aws_secret_access_key="fixture"
         )
         sts = Mock()
         sts.get_caller_identity.return_value = {"Account": "111111111111"}
@@ -104,7 +104,7 @@ class EvaluationTests(unittest.TestCase):
                 experiment(Mock(), Mock(), ARN, items)
 
     def test_destinations_and_references(self):
-        self.assertEqual(runtime_region(ARN, "111111111111"), "us-west-2")
+        self.assertEqual(runtime_region(ARN, "111111111111"), "eu-west-1")
         with self.assertRaises(ValueError):
             runtime_region(ARN, "222222222222")
         for url in ["http://example.org", "https://user:pass@example.org", "https://example.org?token=fixture"]:

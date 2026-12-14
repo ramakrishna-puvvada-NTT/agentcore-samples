@@ -114,7 +114,7 @@ boto3.client("bedrock-agentcore-control").create_agent_runtime(
 ## Prerequisites
 
 - An AWS account with Amazon Bedrock AgentCore Runtime in a Region that offers the X86_64 architecture
-  (`us-west-2` by default; set `AWS_REGION` for another), and access to the model in `infra/config.py`
+  (`eu-west-1` by default; set `AWS_REGION` for another), and access to the model in `infra/config.py`
   (`MODEL_ID`, Claude Opus 5.5 through its `us.` cross-region inference profile; override with `MODEL_ID`).
 - Python 3.10+ and Docker with `buildx`. On Apple silicon, Docker builds the `linux/amd64` image and the
   x86-only tool through emulation, which is slower but works.

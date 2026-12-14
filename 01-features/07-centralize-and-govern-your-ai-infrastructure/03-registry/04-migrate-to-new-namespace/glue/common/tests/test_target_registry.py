@@ -119,7 +119,7 @@ class DeriveCreateRegistryInputs(unittest.TestCase):
     def test_the_payload_is_derived_from_the_source_registry(self):
         _FakePreviewClient.registries = {"reg-a": self._preview_registry()}
         entries = target_registry.derive_create_registry_inputs(
-            SETTINGS, [_mapping("a", source_region="us-east-1", target_region="us-west-2")]
+            SETTINGS, [_mapping("a", source_region="us-east-1", target_region="eu-west-1")]
         )
         self.assertEqual(len(entries), 1)
         entry = entries[0]

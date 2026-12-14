@@ -10,7 +10,7 @@ An event-driven insurance claims processing system built on **Amazon Bedrock Age
 | ⏱️ **Time to deploy** | ~20-30 minutes (first time, with prerequisites met) |
 | 💰 **Running cost** | ~$3-5/day (Fargate + DynamoDB on-demand + Lambda). Tear down when not testing. |
 | 🏗️ **Resources created** | ~76 (via single CloudFormation stack) |
-| 🧹 **Teardown** | `./scripts/destroy.sh us-west-2` removes everything (stack + Cognito + state) |
+| 🧹 **Teardown** | `./scripts/destroy.sh eu-west-1` removes everything (stack + Cognito + state) |
 
 ## What You'll Learn
 
@@ -60,7 +60,7 @@ See [docs/ARCHITECTURE.md](./docs/ARCHITECTURE.md) for full component diagrams, 
 
 ```bash
 cd event-driven-claims-agent
-./deploy.sh us-west-2
+./deploy.sh eu-west-1
 ```
 
 This single command: configures your target account/region → installs dependencies → validates `agentcore.json` → bootstraps CDK → deploys all 76 resources → seeds test data → prints test commands.
@@ -68,7 +68,7 @@ This single command: configures your target account/region → installs dependen
 ### Test
 
 ```bash
-python3 scripts/test_invoke.py --region us-west-2
+python3 scripts/test_invoke.py --region eu-west-1
 ```
 
 Expected output:
@@ -104,24 +104,24 @@ Try different scenarios:
 
 ```bash
 # Cedar blocks this (≥$100k threshold)
-python3 scripts/test_invoke.py --region us-west-2 \
+python3 scripts/test_invoke.py --region eu-west-1 \
   --prompt 'File a claim for POL-12345. Car totaled. $150000 damage.'
 
 # Routes to human review (vague description → low confidence)
-python3 scripts/test_invoke.py --region us-west-2 \
+python3 scripts/test_invoke.py --region eu-west-1 \
   --prompt 'Policy POL-12345. Something happened to my car.'
 
 # Run all 5 E2E scenarios
-python3 scripts/test_e2e.py --region us-west-2
+python3 scripts/test_e2e.py --region eu-west-1
 
 # Validate the authentication patterns (SigV4 inbound, JWT rejection, Gateway M2M, negative cases)
-python3 scripts/test_auth.py --region us-west-2
+python3 scripts/test_auth.py --region eu-west-1
 ```
 
 ### Teardown
 
 ```bash
-./scripts/destroy.sh us-west-2
+./scripts/destroy.sh eu-west-1
 ```
 
 ## Demo

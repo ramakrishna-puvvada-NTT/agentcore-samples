@@ -6,7 +6,7 @@
 #
 # Prereqs:
 #   - agentcore CLI on PATH         (npm install -g @aws/agentcore@^1.3.0)
-#   - AWS credentials for a preview region  (us-east-1 | us-west-2 | ap-southeast-2 | eu-central-1)
+#   - AWS credentials for a preview region  (us-east-1 | eu-west-1 | ap-southeast-2 | eu-central-1)
 #   - A Gemini API key. Resolved automatically (in order):
 #       1. $GEMINI_API_KEY if exported
 #       2. demo.env next to this script  (KEY=value; gitignored — never committed)
@@ -25,7 +25,7 @@ set -uo pipefail
 # ── Config ──────────────────────────────────────────────────────────────────
 # The AgentCore CLI reads AWS_REGION before AWS_DEFAULT_REGION. Resolve the region
 # the same way and export both, so the region printed below is the one deployed to.
-REGION="${AWS_REGION:-${AWS_DEFAULT_REGION:-us-west-2}}"
+REGION="${AWS_REGION:-${AWS_DEFAULT_REGION:-eu-west-1}}"
 export AWS_REGION="$REGION" AWS_DEFAULT_REGION="$REGION"
 MODEL_ID="gemini-2.5-flash"
 

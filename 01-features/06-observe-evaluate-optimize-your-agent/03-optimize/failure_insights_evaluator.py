@@ -17,7 +17,7 @@ CloudWatch, so FailureAnalysis has real patterns to work with:
 
 Usage:
     # Generate failure traces then run insights:
-    python failure_insights_evaluator.py --name HRInsights849 --generate-traces [--region us-west-2]
+    python failure_insights_evaluator.py --name HRInsights849 --generate-traces [--region eu-west-1]
 
     # Run insights on existing traces from the last N days:
     python failure_insights_evaluator.py --name HRInsights849 [--lookback-days 7]

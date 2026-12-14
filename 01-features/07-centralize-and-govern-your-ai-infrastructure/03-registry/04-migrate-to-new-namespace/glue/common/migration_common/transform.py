@@ -555,7 +555,7 @@ def _warn_on_stale_registry_references(
     """Flag authorizer values that name the Preview registry this one is replacing.
 
     A registry's own endpoint is a legitimate audience, so an ``allowedAudience`` entry like
-    ``https://bedrock-agentcore.us-west-2.amazonaws.com/registry/<id>/mcp`` is a value pointing at
+    ``https://bedrock-agentcore.eu-west-1.amazonaws.com/registry/<id>/mcp`` is a value pointing at
     the registry being migrated away from. It cannot be corrected here: the target registry does not
     exist yet, so its id is not knowable until the ``CreateRegistry`` this payload feeds has
     returned. Rewriting it to a guess would be worse than leaving it -- an audience that validates

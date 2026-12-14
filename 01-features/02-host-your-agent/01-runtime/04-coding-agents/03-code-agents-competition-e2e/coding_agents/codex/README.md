@@ -23,7 +23,7 @@ At the time this code was written (June 2026), the following region support was 
 | Model | Regions |
 |-------|---------|
 | GPT-5.5 | `us-east-2` (US East - Ohio) |
-| GPT-5.4 | `us-east-2` (US East - Ohio), `us-west-2` (US West - Oregon) |
+| GPT-5.4 | `us-east-2` (US East - Ohio), `eu-west-1` (US West - Oregon) |
 
 This is why `run.sh` defaults to `us-east-2` for the Bedrock Mantle endpoint.
 

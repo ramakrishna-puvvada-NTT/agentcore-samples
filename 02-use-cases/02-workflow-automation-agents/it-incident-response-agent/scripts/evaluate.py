@@ -22,7 +22,7 @@ from collections import defaultdict
 
 import boto3
 
-REGION = os.environ.get("AWS_REGION", "us-west-2")
+REGION = os.environ.get("AWS_REGION", "eu-west-1")
 STACK_NAME = os.environ.get("STACK_NAME", "AgentCore-ITIncidentAgent-dev")
 EVAL_LOG_PREFIX = "/aws/bedrock-agentcore/evaluations/results/ITIncidentAgent"
 
@@ -37,7 +37,7 @@ def find_eval_log_group() -> str:
             "❌ No evaluation results log group found.\n"
             "   Ensure:\n"
             "   1. CloudWatch Transaction Search is enabled\n"
-            "      (aws observabilityadmin start-telemetry-evaluation --region us-west-2)\n"
+            "      (aws observabilityadmin start-telemetry-evaluation --region eu-west-1)\n"
             "   2. SKIP_ONLINE_EVAL=false in .env and stack redeployed\n"
             "   3. At least one ticket processed after enabling\n"
             "   4. Wait 2-5 minutes for eval results to appear"

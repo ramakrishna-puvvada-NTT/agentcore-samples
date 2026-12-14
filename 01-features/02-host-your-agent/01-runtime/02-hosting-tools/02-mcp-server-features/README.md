@@ -148,7 +148,7 @@ A few things worth knowing about how it works:
 - **Requires `boto3>=1.43.95`.** Older SDKs have no `platformVersion` field in the
   service model at all.
 - **Runtime V2 is available in a subset of AgentCore's regions.** At GA, that's
-  `us-east-1`, `us-east-2`, `us-west-2`, `eu-west-1`, and `ap-northeast-1` — a
+  `us-east-1`, `us-east-2`, `eu-west-1`, `eu-west-1`, and `ap-northeast-1` — a
   narrower list than AgentCore Runtime's own region coverage, and one that is
   expected to expand over time, so check current availability before picking a
   region.
@@ -171,7 +171,7 @@ See the [Prerequisites in the runtime README](../../README.md) — Python 3.12+,
 AgentCore is regional and there is no default region, so set one:
 
 ```bash
-export AWS_REGION=us-west-2
+export AWS_REGION=eu-west-1
 ```
 
 ## Quick Start

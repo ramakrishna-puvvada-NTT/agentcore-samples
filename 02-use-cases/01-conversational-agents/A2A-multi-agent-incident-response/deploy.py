@@ -269,28 +269,28 @@ def check_aws_credentials() -> bool:
 
 
 def check_aws_region() -> Tuple[bool, Optional[str]]:
-    """Check if AWS region is configured and is us-west-2"""
+    """Check if AWS region is configured and is eu-west-1"""
     success, output = run_command(["aws", "configure", "get", "region"])
     if success and output:
         region = output.strip()
-        if region == "us-west-2":
-            print_success("AWS region is correctly set to us-west-2")
+        if region == "eu-west-1":
+            print_success("AWS region is correctly set to eu-west-1")
             return (True, region)
         else:
-            print_error(f"AWS region is set to '{region}' but must be 'us-west-2'")
-            print_info("This solution is only supported in us-west-2")
-            print_info("Change region: aws configure set region us-west-2")
+            print_error(f"AWS region is set to '{region}' but must be 'eu-west-1'")
+            print_info("This solution is only supported in eu-west-1")
+            print_info("Change region: aws configure set region eu-west-1")
             return (False, region)
     else:
         print_error("AWS region is not configured")
-        print_info("Configure region: aws configure set region us-west-2")
+        print_info("Configure region: aws configure set region eu-west-1")
         return (False, None)
 
 
 def check_bedrock_model_access() -> bool:
     """Check if Bedrock model access is enabled"""
     print_info("Checking Bedrock model access...")
-    success, output = run_command(["aws", "bedrock", "list-foundation-models", "--region", "us-west-2"])
+    success, output = run_command(["aws", "bedrock", "list-foundation-models", "--region", "eu-west-1"])
     if success:
         print_success("Bedrock API is accessible")
         return True
@@ -377,10 +377,10 @@ def collect_deployment_parameters(account_id: str = None) -> Dict[str, Any]:
 
     config = {}
 
-    # AWS Configuration (region is fixed to us-west-2)
+    # AWS Configuration (region is fixed to eu-west-1)
     print_header("AWS Configuration")
     config["aws"] = {
-        "region": "us-west-2",  # Fixed to us-west-2 as verified in pre-checks
+        "region": "eu-west-1",  # Fixed to eu-west-1 as verified in pre-checks
         "bedrock_model_id": get_input(
             "Bedrock Model ID",
             default=(
@@ -394,7 +394,7 @@ def collect_deployment_parameters(account_id: str = None) -> Dict[str, Any]:
             required=True,
         ),
     }
-    print_info("Region is fixed to us-west-2 (verified in pre-checks)")
+    print_info("Region is fixed to eu-west-1 (verified in pre-checks)")
 
     # Stack Names with validation
     print_header("CloudFormation Stack Names")
@@ -484,7 +484,7 @@ def collect_deployment_parameters(account_id: str = None) -> Dict[str, Any]:
         is_valid, message = validate_bucket_name(bucket_name)
         if is_valid:
             # Check if bucket already exists
-            if check_s3_bucket_exists(bucket_name, "us-west-2"):
+            if check_s3_bucket_exists(bucket_name, "eu-west-1"):
                 print_warning(f"Bucket '{bucket_name}' already exists. You can use it if you own it.")
                 use_existing_bucket = get_input(
                     "Use this existing bucket? (yes/no)", default="yes", required=True

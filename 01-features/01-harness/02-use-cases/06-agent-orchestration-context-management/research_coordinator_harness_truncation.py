@@ -36,7 +36,7 @@ import boto3
 from botocore.config import Config
 
 # ── Configuration ─────────────────────────────────────────────────────────────
-REGION = "us-west-2"
+REGION = "eu-west-1"
 HARNESS_NAME = "ResearchCoordinator"
 
 # IAM role the harness runs as. It needs access to the harness's managed memory.

@@ -83,7 +83,7 @@ Trust policy (the service must be able to assume the role):
     "Condition": {
       "StringEquals": {"aws:SourceAccount": "123456789012"},
       "ArnLike": {
-        "aws:SourceArn": "arn:aws:bedrock-agentcore:us-west-2:123456789012:*"
+        "aws:SourceArn": "arn:aws:bedrock-agentcore:eu-west-1:123456789012:*"
       }
     }
   }]

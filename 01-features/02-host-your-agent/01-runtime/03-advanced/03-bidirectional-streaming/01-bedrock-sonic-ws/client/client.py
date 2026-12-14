@@ -158,13 +158,13 @@ Examples:
   python web_service.py --ws-url ws://localhost:8081/ws
   
   # AWS Bedrock with presigned URL
-  python web_service.py --runtime-arn arn:aws:bedrock:us-west-2:123456789012:agent/AGENTID
+  python web_service.py --runtime-arn arn:aws:bedrock:eu-west-1:123456789012:agent/AGENTID
   
   # Specify custom port
-  python web_service.py --runtime-arn arn:aws:bedrock:us-west-2:123456789012:agent/AGENTID --port 8080
+  python web_service.py --runtime-arn arn:aws:bedrock:eu-west-1:123456789012:agent/AGENTID --port 8080
   
   # Custom region
-  python web_service.py --runtime-arn arn:aws:bedrock:us-west-2:123456789012:agent/AGENTID \\
+  python web_service.py --runtime-arn arn:aws:bedrock:eu-west-1:123456789012:agent/AGENTID \\
     --region us-east-1
 """,
     )

@@ -15,7 +15,7 @@ Usage:
 Prerequisites:
     - boto3 installed (pip install -r requirements.txt)
     - A Slack workspace with an incoming webhook configured
-    - AWS CLI configured with a default region (us-west-2)
+    - AWS CLI configured with a default region (eu-west-1)
     - deploy.sh and destroy.sh scripts in the same directory
 
 Configuration:
@@ -41,7 +41,7 @@ try:
 
     AWS_REGION = sagemaker.Session().boto_region_name
 except Exception:  # noqa: BLE001
-    AWS_REGION = boto3.session.Session().region_name or "us-west-2"
+    AWS_REGION = boto3.session.Session().region_name or "eu-west-1"
 
 session = boto3.Session(region_name=AWS_REGION)
 cp_client = session.client("agent-registry-control")

@@ -37,7 +37,7 @@ if (!accountA) {
 	);
 }
 
-const envA = { account: accountA, region: "us-west-2" };
+const envA = { account: accountA, region: "eu-west-1" };
 
 // Existing VPC stacks
 const vpcUsWest2 = new VpcegressStack(app, "VpcegressStack-USWest2", {
@@ -77,14 +77,14 @@ if (accountB) {
 		app,
 		"VpcegressStack-USWest2-AccountB",
 		{
-			env: { account: accountB, region: "us-west-2" },
+			env: { account: accountB, region: "eu-west-1" },
 			vpcCidr: "10.2.0.0/16",
 		},
 	);
 
 	// Cross-account lab: Private API Gateway in Account B
 	new PrivateApigwStack(app, "CrossAccountApigw-AccountB", {
-		env: { account: accountB, region: "us-west-2" },
+		env: { account: accountB, region: "eu-west-1" },
 		vpc: vpcAccountB.vpc,
 	});
 }

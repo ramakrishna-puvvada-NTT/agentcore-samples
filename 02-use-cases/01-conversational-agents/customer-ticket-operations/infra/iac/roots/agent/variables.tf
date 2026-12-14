@@ -33,5 +33,5 @@ variable "model_id" {
 variable "model_regions" {
   description = "Regions the cross-region inference profile can route to."
   type        = list(string)
-  default     = ["us-east-1", "us-east-2", "us-west-2"]
+  default     = ["us-east-1", "us-east-2", "eu-west-1"]
 }

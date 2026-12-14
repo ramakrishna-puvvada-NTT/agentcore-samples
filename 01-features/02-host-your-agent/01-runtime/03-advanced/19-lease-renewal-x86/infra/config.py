@@ -1,6 +1,6 @@
 """Settings and shared helpers.
 
-The region comes from AWS_REGION (default us-west-2). It must offer AgentCore Runtime with the X86_64
+The region comes from AWS_REGION (default eu-west-1). It must offer AgentCore Runtime with the X86_64
 architecture and the model in MODEL_ID.
 """
 
@@ -13,7 +13,7 @@ import boto3
 from botocore.config import Config
 
 ROOT = Path(__file__).resolve().parent.parent
-REGION = os.environ.get("AWS_REGION", "us-west-2")
+REGION = os.environ.get("AWS_REGION", "eu-west-1")
 NAME = "ratecalc-x86"
 STACK_NAME = NAME
 STATE_FILE = ROOT / f".state-{REGION}.json"

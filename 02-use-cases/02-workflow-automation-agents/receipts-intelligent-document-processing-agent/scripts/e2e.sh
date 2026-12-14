@@ -10,7 +10,7 @@ set -uo pipefail   # NOT -e: we capture the pytest exit code explicitly below.
 # Usage: ./scripts/e2e.sh [region]
 # ============================================================================
 
-REGION="${1:-us-west-2}"
+REGION="${1:-eu-west-1}"
 export AWS_REGION="$REGION"
 HERE="$(cd "$(dirname "$0")/.." && pwd)"
 cd "$HERE"

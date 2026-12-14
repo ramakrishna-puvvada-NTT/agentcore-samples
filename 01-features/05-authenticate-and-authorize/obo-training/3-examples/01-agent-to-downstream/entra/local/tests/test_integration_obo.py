@@ -48,7 +48,7 @@ def user_jwt() -> tuple[str, dict]:
 
 @pytest.fixture(scope="module")
 def agentcore():
-    region = os.environ.get("AWS_REGION", "us-west-2")
+    region = os.environ.get("AWS_REGION", "eu-west-1")
     return boto3.client("bedrock-agentcore", region_name=region)
 
 

@@ -99,7 +99,7 @@ MPP Tutorial is coming soon !
 ## Prerequisites
 
 - Python 3.10+ and AWS CLI configured (`aws sts get-caller-identity`)
-- AWS account with access to AgentCore payments, in a supported region: `us-east-1`, `us-west-2`,
+- AWS account with access to AgentCore payments, in a supported region: `us-east-1`, `eu-west-1`,
   `eu-central-1`, `ap-southeast-2`
 - Node.js 20.12+ and the AgentCore CLI 1.3.0 or later (`npm install -g @aws/agentcore@^1.3.0`) for Tutorials 00, 02, 04, 07
 - Wallet-provider credentials (Coinbase CDP or Stripe/Privy) — captured in Tutorial 00

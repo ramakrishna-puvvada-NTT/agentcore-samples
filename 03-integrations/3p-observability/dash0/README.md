@@ -38,7 +38,7 @@ python cleanup.py
 
 | Region | DASH0_OTLP_ENDPOINT |
 |:-------|:--------------------|
-| US West 2 (default) | `https://ingress.us-west-2.aws.dash0.com` |
+| US West 2 (default) | `https://ingress.eu-west-1.aws.dash0.com` |
 | EU West 1 | `https://ingress.eu-west-1.aws.dash0.com` |
 
 > Find your endpoint at **app.dash0.com → Settings → Endpoints**.
@@ -48,7 +48,7 @@ python cleanup.py
 | Variable | Description | Default |
 |:---------|:------------|:--------|
 | `DASH0_AUTH_TOKEN` | Auth token from **Settings → Auth Tokens** | _(required)_ |
-| `DASH0_OTLP_ENDPOINT` | OTLP ingress base URL for your region | `https://ingress.us-west-2.aws.dash0.com` |
+| `DASH0_OTLP_ENDPOINT` | OTLP ingress base URL for your region | `https://ingress.eu-west-1.aws.dash0.com` |
 | `DASH0_DATASET` | Dataset to route telemetry to | `default` |
 | `OTEL_SERVICE_NAME` | Service name shown in Dash0 | `agentcore-travel-agent` |
 

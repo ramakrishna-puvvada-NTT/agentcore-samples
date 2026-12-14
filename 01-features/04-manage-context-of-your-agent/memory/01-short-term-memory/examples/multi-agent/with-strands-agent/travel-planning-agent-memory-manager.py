@@ -76,7 +76,7 @@ from bedrock_agentcore.memory.session import MemorySession, MemorySessionManager
 # Define the region and the role with the appropiate permissions for Amazon Bedrock models and AgentCore
 
 
-REGION = os.getenv("AWS_REGION", "us-west-2")
+REGION = os.getenv("AWS_REGION", "eu-west-1")
 MODEL_ID = "global.anthropic.claude-haiku-4-5-20251001-v1:0"
 
 logging.basicConfig(

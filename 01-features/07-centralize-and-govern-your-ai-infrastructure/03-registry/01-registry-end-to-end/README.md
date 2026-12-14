@@ -70,7 +70,7 @@ AWS Agent registry provides a governance-first approach where every record must 
   | **AWS STS** | `GetCallerIdentity` |
 
 - Python 3.8+ with `boto3 >= 1.42.87` installed
-- AWS CLI configured with a default region (`us-west-2`)
+- AWS CLI configured with a default region (`eu-west-1`)
 
 ## AWS Resources Created
 

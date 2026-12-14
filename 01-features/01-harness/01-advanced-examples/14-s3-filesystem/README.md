@@ -48,7 +48,7 @@ environment={
         "filesystemConfigurations": [
             {
                 "s3FilesAccessPoint": {
-                    "accessPointArn": "arn:aws:s3files:us-west-2:111122223333:file-system/fs-abc/access-point/fsap-def",
+                    "accessPointArn": "arn:aws:s3files:eu-west-1:111122223333:file-system/fs-abc/access-point/fsap-def",
                     "mountPath": "/mnt/data",
                 }
             }
@@ -218,7 +218,7 @@ pip install -r ../../requirements.txt
 ```bash
 # 1) The mechanism — prove persistence across sessions
 python s3_filesystem.py \
-    --access-point-arn arn:aws:s3files:us-west-2:111122223333:file-system/fs-abc/access-point/fsap-def \
+    --access-point-arn arn:aws:s3files:eu-west-1:111122223333:file-system/fs-abc/access-point/fsap-def \
     --subnet-ids subnet-0abc1234 \
     --security-group-ids sg-0def5678
 
@@ -233,7 +233,7 @@ python s3_filesystem.py \
 ```bash
 # 2) The LLM wiki — full demo (bootstrap, ingest, query, lint)
 python s3_llm_wiki.py \
-    --access-point-arn arn:aws:s3files:us-west-2:111122223333:file-system/fs-abc/access-point/fsap-def \
+    --access-point-arn arn:aws:s3files:eu-west-1:111122223333:file-system/fs-abc/access-point/fsap-def \
     --subnet-ids subnet-0abc1234 --security-group-ids sg-0def5678
 
 # Query the existing wiki (it compounds — answers get filed back)

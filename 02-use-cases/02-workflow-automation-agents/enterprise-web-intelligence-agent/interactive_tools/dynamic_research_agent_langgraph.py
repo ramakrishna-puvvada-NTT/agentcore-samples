@@ -36,7 +36,7 @@ class ResearchAgent:
 
     def __init__(
         self,
-        region: str = "us-west-2",
+        region: str = "eu-west-1",
         model: str = "global.anthropic.claude-haiku-4-5-20251001-v1:0",
     ):
         self.region = region

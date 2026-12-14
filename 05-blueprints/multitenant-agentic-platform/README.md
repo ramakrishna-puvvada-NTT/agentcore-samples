@@ -114,8 +114,8 @@ The deployment script respects the `AWS_DEFAULT_REGION` environment variable. To
 # Deploy to eu-central-1 (Frankfurt)
 AWS_DEFAULT_REGION=eu-central-1 ./deploy.sh
 
-# Deploy to us-west-2 (Oregon)
-AWS_DEFAULT_REGION=us-west-2 ./deploy.sh
+# Deploy to eu-west-1 (Oregon)
+AWS_DEFAULT_REGION=eu-west-1 ./deploy.sh
 
 # Deploy to ap-southeast-1 (Singapore)
 AWS_DEFAULT_REGION=ap-southeast-1 ./deploy.sh

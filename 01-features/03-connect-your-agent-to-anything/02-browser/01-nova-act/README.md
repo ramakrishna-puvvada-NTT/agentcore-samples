@@ -18,7 +18,7 @@ The key is passing the AgentCore WebSocket URL and authentication headers direct
 from nova_act import NovaAct
 from bedrock_agentcore.tools.browser_client import browser_session
 
-with browser_session("us-west-2") as client:
+with browser_session("eu-west-1") as client:
     ws_url, headers = client.generate_ws_headers()
 
     with NovaAct(

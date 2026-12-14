@@ -37,7 +37,7 @@ account/region-level setting other agents may depend on.
 
 The first deploy may take 10-15 minutes for the log group to provision. Verify:
 ```bash
-aws logs describe-log-groups --log-group-name-prefix "/aws/spans" --region us-west-2
+aws logs describe-log-groups --log-group-name-prefix "/aws/spans" --region eu-west-1
 # Should return a log group; if empty, wait longer
 ```
 
@@ -74,12 +74,12 @@ take **~10-15 minutes** to appear (5-min session timeout + backend processing):
 ```bash
 # 1. Confirm gen_ai spans with session.id are flowing
 aws logs filter-log-events --log-group-name "aws/spans" \
-  --filter-pattern "session.id" --limit 5 --region us-west-2
+  --filter-pattern "session.id" --limit 5 --region eu-west-1
 
 # 2. Check the eval results log group for scored sessions
 aws logs filter-log-events \
   --log-group-name-prefix "/aws/bedrock-agentcore/evaluations/results/ITIncidentAgent_ITIncidentAgentEval" \
-  --limit 20 --region us-west-2
+  --limit 20 --region eu-west-1
 ```
 
 ## Disabling Online Evaluation

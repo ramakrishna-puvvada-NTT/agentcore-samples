@@ -13,7 +13,7 @@ creates duplicates. Re-runs skip already-active evaluators (evaluator
 definitions are immutable after creation).
 
 Environment:
-  AWS_REGION        — target region, default us-west-2
+  AWS_REGION        — target region, default eu-west-1
   AGENT_RUNTIME_ARN — deployed Market Trends Agent runtime ARN.
                       Falls back to reading .agent_arn in the project root.
 """
@@ -36,7 +36,7 @@ from botocore.exceptions import ClientError
 logging.basicConfig(level=logging.INFO, format="%(asctime)s %(levelname)s %(message)s")
 LOG = logging.getLogger("deploy-evaluators")
 
-REGION = os.environ.get("AWS_REGION", "us-west-2")
+REGION = os.environ.get("AWS_REGION", "eu-west-1")
 
 ROOT = Path(__file__).resolve().parent.parent  # .../evaluators
 IAM_DIR = ROOT / "iam"

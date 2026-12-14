@@ -14,7 +14,7 @@ from strands.models.model import Model
 from streamlit.testing.v1 import AppTest
 from transport import chunks, region_for
 
-ARN = "arn:aws:bedrock-agentcore:us-west-2:111111111111:runtime/demo-1234567890"
+ARN = "arn:aws:bedrock-agentcore:eu-west-1:111111111111:runtime/demo-1234567890"
 
 
 class WeatherModel(Model):
@@ -109,9 +109,9 @@ class Contracts(unittest.TestCase):
         body.close.assert_called_once()
 
     def test_streamlit_chat_state(self):
-        self.assertEqual(region_for(ARN), "us-west-2")
+        self.assertEqual(region_for(ARN), "eu-west-1")
         client = boto3.client(
-            "bedrock-agentcore", region_name="us-west-2", aws_access_key_id="fixture", aws_secret_access_key="fixture"
+            "bedrock-agentcore", region_name="eu-west-1", aws_access_key_id="fixture", aws_secret_access_key="fixture"
         )
 
         with (

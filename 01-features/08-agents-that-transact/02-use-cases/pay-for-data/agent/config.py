@@ -91,7 +91,7 @@ def get_config() -> AppConfig:
             + "See .env.example for the full list of required values."
         )
     return AppConfig(
-        aws_region=os.environ.get("AWS_REGION", "us-west-2"),
+        aws_region=os.environ.get("AWS_REGION", "eu-west-1"),
         aws_profile=os.environ.get("AWS_PROFILE"),
         bedrock_profile=os.environ.get("BEDROCK_PROFILE") or os.environ.get("AWS_PROFILE"),
         bedrock_model_id=os.environ.get("BEDROCK_MODEL_ID", "us.anthropic.claude-sonnet-4-6"),

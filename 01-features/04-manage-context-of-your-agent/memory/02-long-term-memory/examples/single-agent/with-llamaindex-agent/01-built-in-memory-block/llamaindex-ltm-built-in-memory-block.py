@@ -124,7 +124,7 @@ logging.basicConfig(level=logging.INFO, format="%(asctime)s - %(levelname)s - %(
 logger = logging.getLogger("llamaindex-builtin-memory-block")
 
 # ---- Configuration --------------------------------------------------------------
-REGION = os.getenv("AWS_REGION", "us-west-2")
+REGION = os.getenv("AWS_REGION", "eu-west-1")
 
 # Claude Sonnet 4.6 on Amazon Bedrock. The `global.` prefix selects the global
 # (cross-region) inference endpoint; swap it to pin to a single region.
@@ -222,7 +222,7 @@ class AgentCoreMemoryBlock(BaseMemoryBlock[str]):
     actor_id: str = Field(description="WHO these memories belong to.")
     session_id: str = Field(description="Session the persisted events are grouped under.")
     namespace: str = Field(description="Fully-resolved namespace for BOTH read and write.")
-    region: str = Field(default="us-west-2", description="AWS region for AgentCore.")
+    region: str = Field(default="eu-west-1", description="AWS region for AgentCore.")
     retrieval_top_k: int = Field(default=5, description="How many records to retrieve per turn.")
 
     # The boto-backed session manager is not a pydantic value; keep it as a private,

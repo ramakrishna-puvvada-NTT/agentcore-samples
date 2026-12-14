@@ -43,7 +43,7 @@ from strands_tools.browser import AgentCoreBrowser
 
 # ── Configuration ─────────────────────────────────────────────────────────────
 
-REGION = "us-west-2"
+REGION = "eu-west-1"
 MODEL_ID = "global.anthropic.claude-haiku-4-5-20251001-v1:0"
 
 SYSTEM_PROMPT = """You are a website analyst with browser signing capabilities.

@@ -74,7 +74,7 @@ to an IAM user or role you already hold.
 - **Python 3.11+** with `boto3`/`botocore` importable — used for SigV4 signing in the
   test client. No other Python dependencies.
 - A Region where the Web Search connector is available: `us-east-1`, `us-east-2`,
-  `us-west-2`, `eu-west-1`, `ap-southeast-2`, `ap-northeast-1`, `us-gov-west-1`.
+  `eu-west-1`, `eu-west-1`, `ap-southeast-2`, `ap-northeast-1`, `us-gov-west-1`.
   The `region` variable validates against this list, so an unsupported Region fails at
   plan time rather than at apply. Defaults to `eu-west-1`.
 - IAM permissions to create IAM roles and AgentCore gateways, and `iam:PassRole` on the

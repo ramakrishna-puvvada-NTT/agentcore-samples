@@ -2,7 +2,7 @@
 """Seed the Users table with a sample user so the pipeline has profile context.
 
 Phase 1: just the Users table. Later phases may seed a Merchants catalog.
-Usage: python3 scripts/seed_dynamodb.py --region us-west-2
+Usage: python3 scripts/seed_dynamodb.py --region eu-west-1
 """
 
 import argparse
@@ -23,7 +23,7 @@ SAMPLE_USERS = [
 
 def main() -> None:
     parser = argparse.ArgumentParser()
-    parser.add_argument("--region", default="us-west-2")
+    parser.add_argument("--region", default="eu-west-1")
     parser.add_argument("--table", default="ReceiptsAgent-Users")
     args = parser.parse_args()
 

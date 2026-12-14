@@ -10,7 +10,7 @@
 | Example complexity  | Intermediate                                                                     |
 
 > **Reads** the shared `.env` from Tutorial 00 (`PAYMENT_MANAGER_ARN`, `USER_ID`, `INSTRUMENT_ID`)
-> plus `GATEWAY_URL`, and `AWS_REGION` (default `us-west-2`). **Does** — provisions an AgentCore
+> plus `GATEWAY_URL`, and `AWS_REGION` (default `eu-west-1`). **Does** — provisions an AgentCore
 > Gateway fronting the Coinbase x402 Bazaar with the CLI, then runs a Strands agent that discovers
 > and pays for Bazaar tools with the SDK. → [How the pieces fit together](../README.md#cli-vs-sdk)
 
@@ -35,7 +35,7 @@ automatically.
 > **Testnet only.** Uses Base Sepolia (`network ETHEREUM`) with free USDC from
 > [faucet.circle.com](https://faucet.circle.com/). Testnet USDC has no monetary value.
 
-> **Supported regions:** `us-east-1`, `us-west-2`, `eu-central-1`, `ap-southeast-2`. Use the same
+> **Supported regions:** `us-east-1`, `eu-west-1`, `eu-central-1`, `ap-southeast-2`. Use the same
 > region as your Tutorial 00 stack.
 
 ## Architecture
@@ -75,7 +75,7 @@ PaymentConnector. Only the `.env` values differ.
 - **AgentCore CLI 1.3.0 or later** (this tutorial provisions the Gateway with it): `npm install -g @aws/agentcore@^1.3.0`
   (Node.js 20.12+).
 - **AWS CLI configured**: `aws sts get-caller-identity`.
-- **Region** — the SDK reads the region from the `AWS_REGION` env var (default `us-west-2`). Set
+- **Region** — the SDK reads the region from the `AWS_REGION` env var (default `eu-west-1`). Set
   `AWS_REGION` (in your shell or the shared `.env`) to your Tutorial 00 stack region so
   `PaymentManager` targets the right one.
 - **Python deps**:
@@ -164,7 +164,7 @@ budget, and the `AgentCorePaymentsPlugin` handles each 402 automatically.
 `bazaar_gateway_agent.py`, in order:
 
 1. **Verifies AWS credentials** and loads the shared `.env` via `utils.load_tutorial_env()`, which
-   derives the region from the `AWS_REGION` env var (default `us-west-2`).
+   derives the region from the `AWS_REGION` env var (default `eu-west-1`).
 2. **Checks the instrument** is `ACTIVE` (funded + delegated) and **creates a $1.00 payment session**
    with the SDK.
 3. **Connects to the Gateway** over MCP streamable HTTP (auto-detecting `NONE` vs `CUSTOM_JWT` auth)

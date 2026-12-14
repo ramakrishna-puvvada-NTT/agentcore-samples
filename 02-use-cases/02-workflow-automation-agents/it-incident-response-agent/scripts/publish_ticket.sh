@@ -7,8 +7,8 @@ SCRIPT_DIR="$(cd "$(dirname "$0")" && pwd)"
 PROJECT_DIR="$(dirname "$SCRIPT_DIR")"
 
 TICKET_FILE="${1:-$PROJECT_DIR/seed-data/sample_ticket.json}"
-# Stack is deployed to us-west-2; override AWS_REGION if it points elsewhere
-REGION="${DEPLOY_REGION:-us-west-2}"
+# Stack is deployed to eu-west-1; override AWS_REGION if it points elsewhere
+REGION="${DEPLOY_REGION:-eu-west-1}"
 
 # Get the SNS topic ARN from CloudFormation outputs
 # The stack name follows the AgentCore CLI convention: AgentCore-<ProjectName>-<target>

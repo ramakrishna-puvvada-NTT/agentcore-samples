@@ -13,7 +13,7 @@ import boto3
 import registry_synchronize_mcpserver as sync
 from botocore.stub import ANY, Stubber
 
-REGION = "us-west-2"
+REGION = "eu-west-1"
 ACCOUNT = "111122223333"
 REGISTRY = "ab1234567890"
 RID = "cd1234567890"

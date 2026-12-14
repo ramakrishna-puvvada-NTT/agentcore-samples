@@ -76,7 +76,7 @@ from langgraph.types import Command, interrupt
 from langgraph_checkpoint_aws import AgentCoreMemorySaver
 
 logging.getLogger("support-agent").setLevel(logging.INFO)
-region = os.getenv("AWS_REGION", "us-west-2")
+region = os.getenv("AWS_REGION", "eu-west-1")
 
 logger = logging.getLogger("support-agent")
 

@@ -306,7 +306,7 @@ When you run `01_create_providers.py`, AgentCore will print a callback URL for t
 | `SERVICE_APP_CLIENT_SECRET` | Service app client secret value |
 | `UPSTREAM_SCOPE` | `openid` |
 | `DOWNSTREAM_SCOPE` | `oboe2e.apiC.read` |
-| `AWS_REGION` | e.g., `us-west-2` |
+| `AWS_REGION` | e.g., `eu-west-1` |
 | `WORKLOAD_NAME` | `obo-usecase1-okta` |
 | `CLIENT_PROVIDER_NAME` | `obo-uc1-okta-client` |
 | `ACTOR_PROVIDER_NAME` | `obo-uc1-okta-actor` |

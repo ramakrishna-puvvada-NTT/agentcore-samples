@@ -21,7 +21,7 @@ from bedrock_agentcore.tools.code_interpreter_client import code_session
 
 # ── Configuration ─────────────────────────────────────────────────────────────
 
-REGION = os.getenv("AWS_DEFAULT_REGION", "us-west-2")
+REGION = os.getenv("AWS_DEFAULT_REGION", "eu-west-1")
 MODEL_ID = os.getenv("BEDROCK_MODEL_ID", "global.anthropic.claude-haiku-4-5-20251001-v1:0")
 
 SYSTEM_PROMPT = """You are a data-analysis assistant that validates every answer

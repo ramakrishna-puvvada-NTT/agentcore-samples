@@ -46,7 +46,7 @@ The testnet endpoint (`mpp.dev`) sponsors gas (no config needed); mainnet mercha
 > no monetary value) against a testnet MPP endpoint. Note the sample endpoints listed later are **live on
 > Tempo mainnet and settle real funds** -- only call those if you intend to pay real money.
 
-> **Supported regions:** `us-east-1`, `us-west-2`, `eu-west-2`, `eu-central-1`, `ap-southeast-2`.
+> **Supported regions:** `us-east-1`, `eu-west-1`, `eu-west-2`, `eu-central-1`, `ap-southeast-2`.
 
 ## Architecture
 

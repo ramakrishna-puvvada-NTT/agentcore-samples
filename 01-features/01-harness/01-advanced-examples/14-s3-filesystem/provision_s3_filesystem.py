@@ -20,7 +20,7 @@ Networking: bring your own, by default
 By default this script does NOT create a VPC. It looks for private subnets that
 already have egress through a NAT gateway and uses those, because a NAT gateway
 bills by the hour whether or not you are using it (~$0.045/hr plus data
-processing, us-west-2) and is the resource people forget to delete.
+processing, eu-west-1) and is the resource people forget to delete.
 
 Pass `--create-vpc` to build a VPC, private subnets, an internet gateway and a
 NAT gateway from scratch. The script prints the cost note and what it is about to
@@ -345,9 +345,9 @@ def create_vpc(ec2, state: dict) -> list[dict]:
     print(f"    Internet gateway: {igw_id}")
 
     # Standard availability zones only. DescribeAvailabilityZones also returns
-    # Local Zones and Wavelength Zones (7 and 6 of them in us-west-2), which do
+    # Local Zones and Wavelength Zones (7 and 6 of them in eu-west-1), which do
     # not support the resources this sample needs — slicing the raw list can hand
-    # `create_subnet` a zone like `us-west-2-wl1-las-wlz-1` and fail there.
+    # `create_subnet` a zone like `eu-west-1-wl1-las-wlz-1` and fail there.
     azs = [
         az["ZoneName"]
         for az in ec2.describe_availability_zones(

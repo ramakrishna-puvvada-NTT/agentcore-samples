@@ -96,10 +96,10 @@ session permissions:
 ```bash
 pip install -r ../requirements.txt
 
-python os_actions.py --region us-west-2
+python os_actions.py --region eu-west-1
 
 # Keep resources to inspect browser in console
-python os_actions.py --region us-west-2 --skip-cleanup
+python os_actions.py --region eu-west-1 --skip-cleanup
 ```
 
 The script outputs one line per action with status (`OK` / `HTTP <code>`) and saves screenshots
@@ -123,7 +123,7 @@ to `screenshot.png`.
 
 ```bash
 # Automatic (default):
-python os_actions.py --region us-west-2
+python os_actions.py --region eu-west-1
 
 # Manual if --skip-cleanup was used:
 aws bedrock-agentcore-control delete-browser --browser-id <id>
@@ -144,7 +144,7 @@ aws iam delete-role --role-name BrowserOSActAgentCoreRole
 ```python
 import boto3, time
 
-REGION = "us-west-2"
+REGION = "eu-west-1"
 control_client = boto3.client("bedrock-agentcore-control", region_name=REGION)
 runtime_client = boto3.client("bedrock-agentcore", region_name=REGION)
 

@@ -8,7 +8,7 @@ from langchain_core.messages import AIMessage, ToolMessage
 from pydantic import ValidationError
 from starlette.exceptions import HTTPException
 
-with patch.dict(os.environ, AWS_REGION="us-west-2", AWS_DEFAULT_REGION="us-west-2", AWS_EC2_METADATA_DISABLED="true"):
+with patch.dict(os.environ, AWS_REGION="eu-west-1", AWS_DEFAULT_REGION="eu-west-1", AWS_EC2_METADATA_DISABLED="true"):
     import agent
 
 

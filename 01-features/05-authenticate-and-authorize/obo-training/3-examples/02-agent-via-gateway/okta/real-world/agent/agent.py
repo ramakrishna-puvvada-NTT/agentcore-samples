@@ -63,7 +63,7 @@ AGENT_OBO_PROVIDER_NAME = os.environ.get("AGENT_OBO_PROVIDER_NAME", "obo-uc2-okt
 GATEWAY_SCOPE = os.environ.get("GATEWAY_SCOPE", "gateway.access")
 GATEWAY_MCP_URL = os.environ.get("GATEWAY_MCP_URL", "")
 OKTA_AUDIENCE = os.environ.get("OKTA_AUDIENCE", "api://default")
-AWS_REGION = os.environ.get("AWS_REGION", "us-west-2")
+AWS_REGION = os.environ.get("AWS_REGION", "eu-west-1")
 
 app = BedrockAgentCoreApp()
 log = app.logger

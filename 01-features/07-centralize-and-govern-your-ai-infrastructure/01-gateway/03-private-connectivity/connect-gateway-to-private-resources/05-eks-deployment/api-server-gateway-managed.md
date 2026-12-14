@@ -24,7 +24,7 @@ Unlike the MCP server lab, this lab uses an **OpenAPI schema** to describe the A
 ### Step 1: Configure domain and certificate — from project root
 
 ```bash
-export CERT_ARN="arn:aws:acm:us-west-2:123456789012:certificate/your-cert-id"
+export CERT_ARN="arn:aws:acm:eu-west-1:123456789012:certificate/your-cert-id"
 export DOMAIN="api.eks.yourcompany.com"
 export ACCOUNT_A_ID=$(aws sts get-caller-identity --query Account --output text)
 ```

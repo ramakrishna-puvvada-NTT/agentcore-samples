@@ -16,7 +16,7 @@ The `browser_session()` context manager is the simplest way to connect. It start
 ```python
 from bedrock_agentcore.tools.browser_client import browser_session
 
-with browser_session("us-west-2") as client:
+with browser_session("eu-west-1") as client:
     ws_url, headers = client.generate_ws_headers()
     # Connect your automation framework to ws_url with the provided headers
 ```
@@ -26,7 +26,7 @@ For explicit lifecycle control, use the `BrowserClient` class:
 ```python
 from bedrock_agentcore.tools.browser_client import BrowserClient
 
-client = BrowserClient("us-west-2")
+client = BrowserClient("eu-west-1")
 client.start()
 try:
     ws_url, headers = client.generate_ws_headers()
@@ -123,7 +123,7 @@ aws cloudformation deploy \
 python 05-domain-filtering/verify_domain_filtering.py
 
 # Web Bot Auth signing
-python 06-web-bot-auth/web_bot_auth.py --region us-west-2
+python 06-web-bot-auth/web_bot_auth.py --region eu-west-1
 
 # Browser profile persistence (deploy sample-ecommerce first)
 python 09-browser-profile/browser_profile.py --cfn-url https://xxxx.cloudfront.net
@@ -135,10 +135,10 @@ python 10-proxy/verify_proxy.py
 python 11-extensions/browser_extensions.py --region us-east-1
 
 # Chrome enterprise policies + root CA
-python 12-chrome-policies/chrome_policies.py --region us-west-2
+python 12-chrome-policies/chrome_policies.py --region eu-west-1
 
 # OS-level actions (InvokeBrowser)
-python 13-os-actions/os_actions.py --region us-west-2
+python 13-os-actions/os_actions.py --region eu-west-1
 ```
 
 ## Shared Agent

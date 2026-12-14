@@ -29,13 +29,13 @@ ships with the installed botocore/boto3, regardless of what any other tool
 has left in ~/.aws/models.
 
 Usage:
-    python3 agentcore_boto3.py find-arn --region us-west-2 --name ac_ctn_x_lambda_agent_200mb_V2
+    python3 agentcore_boto3.py find-arn --region eu-west-1 --name ac_ctn_x_lambda_agent_200mb_V2
         # prints the ARN on stdout if a runtime with that name exists,
         # prints nothing (exit 0) if not — mirrors the old
         # `list-agent-runtimes --query ... || echo None` shape closely enough
         # that callers can keep testing for empty output.
-    python3 agentcore_boto3.py create --region us-west-2 --body-file /tmp/body.json
-    python3 agentcore_boto3.py update --region us-west-2 \
+    python3 agentcore_boto3.py create --region eu-west-1 --body-file /tmp/body.json
+    python3 agentcore_boto3.py update --region eu-west-1 \
         --agent-runtime-id ac_ctn_x_lambda_agent_200mb_V2-abc123 --body-file /tmp/body.json
 
 The body file is the exact create_agent_runtime/update_agent_runtime kwargs

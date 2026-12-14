@@ -30,14 +30,14 @@ fi
 : "${CDK_DEFAULT_ACCOUNT:?ERROR: CDK_DEFAULT_ACCOUNT not set. Copy .env.example to .env and fill in your account ID.}"
 
 # Default region if not set in .env
-export AWS_REGION="${AWS_REGION:-us-west-2}"
+export AWS_REGION="${AWS_REGION:-eu-west-1}"
 
 # Generate aws-targets.json from template (keeps account ID out of git)
 TARGETS_TEMPLATE="$PROJECT_DIR/agentcore/aws-targets.json.template"
 TARGETS_FILE="$PROJECT_DIR/agentcore/aws-targets.json"
 if [ -f "$TARGETS_TEMPLATE" ]; then
   envsubst < "$TARGETS_TEMPLATE" > "$TARGETS_FILE"
-  echo "Generated agentcore/aws-targets.json (account: $CDK_DEFAULT_ACCOUNT, region: ${AWS_REGION:-us-west-2})"
+  echo "Generated agentcore/aws-targets.json (account: $CDK_DEFAULT_ACCOUNT, region: ${AWS_REGION:-eu-west-1})"
 fi
 
 # Optional: Pass KB_ID via environment

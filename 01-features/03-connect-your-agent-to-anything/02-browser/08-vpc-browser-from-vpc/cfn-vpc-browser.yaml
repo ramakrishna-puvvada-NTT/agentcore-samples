@@ -27,7 +27,7 @@ Description: "Complete AgentCore deployment with VPC isolation and browser autom
 # - Container image scanning and vulnerability assessment
 #
 # Deployment Time: ~15-20 minutes
-# Supported Regions: us-east-1, us-west-2 (where AgentCore is available)
+# Supported Regions: us-east-1, eu-west-1 (where AgentCore is available)
 
 # PARAMETERS
 Parameters:
@@ -613,7 +613,7 @@ Resources:
 
 
                   BROWSER_ID = os.getenv('BROWSER_ID', None)
-                  AWS_REGION = os.getenv('AWS_REGION','us-west-2')
+                  AWS_REGION = os.getenv('AWS_REGION','eu-west-1')
                   WEB_SERVER = os.getenv('WEB_SERVER','')
                   boto_session = Session(region_name=AWS_REGION)
                   region = boto_session.region_name

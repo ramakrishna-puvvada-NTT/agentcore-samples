@@ -208,7 +208,7 @@ This adds:
 ```bash
 # From inside $AGENT_RUNTIME_NAME/
 ACCOUNT_ID=$(aws sts get-caller-identity --query Account --output text)
-REGION=${AWS_REGION:-us-west-2}
+REGION=${AWS_REGION:-eu-west-1}
 
 cat > agentcore/aws-targets.json <<EOF
 [{ "name": "default", "account": "$ACCOUNT_ID", "region": "$REGION" }]

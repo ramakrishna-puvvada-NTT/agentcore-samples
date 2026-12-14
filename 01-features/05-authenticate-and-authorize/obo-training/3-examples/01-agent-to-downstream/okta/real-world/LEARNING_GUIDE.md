@@ -173,7 +173,7 @@ Most authoritative evidence — it's Okta's own audit trail.
 
 ```bash
 aws cloudtrail lookup-events \
-  --region us-west-2 \
+  --region eu-west-1 \
   --lookup-attributes AttributeKey=EventName,AttributeValue=GetResourceOauth2Token \
   --max-results 10 \
   --query 'Events[].[EventTime,Username,Resources[0].ResourceName]' \

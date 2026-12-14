@@ -46,7 +46,7 @@ AGENT_WORKLOAD_NAME = os.environ.get("AGENT_WORKLOAD_NAME", "obo-uc2-entra-agent
 AGENT_OBO_PROVIDER_NAME = os.environ.get("AGENT_OBO_PROVIDER_NAME", "obo-uc2-entra-agent-actor")
 GATEWAY_SCOPE = os.environ.get("GATEWAY_SCOPE", "")
 GATEWAY_MCP_URL = os.environ.get("GATEWAY_MCP_URL", "")
-AWS_REGION = os.environ.get("AWS_REGION", "us-west-2")
+AWS_REGION = os.environ.get("AWS_REGION", "eu-west-1")
 
 app = BedrockAgentCoreApp()
 log = app.logger

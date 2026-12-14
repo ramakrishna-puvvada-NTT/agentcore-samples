@@ -43,7 +43,7 @@ All examples use **Claude Sonnet 4.6** on Amazon Bedrock — `global.anthropic.c
 
 - Python 3.10+
 - AWS credentials with **both** AgentCore Memory permissions and Amazon Bedrock model-invocation permissions.
-- **Amazon Bedrock model access for Claude Sonnet 4.6** in your region (request it in the Bedrock console under *Model access*; `us-west-2` is a safe default).
+- **Amazon Bedrock model access for Claude Sonnet 4.6** in your region (request it in the Bedrock console under *Model access*; `eu-west-1` is a safe default).
 
 ## How to run
 
@@ -53,8 +53,8 @@ Each sub-folder is self-contained:
 cd 01-built-in-strategies
 pip install -r requirements.txt
 
-# Optional: override the region (defaults to us-west-2)
-export AWS_REGION=us-west-2
+# Optional: override the region (defaults to eu-west-1)
+export AWS_REGION=eu-west-1
 
 python claude-sdk-ltm-semantic.py
 ```

@@ -66,7 +66,7 @@ pip install -r requirements.txt
 
 ```bash
 cd infra
-./setup.sh us-west-2
+./setup.sh eu-west-1
 ```
 
 ### 2. Deploy an agent

@@ -29,7 +29,7 @@ def main() -> None:
     example_root = Path(__file__).resolve().parent.parent
     load_dotenv(example_root / ".env")
 
-    region = os.environ.get("AWS_REGION", "us-west-2")
+    region = os.environ.get("AWS_REGION", "eu-west-1")
     workload_name = os.environ.get("WORKLOAD_NAME")
     actor_provider_name = os.environ.get("ACTOR_PROVIDER_NAME")
     agent_runtime_name = os.environ.get("AGENT_RUNTIME_NAME")

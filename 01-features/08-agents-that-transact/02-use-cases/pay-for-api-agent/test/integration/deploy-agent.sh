@@ -39,7 +39,7 @@ if [ -f "${USE_CASE_ROOT}/.env" ]; then
     set +a
 fi
 
-REGION="${AWS_REGION:-us-west-2}"
+REGION="${AWS_REGION:-eu-west-1}"
 
 echo "── Pay for API — Agent Deploy ─────────────────────────────"
 echo "Region:    ${REGION}"

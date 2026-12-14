@@ -166,7 +166,7 @@ def parse_args():
     )
     parser.add_argument(
         "--region",
-        default=Session().region_name or "us-west-2",
+        default=Session().region_name or "eu-west-1",
         help="AWS region",
     )
     parser.add_argument(
@@ -185,7 +185,7 @@ def main():
         raise SystemExit(1)
 
     boto_session = Session()
-    region = args.region or boto_session.region_name or "us-west-2"
+    region = args.region or boto_session.region_name or "eu-west-1"
     account_id = boto3.client("sts", region_name=region).get_caller_identity()["Account"]
 
     console.print("=" * 60)

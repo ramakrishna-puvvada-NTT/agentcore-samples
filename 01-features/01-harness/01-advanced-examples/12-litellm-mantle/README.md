@@ -107,7 +107,7 @@ The harness is auto-instrumented like any other — no ADOT setup, no `OTEL_*` v
     || echo "ERROR: these samples need AgentCore CLI 1.x, version 1.3.0 or later. Run: npm install -g @aws/agentcore@^1.3.0"
   ```
 - **AWS CLI v2** with credentials for a harness preview region
-  (`us-east-1`, `us-west-2`, `ap-southeast-2`, `eu-central-1`).
+  (`us-east-1`, `eu-west-1`, `ap-southeast-2`, `eu-central-1`).
 - **A Bedrock API key** for the Mantle endpoint (Bedrock console → API keys). Set it as
   `BEDROCK_API_KEY` (read it with a hidden prompt, as below) or put `BEDROCK_API_KEY=...` in a
   `demo.env` next to `demo.sh`.

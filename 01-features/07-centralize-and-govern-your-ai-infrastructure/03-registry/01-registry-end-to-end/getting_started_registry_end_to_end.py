@@ -14,7 +14,7 @@ Usage:
 Prerequisites:
     - boto3 >= 1.42.87  (pip install boto3)
     - AWS credentials with IAM management + STS + agent-registry permissions
-    - AWS_DEFAULT_REGION set (default: us-west-2)
+    - AWS_DEFAULT_REGION set (default: eu-west-1)
 
 Resources created:
     - 1 Agent Registry (enterprise_agent_registry)
@@ -29,7 +29,7 @@ import time
 import boto3
 from botocore.exceptions import ClientError
 
-AWS_REGION = os.environ.get("AWS_DEFAULT_REGION", "us-west-2")
+AWS_REGION = os.environ.get("AWS_DEFAULT_REGION", "eu-west-1")
 
 # ── Setup clients ─────────────────────────────────────────────────────────────
 session = boto3.Session(region_name=AWS_REGION)

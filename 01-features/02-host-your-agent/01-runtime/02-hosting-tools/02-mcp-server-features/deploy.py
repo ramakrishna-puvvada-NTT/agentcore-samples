@@ -47,7 +47,7 @@ REGION = session.region_name
 if not REGION:
     sys.exit(
         "No AWS region configured. AgentCore is regional and there is no default.\n"
-        "  export AWS_REGION=us-west-2    # or set `region` in your AWS profile"
+        "  export AWS_REGION=eu-west-1    # or set `region` in your AWS profile"
     )
 ACCOUNT_ID = session.client("sts").get_caller_identity()["Account"]
 S3_BUCKET = f"agentcore-code-{ACCOUNT_ID}-{REGION}"

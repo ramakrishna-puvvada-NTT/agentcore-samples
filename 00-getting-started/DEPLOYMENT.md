@@ -35,7 +35,7 @@ For a customer-managed KMS key, edit **`agentcore/cdk/cdk.json`**, replacing the
 `context.agentcoreSampleAssetKmsKeyArn` with the exact key ARN:
 
 ```json
-"agentcoreSampleAssetKmsKeyArn": "arn:aws:kms:us-west-2:111122223333:key/00000000-0000-0000-0000-000000000000"
+"agentcoreSampleAssetKmsKeyArn": "arn:aws:kms:eu-west-1:111122223333:key/00000000-0000-0000-0000-000000000000"
 ```
 
 The ARN above is fictional; substitute the approved bucket key, not an alias. Keep this

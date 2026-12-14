@@ -175,7 +175,7 @@ export GITHUB_APP_PRIVATE_KEY_FILE="/path/to/your-app.private-key.pem"
 export GITHUB_APP_INSTALLATION_ID="78901234"
 
 # (Optional) Override region
-export AWS_REGION="us-west-2"
+export AWS_REGION="eu-west-1"
 
 # Deploy everything (credential + runtime + gateway)
 ./deploy-all.sh
@@ -211,7 +211,7 @@ awscurl --service bedrock-agentcore \
 
 ```bash
 cd coding_agents/infra
-./setup.sh us-west-2
+./setup.sh eu-west-1
 ```
 
 This creates:
@@ -281,10 +281,10 @@ Note: Codex's `setup.sh` does NOT include Identity setup. You must create the wo
 
 ```bash
 aws bedrock-agentcore-control create-workload-identity \
-  --name "codex-coding-agent" --region us-west-2
+  --name "codex-coding-agent" --region eu-west-1
 
 OPENAI_API_KEY=sk-xxx aws bedrock-agentcore-control create-api-key-credential-provider \
-  --name "openai-api-key" --api-key "$OPENAI_API_KEY" --region us-west-2
+  --name "openai-api-key" --api-key "$OPENAI_API_KEY" --region eu-west-1
 ```
 
 ##### Cursor
@@ -299,10 +299,10 @@ Same as Codex — requires manual Identity setup:
 
 ```bash
 aws bedrock-agentcore-control create-workload-identity \
-  --name "cursor-coding-agent" --region us-west-2
+  --name "cursor-coding-agent" --region eu-west-1
 
 CURSOR_API_KEY=xxx aws bedrock-agentcore-control create-api-key-credential-provider \
-  --name "cursor-api-key" --api-key "$CURSOR_API_KEY" --region us-west-2
+  --name "cursor-api-key" --api-key "$CURSOR_API_KEY" --region eu-west-1
 ```
 
 ##### Hermes (Bedrock native — no API key needed)

@@ -17,7 +17,7 @@ class SearchRuntimeTest(unittest.IsolatedAsyncioTestCase):
             os.environ,
             {
                 "AWS_EC2_METADATA_DISABLED": "true",
-                "MCP_REGION": "us-west-2",
+                "MCP_REGION": "eu-west-1",
                 "MEMORY_ID": "fixture",
                 "OPENAI_API_KEY": "fixture",
                 "TAVILY_API_KEY": "fixture",

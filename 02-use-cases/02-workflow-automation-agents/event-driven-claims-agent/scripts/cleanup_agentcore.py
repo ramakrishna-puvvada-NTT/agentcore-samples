@@ -284,7 +284,7 @@ def clean_local_state(project_dir: str):
 
 def main():
     parser = argparse.ArgumentParser(description="Full Claims Agent teardown")
-    parser.add_argument("--region", default="us-west-2", help="AWS region")
+    parser.add_argument("--region", default="eu-west-1", help="AWS region")
     parser.add_argument("--project-dir", default=".", help="Project root directory")
     args = parser.parse_args()
 

@@ -26,7 +26,7 @@ import boto3
 
 # ─── Configuration ────────────────────────────────────────────────────────────
 
-REGION = os.environ.get("AWS_REGION", "us-west-2")
+REGION = os.environ.get("AWS_REGION", "eu-west-1")
 # NOTE: STACK_NAME must match the CDK naming convention: AgentCore-{projectName}-{targetName}
 # where projectName comes from agentcore.json "name" and targetName from aws-targets.json.
 STACK_NAME = os.environ.get("STACK_NAME", "AgentCore-ITIncidentAgent-dev")

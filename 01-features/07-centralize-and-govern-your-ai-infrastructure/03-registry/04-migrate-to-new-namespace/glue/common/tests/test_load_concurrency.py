@@ -154,9 +154,9 @@ class ClientPoolSafety(unittest.TestCase):
 
     def test_distinct_targets_get_distinct_clients(self):
         self.pool.for_target({"region": "us-east-1"})
-        self.pool.for_target({"region": "us-west-2"})
+        self.pool.for_target({"region": "eu-west-1"})
         self.pool.for_target({"region": "us-east-1", "roleArn": "arn:aws:iam::111122223333:role/R"})
-        self.assertEqual(self.constructions, ["us-east-1", "us-west-2", "us-east-1"])
+        self.assertEqual(self.constructions, ["us-east-1", "eu-west-1", "us-east-1"])
 
     def test_concurrent_callers_build_it_only_once(self):
         results = []

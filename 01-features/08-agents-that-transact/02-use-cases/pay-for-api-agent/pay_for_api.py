@@ -65,7 +65,7 @@ from utils import (
 # ── §2. Configure environment ────────────────────────────────────────────────
 load_dotenv(override=True)
 
-AWS_REGION = os.environ.get("AWS_REGION", "us-west-2")
+AWS_REGION = os.environ.get("AWS_REGION", "eu-west-1")
 
 # IAM role ARNs (from setup-roles.sh)
 CONTROL_PLANE_ROLE_ARN = os.environ.get("CONTROL_PLANE_ROLE_ARN", "")

@@ -25,7 +25,7 @@ from botocore.config import Config
 logger = logging.getLogger(__name__)
 logger.setLevel(logging.INFO)
 
-_REGION = os.environ.get("AWS_REGION", "us-west-2")
+_REGION = os.environ.get("AWS_REGION", "eu-west-1")
 _COMPREHEND_MAX_BYTES = 5000  # API hard limit
 _LANGUAGE_CODE = "en"
 _MIN_CONFIDENCE = 0.90

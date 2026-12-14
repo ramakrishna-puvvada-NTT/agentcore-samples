@@ -7,7 +7,7 @@ Tests:
 3. Boundary claim ($99,999) → should succeed (just under threshold)
 
 Usage:
-    python3 scripts/test_cedar.py --region us-west-2
+    python3 scripts/test_cedar.py --region eu-west-1
 """
 
 import argparse
@@ -195,7 +195,7 @@ def run_tests(region: str) -> bool:
 
 def main():
     parser = argparse.ArgumentParser(description="Test Cedar policy enforcement")
-    parser.add_argument("--region", default="us-west-2", help="AWS region")
+    parser.add_argument("--region", default="eu-west-1", help="AWS region")
     args = parser.parse_args()
 
     success = run_tests(args.region)

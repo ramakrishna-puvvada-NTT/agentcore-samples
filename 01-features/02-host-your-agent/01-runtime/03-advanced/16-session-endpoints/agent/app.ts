@@ -156,7 +156,7 @@ const editFile = tool({
 });
 
 const agent = new Agent({
-  model: new BedrockModel({ region: process.env.AWS_REGION || "us-west-2", modelId: MODEL_ID }),
+  model: new BedrockModel({ region: process.env.AWS_REGION || "eu-west-1", modelId: MODEL_ID }),
   systemPrompt: SYSTEM_PROMPT,
   tools: [listFiles, readFile, writeFile, editFile],
 });

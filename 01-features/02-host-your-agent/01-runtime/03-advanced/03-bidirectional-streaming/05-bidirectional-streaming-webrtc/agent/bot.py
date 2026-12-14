@@ -26,7 +26,7 @@ from nova_sonic import run_session
 load_dotenv(override=True)
 
 CHANNEL_NAME = os.getenv("KVS_CHANNEL_NAME", "voice-agent-minimal")
-AWS_REGION = os.getenv("AWS_REGION", "us-west-2")
+AWS_REGION = os.getenv("AWS_REGION", "eu-west-1")
 
 # Active peer connections, keyed by pc_id
 peer_connections = {}

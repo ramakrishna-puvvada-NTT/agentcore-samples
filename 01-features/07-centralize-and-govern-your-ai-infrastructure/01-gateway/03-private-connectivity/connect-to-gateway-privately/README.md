@@ -36,7 +36,7 @@ AgentCore provides three PrivateLink service endpoints:
 ```bash
 aws ec2 create-vpc-endpoint \
   --vpc-id vpc-0123456789abcdef0 \
-  --service-name com.amazonaws.us-west-2.bedrock-agentcore.gateway \
+  --service-name com.amazonaws.eu-west-1.bedrock-agentcore.gateway \
   --vpc-endpoint-type Interface \
   --subnet-ids subnet-aaa subnet-bbb \
   --security-group-ids sg-123 \
@@ -63,7 +63,7 @@ aws ec2 authorize-security-group-ingress \
 With private DNS enabled, your existing gateway URL works unchanged — traffic routes through the VPC endpoint instead of the public internet:
 
 ```bash
-curl -s -X POST https://<gateway-id>.gateway.bedrock-agentcore.us-west-2.amazonaws.com/mcp \
+curl -s -X POST https://<gateway-id>.gateway.bedrock-agentcore.eu-west-1.amazonaws.com/mcp \
   -H "Authorization: Bearer $TOKEN" \
   -H "Content-Type: application/json" \
   -d '{"jsonrpc":"2.0","method":"tools/list","id":1}'
@@ -80,7 +80,7 @@ By default, the VPC endpoint allows full access. You can restrict access with an
       "Effect": "Allow",
       "Principal": "*",
       "Action": "bedrock-agentcore:*",
-      "Resource": "arn:aws:bedrock-agentcore:us-west-2:123456789012:gateway/*"
+      "Resource": "arn:aws:bedrock-agentcore:eu-west-1:123456789012:gateway/*"
     }
   ]
 }

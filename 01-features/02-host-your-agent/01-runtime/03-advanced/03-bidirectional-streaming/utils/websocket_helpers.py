@@ -18,7 +18,7 @@ from botocore.awsrequest import AWSRequest
 def create_signed_headers(url, region=None, service="bedrock-agentcore"):
     """Create AWS SigV4 signed headers for WebSocket connection"""
     if region is None:
-        region = os.getenv("AWS_REGION", "us-west-2")
+        region = os.getenv("AWS_REGION", "eu-west-1")
     session = boto3.Session()
     credentials = session.get_credentials()
 
@@ -31,7 +31,7 @@ def create_signed_headers(url, region=None, service="bedrock-agentcore"):
 def create_presigned_url(url, region=None, service="bedrock-agentcore", expires=300):
     """Create AWS SigV4 presigned URL for WebSocket connection"""
     if region is None:
-        region = os.getenv("AWS_REGION", "us-west-2")
+        region = os.getenv("AWS_REGION", "eu-west-1")
     session = boto3.Session()
     credentials = session.get_credentials()
 

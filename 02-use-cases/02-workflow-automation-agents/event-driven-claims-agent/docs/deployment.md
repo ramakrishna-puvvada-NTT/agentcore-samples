@@ -3,7 +3,7 @@
 ## Quick Deploy (One Command)
 
 ```bash
-./deploy.sh us-west-2
+./deploy.sh eu-west-1
 ```
 
 This runs all steps below automatically:
@@ -20,19 +20,19 @@ This runs all steps below automatically:
 When complete, you'll see:
 
 ```
-✅ Done! Claims Agent deployed to us-west-2
+✅ Done! Claims Agent deployed to eu-west-1
 
 📋 Test with:
-   python3 scripts/test_invoke.py --region us-west-2
+   python3 scripts/test_invoke.py --region eu-west-1
 
 🛡️  Test Cedar policy (should block $100k+ claims):
-   python3 scripts/test_invoke.py --region us-west-2 --prompt 'File a claim for POL-12345. Car totaled. $150000 damage.'
+   python3 scripts/test_invoke.py --region eu-west-1 --prompt 'File a claim for POL-12345. Car totaled. $150000 damage.'
 
 🔭 Enable full observability (optional — adds Gateway/Memory trace + log delivery):
-   python3 scripts/enable_observability.py --region us-west-2 --stack-name AgentCore-ClaimsAgent-dev
+   python3 scripts/enable_observability.py --region eu-west-1 --stack-name AgentCore-ClaimsAgent-dev
 
 🧹 Teardown:
-   ./scripts/destroy.sh us-west-2
+   ./scripts/destroy.sh eu-west-1
 ```
 
 If the deploy fails at any step, see [Troubleshooting](#troubleshooting) below.
@@ -54,7 +54,7 @@ Create `agentcore/aws-targets.json` with your account and region:
 
 ```bash
 ACCOUNT_ID=$(aws sts get-caller-identity --query Account --output text)
-REGION=us-west-2
+REGION=eu-west-1
 
 cat > agentcore/aws-targets.json <<EOF
 [
@@ -109,7 +109,7 @@ cdk bootstrap aws://<account-id>/<region>
 
 Example:
 ```bash
-cdk bootstrap aws://123456789012/us-west-2
+cdk bootstrap aws://123456789012/eu-west-1
 ```
 
 ### 7. Deploy
@@ -125,7 +125,7 @@ This deploys both the AgentCore resources (Runtime, Gateway, Memory, PolicyEngin
 **Option B: Using deploy.sh**
 
 ```bash
-./deploy.sh us-west-2
+./deploy.sh eu-west-1
 ```
 
 Sets environment variables, validates, bootstraps, deploys, and seeds data.
@@ -133,7 +133,7 @@ Sets environment variables, validates, bootstraps, deploys, and seeds data.
 ### 8. Seed DynamoDB with Test Data
 
 ```bash
-python3 scripts/seed_dynamodb.py --region us-west-2
+python3 scripts/seed_dynamodb.py --region eu-west-1
 ```
 
 Creates four test policies:
@@ -147,7 +147,7 @@ Creates four test policies:
 **Test with a simple claim:**
 
 ```bash
-python3 scripts/test_invoke.py --region us-west-2
+python3 scripts/test_invoke.py --region eu-west-1
 ```
 
 Expected output (abbreviated):
@@ -188,7 +188,7 @@ ROUTING: AUTO_APPROVE
 **Test Cedar policy enforcement (should block — $150k exceeds the $100k threshold):**
 
 ```bash
-python3 scripts/test_invoke.py --region us-west-2 --prompt 'File a claim for POL-12345. Car totaled. $150000 damage.'
+python3 scripts/test_invoke.py --region eu-west-1 --prompt 'File a claim for POL-12345. Car totaled. $150000 damage.'
 ```
 
 Expected: The agent will try to call `create_claim` but receive an authorization error from the Cedar policy engine. It will then route to human review instead of creating the claim directly.
@@ -196,13 +196,13 @@ Expected: The agent will try to call `create_claim` but receive an authorization
 **Test with a custom prompt:**
 
 ```bash
-python3 scripts/test_invoke.py --region us-west-2 --prompt 'File a claim for POL-12345. Storm damage. $5000.'
+python3 scripts/test_invoke.py --region eu-west-1 --prompt 'File a claim for POL-12345. Storm damage. $5000.'
 ```
 
 **Run full E2E test suite:**
 
 ```bash
-python3 scripts/test_e2e.py --region us-west-2
+python3 scripts/test_e2e.py --region eu-west-1
 ```
 
 This runs 5 test scenarios:
@@ -215,13 +215,13 @@ This runs 5 test scenarios:
 Run a single test:
 
 ```bash
-python3 scripts/test_e2e.py --region us-west-2 --test 2
+python3 scripts/test_e2e.py --region eu-west-1 --test 2
 ```
 
 **Validate authentication patterns:**
 
 ```bash
-python3 scripts/test_auth.py --region us-west-2
+python3 scripts/test_auth.py --region eu-west-1
 ```
 
 This exercises the full auth model:
@@ -237,7 +237,7 @@ This exercises the full auth model:
 **Unified teardown (recommended):**
 
 ```bash
-./scripts/destroy.sh us-west-2
+./scripts/destroy.sh eu-west-1
 ```
 
 This runs a two-step process:
@@ -255,7 +255,7 @@ cd agentcore/cdk && npx cdk destroy --all --force
 Then clean up orphaned resources and Cognito:
 
 ```bash
-python3 scripts/cleanup_agentcore.py --region us-west-2 --project-dir .
+python3 scripts/cleanup_agentcore.py --region eu-west-1 --project-dir .
 ```
 
 **Note:** S3 buckets and DynamoDB tables are configured with `removalPolicy: DESTROY` and `autoDeleteObjects: true` for development. They will be deleted on stack teardown.
@@ -282,7 +282,7 @@ Run the agent locally while tools, auth, and data stay in the cloud.
 
 1. Deploy the full stack (if not already done):
    ```bash
-   ./deploy.sh us-west-2
+   ./deploy.sh eu-west-1
    ```
 
 2. Get connection values from the deployed stack:
@@ -290,7 +290,7 @@ Run the agent locally while tools, auth, and data stay in the cloud.
    aws cloudformation describe-stacks \
      --stack-name AgentCore-ClaimsAgent-dev \
      --query 'Stacks[0].Outputs' \
-     --region us-west-2 \
+     --region eu-west-1 \
      --output table
    ```
 
@@ -300,8 +300,8 @@ Run the agent locally while tools, auth, and data stay in the cloud.
    ```
    Fill in values from the deployed stack. Note that for the new Identity-based auth, you only need:
    ```
-   AGENTCORE_GATEWAY_URL=https://xxx.gateway.bedrock-agentcore.us-west-2.amazonaws.com/mcp
-   COGNITO_DISCOVERY_URL=https://cognito-idp.us-west-2.amazonaws.com/<pool-id>/.well-known/openid-configuration
+   AGENTCORE_GATEWAY_URL=https://xxx.gateway.bedrock-agentcore.eu-west-1.amazonaws.com/mcp
+   COGNITO_DISCOVERY_URL=https://cognito-idp.eu-west-1.amazonaws.com/<pool-id>/.well-known/openid-configuration
    AGENTCORE_GATEWAY_CLIENT_ID=<client-id>
    AGENTCORE_GATEWAY_CLIENT_SECRET=<client-secret>
    AGENTCORE_GATEWAY_OAUTH_SCOPES=agentcore/invoke
@@ -393,9 +393,9 @@ CLI v0.3.0+ expects `agents` (not `runtimes`) as the top-level key. However, `ag
 If a previous deploy failed during CloudFormation changeset review, the stack may be stuck:
 
 ```bash
-aws cloudformation delete-stack --stack-name AgentCore-ClaimsAgent-dev --region us-west-2
-aws cloudformation wait stack-delete-complete --stack-name AgentCore-ClaimsAgent-dev --region us-west-2
-./deploy.sh us-west-2
+aws cloudformation delete-stack --stack-name AgentCore-ClaimsAgent-dev --region eu-west-1
+aws cloudformation wait stack-delete-complete --stack-name AgentCore-ClaimsAgent-dev --region eu-west-1
+./deploy.sh eu-west-1
 ```
 
 ### CDK Bootstrap Failed
@@ -420,7 +420,7 @@ Set the container runtime explicitly:
 
 ```bash
 export CDK_DOCKER=finch
-./deploy.sh us-west-2
+./deploy.sh eu-west-1
 ```
 
 ### Bedrock Model Access Denied
@@ -510,7 +510,7 @@ If the Lambda log shows `Runtime accepted claim ... (HTTP 200)` but nothing land
 In SES sandbox mode, verify sender and recipient emails:
 
 ```bash
-aws ses verify-email-identity --email-address your@email.com --region us-west-2
+aws ses verify-email-identity --email-address your@email.com --region eu-west-1
 ```
 
 Check the verification link in the email, then redeploy with a verified sender (the notification Lambda reads `SENDER_EMAIL`, set from the `SENDER_EMAIL` shell variable at deploy time):

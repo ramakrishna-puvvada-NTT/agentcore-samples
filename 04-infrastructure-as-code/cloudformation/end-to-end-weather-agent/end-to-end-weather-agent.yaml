@@ -490,7 +490,7 @@ Resources:
                       return
                   
                   memory_id = event['ResourceProperties']['MemoryId']
-                  region = event['ResourceProperties'].get('Region', 'us-west-2')
+                  region = event['ResourceProperties'].get('Region', 'eu-west-1')
                   timestamp = datetime.utcnow().isoformat() + 'Z'
 
                   logger.info(f"Initializing memory entries for Memory ID: {memory_id}")

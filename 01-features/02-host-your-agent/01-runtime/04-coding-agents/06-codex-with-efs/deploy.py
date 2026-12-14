@@ -40,7 +40,7 @@ def cfg(key, default=None):
 
 # ── Configuration ────────────────────────────────────────────────────────────
 
-REGION = cfg("AGENTCORE_REGION", boto3.session.Session().region_name or "us-west-2")
+REGION = cfg("AGENTCORE_REGION", boto3.session.Session().region_name or "eu-west-1")
 
 session = boto3.Session(region_name=REGION)
 ACCOUNT_ID = session.client("sts").get_caller_identity()["Account"]

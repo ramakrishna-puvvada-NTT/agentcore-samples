@@ -78,7 +78,7 @@ logger.info("✅ All dependencies imported successfully")
 import os  # noqa: E402
 
 # Configuration
-REGION = os.getenv("AWS_REGION", "us-west-2")
+REGION = os.getenv("AWS_REGION", "eu-west-1")
 # Session identifiers
 ACTOR_ID = "developer"
 

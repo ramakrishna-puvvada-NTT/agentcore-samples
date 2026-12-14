@@ -15,7 +15,7 @@ import uuid
 import boto3
 import pytest
 
-REGION = os.environ.get("AWS_REGION", "us-west-2")
+REGION = os.environ.get("AWS_REGION", "eu-west-1")
 STACK = os.environ.get("RECEIPTS_STACK", "AgentCore-ReceiptsAgent-dev")
 
 pytestmark = pytest.mark.e2e

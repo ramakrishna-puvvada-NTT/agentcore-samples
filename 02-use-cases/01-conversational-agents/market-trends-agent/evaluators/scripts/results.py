@@ -19,7 +19,7 @@ from typing import Dict, List
 
 import boto3
 
-REGION = os.environ.get("AWS_REGION", "us-west-2")
+REGION = os.environ.get("AWS_REGION", "eu-west-1")
 DEFAULT_WINDOW_MIN = 60
 
 

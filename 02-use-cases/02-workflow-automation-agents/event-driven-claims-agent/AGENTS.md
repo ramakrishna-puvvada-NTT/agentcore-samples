@@ -94,7 +94,7 @@ event-driven-claims-agent/
 
 ### Deploy everything
 ```bash
-./deploy.sh [region]          # defaults to us-west-2
+./deploy.sh [region]          # defaults to eu-west-1
 ```
 
 This runs: configure target → npm install (CDK) → uv sync (agent) → `agentcore validate` → cdk bootstrap → `agentcore deploy --target dev` → seed DynamoDB → prints test commands.
@@ -105,7 +105,7 @@ agentcore validate                       # validate agentcore.json
 agentcore deploy --target dev --yes      # deploy everything
 
 # NOTE: agentcore CLI does NOT have a destroy command. Use the destroy script:
-./scripts/destroy.sh us-west-2           # full teardown (handles DELETE_FAILED + orphans)
+./scripts/destroy.sh eu-west-1           # full teardown (handles DELETE_FAILED + orphans)
 
 # Or drive the underlying TypeScript CDK directly:
 cd agentcore/cdk && npm install && npx cdk diff
@@ -113,20 +113,20 @@ cd agentcore/cdk && npm install && npx cdk diff
 
 ### Invoke the agent (requires deployed stack)
 ```bash
-python3 scripts/test_invoke.py --region us-west-2
-python3 scripts/test_invoke.py --region us-west-2 --prompt 'File a claim for POL-12345. $5000 storm damage.'
+python3 scripts/test_invoke.py --region eu-west-1
+python3 scripts/test_invoke.py --region eu-west-1 --prompt 'File a claim for POL-12345. $5000 storm damage.'
 ```
 
 ### Run E2E tests
 ```bash
-python3 scripts/test_e2e.py --region us-west-2
-python3 scripts/test_e2e.py --region us-west-2 --test 2   # Cedar block test
+python3 scripts/test_e2e.py --region eu-west-1
+python3 scripts/test_e2e.py --region eu-west-1 --test 2   # Cedar block test
 ```
 
 ### Run authentication pattern tests
 ```bash
-python3 scripts/test_auth.py --region us-west-2          # All 6 auth tests
-python3 scripts/test_auth.py --region us-west-2 --test 3  # Single test (Runtime→Gateway M2M)
+python3 scripts/test_auth.py --region eu-west-1          # All 6 auth tests
+python3 scripts/test_auth.py --region eu-west-1 --test 3  # Single test (Runtime→Gateway M2M)
 ```
 Validates: (1) SigV4→Runtime succeeds, (2) JWT→IAM Runtime rejected, (3) Runtime→Gateway M2M
 works via tool call, (4) no-auth rejected, (5) invalid JWT rejected, (6) wrong scope rejected.

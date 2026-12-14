@@ -18,7 +18,7 @@ In the account where your load balancer will be deployed:
 aws acm request-certificate \
   --domain-name "*.your-domain.com" \
   --validation-method DNS \
-  --region us-west-2 \
+  --region eu-west-1 \
   --profile default
 ```
 
@@ -31,7 +31,7 @@ Note the `CertificateArn` from the response.
 ```bash
 aws acm describe-certificate \
   --certificate-arn <certificate-arn> \
-  --region us-west-2 \
+  --region eu-west-1 \
   --profile default \
   --query 'Certificate.DomainValidationOptions[0].ResourceRecord'
 ```
@@ -86,7 +86,7 @@ aws route53 change-resource-record-sets \
 ```bash
 aws acm describe-certificate \
   --certificate-arn <certificate-arn> \
-  --region us-west-2 \
+  --region eu-west-1 \
   --profile default \
   --query 'Certificate.Status'
 ```

@@ -5,7 +5,7 @@ set -euo pipefail
 # script, so run from its directory regardless of where it was invoked.
 cd "$(cd "$(dirname "$0")" && pwd)"
 
-REGION="${1:-us-west-2}"
+REGION="${1:-eu-west-1}"
 STACK_NAME="agentcore-codex-demo"
 
 ACCOUNT_ID=$(aws sts get-caller-identity --query Account --output text)

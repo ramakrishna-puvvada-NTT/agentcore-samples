@@ -21,7 +21,7 @@ if [ -z "${AWS_REGION:-}" ] && [ -r /proc/1/environ ]; then
   export AWS_REGION
 fi
 
-REGION="${AWS_DEFAULT_REGION:-${AWS_REGION:-us-west-2}}"
+REGION="${AWS_DEFAULT_REGION:-${AWS_REGION:-eu-west-1}}"
 
 # ── Configure MCP Gateway (needs GATEWAY_URL from runtime env) ──
 if [ -n "${GATEWAY_URL:-}" ]; then
@@ -31,7 +31,7 @@ if [ -n "${GATEWAY_URL:-}" ]; then
   "mcpServers": {
     "gateway": {
       "command": "node",
-      "args": ["/mnt/s3files/mcp/index.js", "--gateway-url", "${GATEWAY_URL}", "--region", "${AWS_REGION:-us-west-2}"]
+      "args": ["/mnt/s3files/mcp/index.js", "--gateway-url", "${GATEWAY_URL}", "--region", "${AWS_REGION:-eu-west-1}"]
     }
   }
 }
@@ -47,7 +47,7 @@ if [ -z "${CURSOR_API_KEY:-}" ]; then
   VAULT_KEY=$(python3 << 'PYEOF'
 import boto3, sys, os
 from botocore.config import Config
-region = os.environ.get("AWS_DEFAULT_REGION", os.environ.get("AWS_REGION", "us-west-2"))
+region = os.environ.get("AWS_DEFAULT_REGION", os.environ.get("AWS_REGION", "eu-west-1"))
 workload = os.environ.get("AGENTCORE_WORKLOAD_NAME", "cursor-coding-agent")
 provider = os.environ.get("AGENTCORE_CREDENTIAL_PROVIDER", "cursor-api-key")
 try:

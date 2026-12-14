@@ -17,7 +17,7 @@ from strands.hooks import (  # noqa: E402
 )
 
 # Configuration
-REGION = "us-west-2"
+REGION = "eu-west-1"
 PARTICIPANT_ID = "participant_001"
 SESSION_ID = f"meeting_{datetime.now().strftime('%Y%m%d%H%M%S')}"
 

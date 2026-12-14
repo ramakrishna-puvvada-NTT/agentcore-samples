@@ -33,7 +33,7 @@ if [ -n "${GATEWAY_URL:-}" ]; then
 
 [mcp_servers.gateway]
 command = "node"
-args = ["/mnt/s3files/mcp/index.js", "--gateway-url", "${GATEWAY_URL}", "--region", "${AWS_REGION:-us-west-2}"]
+args = ["/mnt/s3files/mcp/index.js", "--gateway-url", "${GATEWAY_URL}", "--region", "${AWS_REGION:-eu-west-1}"]
 MCPEOF
   fi
   echo "MCP gateway configured: ${GATEWAY_URL}"

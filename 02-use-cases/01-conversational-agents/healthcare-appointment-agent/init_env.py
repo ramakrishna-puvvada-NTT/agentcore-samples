@@ -139,8 +139,8 @@ if __name__ == "__main__":
 
     if args.region is None:
         raise Exception("AWS Region is required")
-    elif args.region != "us-east-1" and args.region != "us-west-2":
-        raise Exception("Only regions us-east-1 and us-west-2 are supported for now")
+    elif args.region != "us-east-1" and args.region != "eu-west-1":
+        raise Exception("Only regions us-east-1 and eu-west-1 are supported for now")
 
     if args.openapi_spec_file is None:
         raise Exception("OpenAPI spec file path required")

@@ -80,7 +80,7 @@ from strands_tools import python_repl
 os.environ["BYPASS_TOOL_CONSENT"] = "true"
 os.environ["PYTHON_REPL_INTERACTIVE"] = "false"
 
-REGION = "us-west-2"
+REGION = "eu-west-1"
 MODEL_ID = "global.anthropic.claude-opus-4-6-v1"
 KNOWN_CUSTOMERS = ["customer_001", "customer_002", "customer_003"]
 

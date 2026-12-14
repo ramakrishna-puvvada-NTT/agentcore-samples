@@ -46,7 +46,7 @@ from bedrock_agentcore.runtime import (
     ShellChannel,
 )
 
-DEFAULT_REGION = "us-west-2"
+DEFAULT_REGION = "eu-west-1"
 
 
 def get_term_size() -> tuple[int, int]:

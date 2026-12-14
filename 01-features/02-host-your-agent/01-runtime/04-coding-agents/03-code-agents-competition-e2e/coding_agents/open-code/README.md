@@ -18,7 +18,7 @@ Override with `--model` via `connect.py` or the frontend model input.
 
 ### Region
 
-Inference runs in `us-west-2` by default.
+Inference runs in `eu-west-1` by default.
 
 ## Architecture
 

@@ -7,7 +7,7 @@
 Every agent runtime that shares an execution role looks the same to AWS services: a resource policy can only allow or deny *the role*. With **agent and workload identity** (IAM for agents), you choose a *workload identity template* when you create an AgentCore Runtime, and every AWS call the agent makes then carries its own identifier, such as
 
 ```
-spiffe://111122223333.aws.internal/us-west-2/bedrock-agentcore/runtime/reportReader/reportReader-a1b2c3d4e5
+spiffe://111122223333.aws.internal/eu-west-1/bedrock-agentcore/runtime/reportReader/reportReader-a1b2c3d4e5
 ```
 
 Resource owners can allow or deny **one agent** with the `aws:OriginIdentity/Subject` and `aws:OriginIdentity/Issuer` condition keys, and CloudTrail records **which agent the role acted for** in `userIdentity.onBehalfOf`. The agent code doesn't change: the AgentCore SDK gets the identity-carrying credentials and puts them on boto3's default credential chain.
@@ -46,7 +46,7 @@ This tutorial builds the whole chain from scratch and proves each link. It runs 
 
 ```bash
 pip install --upgrade "boto3>=1.44.17" jupyter
-export AWS_REGION=us-west-2          # any Region with AgentCore Runtime platform version V2
+export AWS_REGION=eu-west-1          # any Region with AgentCore Runtime platform version V2
 jupyter lab agent_workload_identity.ipynb
 ```
 

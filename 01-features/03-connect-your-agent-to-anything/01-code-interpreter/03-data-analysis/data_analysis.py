@@ -16,7 +16,7 @@ The shared agent is defined in utils/code_interpreter_agent.py.
 
 Prerequisites:
     pip install -r ../requirements.txt
-    Access to Claude Haiku 4.5 in us-west-2 (or AWS_DEFAULT_REGION).
+    Access to Claude Haiku 4.5 in eu-west-1 (or AWS_DEFAULT_REGION).
 
 IAM permissions required:
     bedrock-agentcore:CreateCodeInterpreter

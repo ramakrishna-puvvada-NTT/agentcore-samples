@@ -60,7 +60,7 @@ Optional flags:
 python simulate.py --dry-run
 
 # Use a specific region
-python simulate.py --region us-west-2
+python simulate.py --region eu-west-1
 
 # Point to a custom agent config
 python simulate.py --config /path/to/agent_config.json

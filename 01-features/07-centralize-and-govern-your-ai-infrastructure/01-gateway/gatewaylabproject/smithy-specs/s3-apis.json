@@ -10322,7 +10322,7 @@
                   },
                   "operationName": "GetObject",
                   "operationParams": {
-                    "Bucket": "arn:aws:not-s3:us-west-2:123456789012:accesspoint:myendpoint",
+                    "Bucket": "arn:aws:not-s3:eu-west-1:123456789012:accesspoint:myendpoint",
                     "Key": "key"
                   }
                 }
@@ -10332,7 +10332,7 @@
                 "UseFIPS": false,
                 "UseDualStack": false,
                 "Accelerate": false,
-                "Bucket": "arn:aws:not-s3:us-west-2:123456789012:accesspoint:myendpoint"
+                "Bucket": "arn:aws:not-s3:eu-west-1:123456789012:accesspoint:myendpoint"
               }
             },
             {
@@ -10347,7 +10347,7 @@
                   },
                   "operationName": "GetObject",
                   "operationParams": {
-                    "Bucket": "arn:aws:s3:us-west-2:123456789012:accesspoint:myendpoint:more-data",
+                    "Bucket": "arn:aws:s3:eu-west-1:123456789012:accesspoint:myendpoint:more-data",
                     "Key": "key"
                   }
                 }
@@ -10357,7 +10357,7 @@
                 "UseFIPS": false,
                 "UseDualStack": false,
                 "Accelerate": false,
-                "Bucket": "arn:aws:s3:us-west-2:123456789012:accesspoint:myendpoint:more-data"
+                "Bucket": "arn:aws:s3:eu-west-1:123456789012:accesspoint:myendpoint:more-data"
               }
             },
             {
@@ -10372,7 +10372,7 @@
                   },
                   "operationName": "GetObject",
                   "operationParams": {
-                    "Bucket": "arn:aws:s3:us-west-2:123456789012:accesspoint:",
+                    "Bucket": "arn:aws:s3:eu-west-1:123456789012:accesspoint:",
                     "Key": "key"
                   }
                 }
@@ -10382,7 +10382,7 @@
                 "UseFIPS": false,
                 "UseDualStack": false,
                 "Accelerate": false,
-                "Bucket": "arn:aws:s3:us-west-2:123456789012:accesspoint:"
+                "Bucket": "arn:aws:s3:eu-west-1:123456789012:accesspoint:"
               }
             },
             {
@@ -10397,7 +10397,7 @@
                   },
                   "operationName": "GetObject",
                   "operationParams": {
-                    "Bucket": "arn:aws:s3:us-west-2:123456_789012:accesspoint:apname",
+                    "Bucket": "arn:aws:s3:eu-west-1:123456_789012:accesspoint:apname",
                     "Key": "key"
                   }
                 }
@@ -10407,7 +10407,7 @@
                 "UseFIPS": false,
                 "UseDualStack": false,
                 "Accelerate": false,
-                "Bucket": "arn:aws:s3:us-west-2:123456_789012:accesspoint:apname"
+                "Bucket": "arn:aws:s3:eu-west-1:123456_789012:accesspoint:apname"
               }
             },
             {
@@ -10422,7 +10422,7 @@
                   },
                   "operationName": "GetObject",
                   "operationParams": {
-                    "Bucket": "arn:aws:s3:us-west-2:123456789012:accesspoint:ap_name",
+                    "Bucket": "arn:aws:s3:eu-west-1:123456789012:accesspoint:ap_name",
                     "Key": "key"
                   }
                 }
@@ -10432,7 +10432,7 @@
                 "UseFIPS": false,
                 "UseDualStack": false,
                 "Accelerate": false,
-                "Bucket": "arn:aws:s3:us-west-2:123456789012:accesspoint:ap_name"
+                "Bucket": "arn:aws:s3:eu-west-1:123456789012:accesspoint:ap_name"
               }
             },
             {
@@ -10444,12 +10444,12 @@
                       {
                         "name": "sigv4",
                         "signingName": "s3",
-                        "signingRegion": "us-west-2",
+                        "signingRegion": "eu-west-1",
                         "disableDoubleEncoding": true
                       }
                     ]
                   },
-                  "url": "https://myendpoint-123456789012.s3-accesspoint.us-west-2.amazonaws.com"
+                  "url": "https://myendpoint-123456789012.s3-accesspoint.eu-west-1.amazonaws.com"
                 }
               },
               "operationInputs": [
@@ -10459,7 +10459,7 @@
                   },
                   "operationName": "GetObject",
                   "operationParams": {
-                    "Bucket": "arn:aws:s3:us-west-2:123456789012:accesspoint:myendpoint",
+                    "Bucket": "arn:aws:s3:eu-west-1:123456789012:accesspoint:myendpoint",
                     "Key": "key"
                   }
                 }
@@ -10470,7 +10470,7 @@
                 "UseDualStack": false,
                 "Accelerate": false,
                 "DisableAccessPoints": false,
-                "Bucket": "arn:aws:s3:us-west-2:123456789012:accesspoint:myendpoint"
+                "Bucket": "arn:aws:s3:eu-west-1:123456789012:accesspoint:myendpoint"
               }
             },
             {
@@ -10537,7 +10537,7 @@
                   },
                   "operationName": "CreateBucket",
                   "operationParams": {
-                    "Bucket": "arn:aws:s3:us-west-2:123456789012:accesspoint:myendpoint"
+                    "Bucket": "arn:aws:s3:eu-west-1:123456789012:accesspoint:myendpoint"
                   }
                 }
               ],
@@ -10547,13 +10547,13 @@
                 "UseDualStack": false,
                 "Accelerate": false,
                 "DisableAccessPoints": true,
-                "Bucket": "arn:aws:s3:us-west-2:123456789012:accesspoint:myendpoint"
+                "Bucket": "arn:aws:s3:eu-west-1:123456789012:accesspoint:myendpoint"
               }
             },
             {
               "documentation": "missing arn type",
               "expect": {
-                "error": "Invalid ARN: `arn:aws:s3:us-west-2:123456789012:` was not a valid ARN"
+                "error": "Invalid ARN: `arn:aws:s3:eu-west-1:123456789012:` was not a valid ARN"
               },
               "operationInputs": [
                 {
@@ -10562,7 +10562,7 @@
                   },
                   "operationName": "GetObject",
                   "operationParams": {
-                    "Bucket": "arn:aws:s3:us-west-2:123456789012:",
+                    "Bucket": "arn:aws:s3:eu-west-1:123456789012:",
                     "Key": "key"
                   }
                 }
@@ -10573,7 +10573,7 @@
                 "UseDualStack": false,
                 "Accelerate": false,
                 "DisableAccessPoints": true,
-                "Bucket": "arn:aws:s3:us-west-2:123456789012:"
+                "Bucket": "arn:aws:s3:eu-west-1:123456789012:"
               }
             },
             {
@@ -10614,12 +10614,12 @@
                       {
                         "name": "sigv4",
                         "signingName": "s3",
-                        "signingRegion": "us-west-2",
+                        "signingRegion": "eu-west-1",
                         "disableDoubleEncoding": true
                       }
                     ]
                   },
-                  "url": "https://myendpoint-123456789012.s3-accesspoint-fips.dualstack.us-west-2.amazonaws.com"
+                  "url": "https://myendpoint-123456789012.s3-accesspoint-fips.dualstack.eu-west-1.amazonaws.com"
                 }
               },
               "operationInputs": [
@@ -10631,7 +10631,7 @@
                   },
                   "operationName": "GetObject",
                   "operationParams": {
-                    "Bucket": "arn:aws:s3:us-west-2:123456789012:accesspoint:myendpoint",
+                    "Bucket": "arn:aws:s3:eu-west-1:123456789012:accesspoint:myendpoint",
                     "Key": "key"
                   }
                 }
@@ -10642,7 +10642,7 @@
                 "UseDualStack": true,
                 "Accelerate": false,
                 "DisableAccessPoints": false,
-                "Bucket": "arn:aws:s3:us-west-2:123456789012:accesspoint:myendpoint"
+                "Bucket": "arn:aws:s3:eu-west-1:123456789012:accesspoint:myendpoint"
               }
             },
             {
@@ -10654,12 +10654,12 @@
                       {
                         "name": "sigv4",
                         "signingName": "s3",
-                        "signingRegion": "us-west-2",
+                        "signingRegion": "eu-west-1",
                         "disableDoubleEncoding": true
                       }
                     ]
                   },
-                  "url": "https://myendpoint-123456789012.s3-accesspoint.dualstack.us-west-2.amazonaws.com"
+                  "url": "https://myendpoint-123456789012.s3-accesspoint.dualstack.eu-west-1.amazonaws.com"
                 }
               },
               "operationInputs": [
@@ -10670,7 +10670,7 @@
                   },
                   "operationName": "GetObject",
                   "operationParams": {
-                    "Bucket": "arn:aws:s3:us-west-2:123456789012:accesspoint:myendpoint",
+                    "Bucket": "arn:aws:s3:eu-west-1:123456789012:accesspoint:myendpoint",
                     "Key": "key"
                   }
                 }
@@ -10681,7 +10681,7 @@
                 "UseDualStack": true,
                 "Accelerate": false,
                 "DisableAccessPoints": false,
-                "Bucket": "arn:aws:s3:us-west-2:123456789012:accesspoint:myendpoint"
+                "Bucket": "arn:aws:s3:eu-west-1:123456789012:accesspoint:myendpoint"
               }
             },
             {
@@ -10841,18 +10841,18 @@
                       {
                         "name": "sigv4",
                         "signingName": "s3",
-                        "signingRegion": "us-west-2",
+                        "signingRegion": "eu-west-1",
                         "disableDoubleEncoding": true
                       }
                     ]
                   },
-                  "url": "https://s3.dualstack.us-west-2.amazonaws.com/bucketname"
+                  "url": "https://s3.dualstack.eu-west-1.amazonaws.com/bucketname"
                 }
               },
               "operationInputs": [
                 {
                   "builtInParams": {
-                    "AWS::Region": "us-west-2",
+                    "AWS::Region": "eu-west-1",
                     "AWS::UseDualStack": true,
                     "AWS::S3::ForcePathStyle": true
                   },
@@ -10865,7 +10865,7 @@
               ],
               "params": {
                 "Bucket": "bucketname",
-                "Region": "us-west-2",
+                "Region": "eu-west-1",
                 "ForcePathStyle": true,
                 "UseFIPS": false,
                 "Accelerate": false,
@@ -10880,7 +10880,7 @@
               "operationInputs": [
                 {
                   "builtInParams": {
-                    "AWS::Region": "us-west-2",
+                    "AWS::Region": "eu-west-1",
                     "AWS::UseDualStack": true,
                     "SDK::Endpoint": "https://abc.com",
                     "AWS::S3::ForcePathStyle": true
@@ -10894,7 +10894,7 @@
               ],
               "params": {
                 "Bucket": "bucketname",
-                "Region": "us-west-2",
+                "Region": "eu-west-1",
                 "ForcePathStyle": true,
                 "UseFIPS": false,
                 "Accelerate": false,
@@ -10910,7 +10910,7 @@
               "operationInputs": [
                 {
                   "builtInParams": {
-                    "AWS::Region": "us-west-2",
+                    "AWS::Region": "eu-west-1",
                     "AWS::S3::ForcePathStyle": true
                   },
                   "operationName": "GetObject",
@@ -10924,7 +10924,7 @@
                 "Accelerate": false,
                 "Bucket": "arn:aws:s3::123456789012:accesspoint:mfzwi23gnjvgw.mrap",
                 "ForcePathStyle": true,
-                "Region": "us-west-2",
+                "Region": "eu-west-1",
                 "UseDualStack": false,
                 "UseFIPS": false
               }
@@ -10938,18 +10938,18 @@
                       {
                         "name": "sigv4",
                         "signingName": "s3",
-                        "signingRegion": "us-west-2",
+                        "signingRegion": "eu-west-1",
                         "disableDoubleEncoding": true
                       }
                     ]
                   },
-                  "url": "https://s3.dualstack.us-west-2.amazonaws.com/99_ab"
+                  "url": "https://s3.dualstack.eu-west-1.amazonaws.com/99_ab"
                 }
               },
               "operationInputs": [
                 {
                   "builtInParams": {
-                    "AWS::Region": "us-west-2",
+                    "AWS::Region": "eu-west-1",
                     "AWS::UseDualStack": true
                   },
                   "operationName": "GetObject",
@@ -10962,7 +10962,7 @@
               "params": {
                 "Accelerate": false,
                 "Bucket": "99_ab",
-                "Region": "us-west-2",
+                "Region": "eu-west-1",
                 "UseDualStack": true,
                 "UseFIPS": false
               }
@@ -10975,7 +10975,7 @@
               "operationInputs": [
                 {
                   "builtInParams": {
-                    "AWS::Region": "us-west-2",
+                    "AWS::Region": "eu-west-1",
                     "AWS::UseDualStack": true,
                     "SDK::Endpoint": "http://abc.com"
                   },
@@ -10989,7 +10989,7 @@
               "params": {
                 "Accelerate": false,
                 "Bucket": "99_ab",
-                "Region": "us-west-2",
+                "Region": "eu-west-1",
                 "UseDualStack": true,
                 "UseFIPS": false,
                 "Endpoint": "http://abc.com"
@@ -11004,18 +11004,18 @@
                       {
                         "name": "sigv4",
                         "signingName": "s3",
-                        "signingRegion": "us-west-2",
+                        "signingRegion": "eu-west-1",
                         "disableDoubleEncoding": true
                       }
                     ]
                   },
-                  "url": "https://s3.us-west-2.amazonaws.com/example.com%23"
+                  "url": "https://s3.eu-west-1.amazonaws.com/example.com%23"
                 }
               },
               "operationInputs": [
                 {
                   "builtInParams": {
-                    "AWS::Region": "us-west-2"
+                    "AWS::Region": "eu-west-1"
                   },
                   "operationName": "GetObject",
                   "operationParams": {
@@ -11026,7 +11026,7 @@
               ],
               "params": {
                 "Bucket": "example.com#",
-                "Region": "us-west-2",
+                "Region": "eu-west-1",
                 "UseDualStack": false,
                 "UseFIPS": false,
                 "Accelerate": false
@@ -11041,18 +11041,18 @@
                       {
                         "name": "sigv4",
                         "signingName": "s3",
-                        "signingRegion": "us-west-2",
+                        "signingRegion": "eu-west-1",
                         "disableDoubleEncoding": true
                       }
                     ]
                   },
-                  "url": "https://s3.us-west-2.amazonaws.com/bucket%20name"
+                  "url": "https://s3.eu-west-1.amazonaws.com/bucket%20name"
                 }
               },
               "operationInputs": [
                 {
                   "builtInParams": {
-                    "AWS::Region": "us-west-2"
+                    "AWS::Region": "eu-west-1"
                   },
                   "operationName": "GetObject",
                   "operationParams": {
@@ -11063,7 +11063,7 @@
               ],
               "params": {
                 "Bucket": "bucket name",
-                "Region": "us-west-2",
+                "Region": "eu-west-1",
                 "UseDualStack": false,
                 "UseFIPS": false,
                 "Accelerate": false
@@ -11083,13 +11083,13 @@
                       }
                     ]
                   },
-                  "url": "http://control.vpce-1a2b3c4d-5e6f.s3.us-west-2.vpce.amazonaws.com/99_ab"
+                  "url": "http://control.vpce-1a2b3c4d-5e6f.s3.eu-west-1.vpce.amazonaws.com/99_ab"
                 }
               },
               "params": {
                 "Accelerate": false,
                 "Bucket": "99_ab",
-                "Endpoint": "http://control.vpce-1a2b3c4d-5e6f.s3.us-west-2.vpce.amazonaws.com",
+                "Endpoint": "http://control.vpce-1a2b3c4d-5e6f.s3.eu-west-1.vpce.amazonaws.com",
                 "Region": "af-south-1",
                 "UseDualStack": false,
                 "UseFIPS": false
@@ -11109,13 +11109,13 @@
                       }
                     ]
                   },
-                  "url": "http://bucketname.control.vpce-1a2b3c4d-5e6f.s3.us-west-2.vpce.amazonaws.com/foo"
+                  "url": "http://bucketname.control.vpce-1a2b3c4d-5e6f.s3.eu-west-1.vpce.amazonaws.com/foo"
                 }
               },
               "params": {
                 "Accelerate": false,
                 "Bucket": "bucketname",
-                "Endpoint": "http://control.vpce-1a2b3c4d-5e6f.s3.us-west-2.vpce.amazonaws.com/foo",
+                "Endpoint": "http://control.vpce-1a2b3c4d-5e6f.s3.eu-west-1.vpce.amazonaws.com/foo",
                 "Region": "af-south-1",
                 "UseDualStack": false,
                 "UseFIPS": false
@@ -11135,14 +11135,14 @@
                       }
                     ]
                   },
-                  "url": "https://control.vpce-1a2b3c4d-5e6f.s3.us-west-2.vpce.amazonaws.com/99_ab"
+                  "url": "https://control.vpce-1a2b3c4d-5e6f.s3.eu-west-1.vpce.amazonaws.com/99_ab"
                 }
               },
               "operationInputs": [
                 {
                   "builtInParams": {
                     "AWS::Region": "af-south-1",
-                    "SDK::Endpoint": "https://control.vpce-1a2b3c4d-5e6f.s3.us-west-2.vpce.amazonaws.com"
+                    "SDK::Endpoint": "https://control.vpce-1a2b3c4d-5e6f.s3.eu-west-1.vpce.amazonaws.com"
                   },
                   "operationName": "GetObject",
                   "operationParams": {
@@ -11154,7 +11154,7 @@
               "params": {
                 "Accelerate": false,
                 "Bucket": "99_ab",
-                "Endpoint": "https://control.vpce-1a2b3c4d-5e6f.s3.us-west-2.vpce.amazonaws.com",
+                "Endpoint": "https://control.vpce-1a2b3c4d-5e6f.s3.eu-west-1.vpce.amazonaws.com",
                 "Region": "af-south-1",
                 "UseDualStack": false,
                 "UseFIPS": false
@@ -11216,12 +11216,12 @@
             {
               "documentation": "vanilla access point arn with region mismatch and UseArnRegion=false",
               "expect": {
-                "error": "Invalid configuration: region from ARN `us-east-1` does not match client region `us-west-2` and UseArnRegion is `false`"
+                "error": "Invalid configuration: region from ARN `us-east-1` does not match client region `eu-west-1` and UseArnRegion is `false`"
               },
               "operationInputs": [
                 {
                   "builtInParams": {
-                    "AWS::Region": "us-west-2",
+                    "AWS::Region": "eu-west-1",
                     "AWS::S3::UseArnRegion": false
                   },
                   "operationName": "GetObject",
@@ -11236,7 +11236,7 @@
                 "Bucket": "arn:aws:s3:us-east-1:123456789012:accesspoint:myendpoint",
                 "ForcePathStyle": false,
                 "UseArnRegion": false,
-                "Region": "us-west-2",
+                "Region": "eu-west-1",
                 "UseDualStack": false,
                 "UseFIPS": false
               }
@@ -11250,12 +11250,12 @@
                       {
                         "name": "sigv4",
                         "signingName": "s3",
-                        "signingRegion": "us-west-2",
+                        "signingRegion": "eu-west-1",
                         "disableDoubleEncoding": true
                       }
                     ]
                   },
-                  "url": "https://myendpoint-123456789012.s3-accesspoint.us-west-2.amazonaws.com"
+                  "url": "https://myendpoint-123456789012.s3-accesspoint.eu-west-1.amazonaws.com"
                 }
               },
               "operationInputs": [
@@ -11265,14 +11265,14 @@
                   },
                   "operationName": "GetObject",
                   "operationParams": {
-                    "Bucket": "arn:aws:s3:us-west-2:123456789012:accesspoint:myendpoint",
+                    "Bucket": "arn:aws:s3:eu-west-1:123456789012:accesspoint:myendpoint",
                     "Key": "key"
                   }
                 }
               ],
               "params": {
                 "Accelerate": false,
-                "Bucket": "arn:aws:s3:us-west-2:123456789012:accesspoint:myendpoint",
+                "Bucket": "arn:aws:s3:eu-west-1:123456789012:accesspoint:myendpoint",
                 "ForcePathStyle": false,
                 "Region": "us-east-1",
                 "UseDualStack": false,
@@ -11288,12 +11288,12 @@
                       {
                         "name": "sigv4",
                         "signingName": "s3",
-                        "signingRegion": "us-west-2",
+                        "signingRegion": "eu-west-1",
                         "disableDoubleEncoding": true
                       }
                     ]
                   },
-                  "url": "https://myendpoint-123456789012.s3-accesspoint.us-west-2.amazonaws.com"
+                  "url": "https://myendpoint-123456789012.s3-accesspoint.eu-west-1.amazonaws.com"
                 }
               },
               "operationInputs": [
@@ -11304,14 +11304,14 @@
                   },
                   "operationName": "GetObject",
                   "operationParams": {
-                    "Bucket": "arn:aws:s3:us-west-2:123456789012:accesspoint:myendpoint",
+                    "Bucket": "arn:aws:s3:eu-west-1:123456789012:accesspoint:myendpoint",
                     "Key": "key"
                   }
                 }
               ],
               "params": {
                 "Accelerate": false,
-                "Bucket": "arn:aws:s3:us-west-2:123456789012:accesspoint:myendpoint",
+                "Bucket": "arn:aws:s3:eu-west-1:123456789012:accesspoint:myendpoint",
                 "ForcePathStyle": false,
                 "UseArnRegion": true,
                 "Region": "us-east-1",
@@ -11535,7 +11535,7 @@
               }
             },
             {
-              "documentation": "UseGlobalEndpoints=true, region=us-west-2 uses the regional endpoint",
+              "documentation": "UseGlobalEndpoints=true, region=eu-west-1 uses the regional endpoint",
               "expect": {
                 "endpoint": {
                   "properties": {
@@ -11543,25 +11543,25 @@
                       {
                         "name": "sigv4",
                         "signingName": "s3",
-                        "signingRegion": "us-west-2",
+                        "signingRegion": "eu-west-1",
                         "disableDoubleEncoding": true
                       }
                     ]
                   },
-                  "url": "https://s3.us-west-2.amazonaws.com"
+                  "url": "https://s3.eu-west-1.amazonaws.com"
                 }
               },
               "operationInputs": [
                 {
                   "builtInParams": {
-                    "AWS::Region": "us-west-2",
+                    "AWS::Region": "eu-west-1",
                     "AWS::S3::UseGlobalEndpoint": true
                   },
                   "operationName": "ListBuckets"
                 }
               ],
               "params": {
-                "Region": "us-west-2",
+                "Region": "eu-west-1",
                 "UseGlobalEndpoint": true,
                 "UseFIPS": false,
                 "UseDualStack": false,
@@ -11745,7 +11745,7 @@
               }
             },
             {
-              "documentation": "UseGlobalEndpoints=true, region=us-west-2 with custom endpoint, uses custom",
+              "documentation": "UseGlobalEndpoints=true, region=eu-west-1 with custom endpoint, uses custom",
               "expect": {
                 "endpoint": {
                   "properties": {
@@ -11753,7 +11753,7 @@
                       {
                         "name": "sigv4",
                         "signingName": "s3",
-                        "signingRegion": "us-west-2",
+                        "signingRegion": "eu-west-1",
                         "disableDoubleEncoding": true
                       }
                     ]
@@ -11764,7 +11764,7 @@
               "operationInputs": [
                 {
                   "builtInParams": {
-                    "AWS::Region": "us-west-2",
+                    "AWS::Region": "eu-west-1",
                     "SDK::Endpoint": "https://example.com",
                     "AWS::S3::UseGlobalEndpoint": true
                   },
@@ -11772,7 +11772,7 @@
                 }
               ],
               "params": {
-                "Region": "us-west-2",
+                "Region": "eu-west-1",
                 "Endpoint": "https://example.com",
                 "UseGlobalEndpoint": true,
                 "UseFIPS": false,
@@ -12338,7 +12338,7 @@
               }
             },
             {
-              "documentation": "virtual addressing, UseGlobalEndpoint and us-west-2 region uses the regional endpoint",
+              "documentation": "virtual addressing, UseGlobalEndpoint and eu-west-1 region uses the regional endpoint",
               "expect": {
                 "endpoint": {
                   "properties": {
@@ -12346,18 +12346,18 @@
                       {
                         "name": "sigv4",
                         "signingName": "s3",
-                        "signingRegion": "us-west-2",
+                        "signingRegion": "eu-west-1",
                         "disableDoubleEncoding": true
                       }
                     ]
                   },
-                  "url": "https://bucket-name.s3.us-west-2.amazonaws.com"
+                  "url": "https://bucket-name.s3.eu-west-1.amazonaws.com"
                 }
               },
               "operationInputs": [
                 {
                   "builtInParams": {
-                    "AWS::Region": "us-west-2",
+                    "AWS::Region": "eu-west-1",
                     "AWS::S3::UseGlobalEndpoint": true
                   },
                   "operationName": "GetObject",
@@ -12368,7 +12368,7 @@
                 }
               ],
               "params": {
-                "Region": "us-west-2",
+                "Region": "eu-west-1",
                 "UseGlobalEndpoint": true,
                 "Bucket": "bucket-name",
                 "UseFIPS": false,
@@ -12725,7 +12725,7 @@
               }
             },
             {
-              "documentation": "ForcePathStyle, UseGlobalEndpoint us-west-2 region uses the regional endpoint",
+              "documentation": "ForcePathStyle, UseGlobalEndpoint eu-west-1 region uses the regional endpoint",
               "expect": {
                 "endpoint": {
                   "properties": {
@@ -12733,18 +12733,18 @@
                       {
                         "name": "sigv4",
                         "signingName": "s3",
-                        "signingRegion": "us-west-2",
+                        "signingRegion": "eu-west-1",
                         "disableDoubleEncoding": true
                       }
                     ]
                   },
-                  "url": "https://s3.us-west-2.amazonaws.com/bucket-name"
+                  "url": "https://s3.eu-west-1.amazonaws.com/bucket-name"
                 }
               },
               "operationInputs": [
                 {
                   "builtInParams": {
-                    "AWS::Region": "us-west-2",
+                    "AWS::Region": "eu-west-1",
                     "AWS::S3::ForcePathStyle": true,
                     "AWS::S3::UseGlobalEndpoint": true
                   },
@@ -12756,7 +12756,7 @@
                 }
               ],
               "params": {
-                "Region": "us-west-2",
+                "Region": "eu-west-1",
                 "Bucket": "bucket-name",
                 "UseGlobalEndpoint": true,
                 "ForcePathStyle": true,
@@ -12928,7 +12928,7 @@
                       {
                         "name": "sigv4",
                         "signingName": "s3",
-                        "signingRegion": "us-west-2",
+                        "signingRegion": "eu-west-1",
                         "disableDoubleEncoding": true
                       }
                     ]
@@ -12939,20 +12939,20 @@
               "operationInputs": [
                 {
                   "builtInParams": {
-                    "AWS::Region": "us-west-2",
+                    "AWS::Region": "eu-west-1",
                     "SDK::Endpoint": "http://beta.example.com:1234"
                   },
                   "operationName": "GetObject",
                   "operationParams": {
-                    "Bucket": "arn:aws:s3:us-west-2:123456789012:accesspoint:myendpoint",
+                    "Bucket": "arn:aws:s3:eu-west-1:123456789012:accesspoint:myendpoint",
                     "Key": "key"
                   }
                 }
               ],
               "params": {
                 "Endpoint": "http://beta.example.com:1234",
-                "Region": "us-west-2",
-                "Bucket": "arn:aws:s3:us-west-2:123456789012:accesspoint:myendpoint"
+                "Region": "eu-west-1",
+                "Bucket": "arn:aws:s3:eu-west-1:123456789012:accesspoint:myendpoint"
               }
             },
             {
@@ -12964,7 +12964,7 @@
                       {
                         "name": "sigv4",
                         "signingName": "s3",
-                        "signingRegion": "us-west-2",
+                        "signingRegion": "eu-west-1",
                         "disableDoubleEncoding": true
                       }
                     ]
@@ -12973,8 +12973,8 @@
                 }
               },
               "params": {
-                "Region": "us-west-2",
-                "Bucket": "arn:aws:s3:us-west-2:123456789012:accesspoint:myendpoint",
+                "Region": "eu-west-1",
+                "Bucket": "arn:aws:s3:eu-west-1:123456789012:accesspoint:myendpoint",
                 "Endpoint": "http://beta.example.com:1234/path",
                 "UseFIPS": false,
                 "UseDualStack": false,
@@ -12987,7 +12987,7 @@
                 "error": "A custom endpoint cannot be combined with FIPS"
               },
               "params": {
-                "Region": "us-west-2",
+                "Region": "eu-west-1",
                 "Endpoint": "http://beta.example.com:1234/path",
                 "UseFIPS": true,
                 "UseDualStack": false
@@ -12999,7 +12999,7 @@
                 "error": "Cannot set dual-stack in combination with a custom endpoint."
               },
               "params": {
-                "Region": "us-west-2",
+                "Region": "eu-west-1",
                 "Endpoint": "http://beta.example.com:1234/path",
                 "UseFIPS": true,
                 "UseDualStack": true
@@ -13011,7 +13011,7 @@
                 "error": "Cannot set dual-stack in combination with a custom endpoint."
               },
               "params": {
-                "Region": "us-west-2",
+                "Region": "eu-west-1",
                 "Endpoint": "http://beta.example.com:1234/path",
                 "UseFIPS": false,
                 "UseDualStack": true
@@ -13026,7 +13026,7 @@
                       {
                         "name": "sigv4",
                         "signingName": "s3",
-                        "signingRegion": "us-west-2",
+                        "signingRegion": "eu-west-1",
                         "disableDoubleEncoding": true
                       }
                     ]
@@ -13035,7 +13035,7 @@
                 }
               },
               "params": {
-                "Region": "us-west-2",
+                "Region": "eu-west-1",
                 "Endpoint": "http://beta.example.com:1234/path",
                 "UseFIPS": false,
                 "UseDualStack": false
@@ -13047,8 +13047,8 @@
                 "error": "Access points are not supported for this operation"
               },
               "params": {
-                "Region": "us-west-2",
-                "Bucket": "arn:aws:s3-object-lambda:us-west-2:123456789012:accesspoint:myendpoint",
+                "Region": "eu-west-1",
+                "Bucket": "arn:aws:s3-object-lambda:eu-west-1:123456789012:accesspoint:myendpoint",
                 "DisableAccessPoints": true
               }
             },
@@ -13061,16 +13061,16 @@
                       {
                         "name": "sigv4",
                         "signingName": "s3",
-                        "signingRegion": "us-west-2",
+                        "signingRegion": "eu-west-1",
                         "disableDoubleEncoding": true
                       }
                     ]
                   },
-                  "url": "https://s3-fips.us-west-2.amazonaws.com"
+                  "url": "https://s3-fips.eu-west-1.amazonaws.com"
                 }
               },
               "params": {
-                "Region": "us-west-2",
+                "Region": "eu-west-1",
                 "UseFIPS": true,
                 "UseDualStack": false
               }
@@ -13084,16 +13084,16 @@
                       {
                         "name": "sigv4",
                         "signingName": "s3",
-                        "signingRegion": "us-west-2",
+                        "signingRegion": "eu-west-1",
                         "disableDoubleEncoding": true
                       }
                     ]
                   },
-                  "url": "https://s3.us-west-2.amazonaws.com"
+                  "url": "https://s3.eu-west-1.amazonaws.com"
                 }
               },
               "params": {
-                "Region": "us-west-2",
+                "Region": "eu-west-1",
                 "UseFIPS": false,
                 "UseDualStack": false
               }
@@ -13107,16 +13107,16 @@
                       {
                         "name": "sigv4",
                         "signingName": "s3",
-                        "signingRegion": "us-west-2",
+                        "signingRegion": "eu-west-1",
                         "disableDoubleEncoding": true
                       }
                     ]
                   },
-                  "url": "https://s3-fips.dualstack.us-west-2.amazonaws.com"
+                  "url": "https://s3-fips.dualstack.eu-west-1.amazonaws.com"
                 }
               },
               "params": {
-                "Region": "us-west-2",
+                "Region": "eu-west-1",
                 "UseFIPS": true,
                 "UseDualStack": true
               }
@@ -13130,16 +13130,16 @@
                       {
                         "name": "sigv4",
                         "signingName": "s3",
-                        "signingRegion": "us-west-2",
+                        "signingRegion": "eu-west-1",
                         "disableDoubleEncoding": true
                       }
                     ]
                   },
-                  "url": "https://s3.dualstack.us-west-2.amazonaws.com"
+                  "url": "https://s3.dualstack.eu-west-1.amazonaws.com"
                 }
               },
               "params": {
-                "Region": "us-west-2",
+                "Region": "eu-west-1",
                 "UseFIPS": false,
                 "UseDualStack": true
               }
@@ -13877,7 +13877,7 @@
               },
               "params": {
                 "Region": "us-east-2",
-                "Bucket": "arn:aws:not-s3:us-west-2:123456789012::myendpoint"
+                "Bucket": "arn:aws:not-s3:eu-west-1:123456789012::myendpoint"
               }
             },
             {
@@ -14161,7 +14161,7 @@
               }
             },
             {
-              "documentation": "vanilla virtual addressing@us-west-2",
+              "documentation": "vanilla virtual addressing@eu-west-1",
               "expect": {
                 "endpoint": {
                   "properties": {
@@ -14169,18 +14169,18 @@
                       {
                         "name": "sigv4",
                         "signingName": "s3",
-                        "signingRegion": "us-west-2",
+                        "signingRegion": "eu-west-1",
                         "disableDoubleEncoding": true
                       }
                     ]
                   },
-                  "url": "https://bucket-name.s3.us-west-2.amazonaws.com"
+                  "url": "https://bucket-name.s3.eu-west-1.amazonaws.com"
                 }
               },
               "operationInputs": [
                 {
                   "builtInParams": {
-                    "AWS::Region": "us-west-2"
+                    "AWS::Region": "eu-west-1"
                   },
                   "operationName": "GetObject",
                   "operationParams": {
@@ -14193,13 +14193,13 @@
                 "Accelerate": false,
                 "Bucket": "bucket-name",
                 "ForcePathStyle": false,
-                "Region": "us-west-2",
+                "Region": "eu-west-1",
                 "UseDualStack": false,
                 "UseFIPS": false
               }
             },
             {
-              "documentation": "virtual addressing + dualstack@us-west-2",
+              "documentation": "virtual addressing + dualstack@eu-west-1",
               "expect": {
                 "endpoint": {
                   "properties": {
@@ -14207,18 +14207,18 @@
                       {
                         "name": "sigv4",
                         "signingName": "s3",
-                        "signingRegion": "us-west-2",
+                        "signingRegion": "eu-west-1",
                         "disableDoubleEncoding": true
                       }
                     ]
                   },
-                  "url": "https://bucket-name.s3.dualstack.us-west-2.amazonaws.com"
+                  "url": "https://bucket-name.s3.dualstack.eu-west-1.amazonaws.com"
                 }
               },
               "operationInputs": [
                 {
                   "builtInParams": {
-                    "AWS::Region": "us-west-2",
+                    "AWS::Region": "eu-west-1",
                     "AWS::UseDualStack": true
                   },
                   "operationName": "GetObject",
@@ -14232,13 +14232,13 @@
                 "Accelerate": false,
                 "Bucket": "bucket-name",
                 "ForcePathStyle": false,
-                "Region": "us-west-2",
+                "Region": "eu-west-1",
                 "UseDualStack": true,
                 "UseFIPS": false
               }
             },
             {
-              "documentation": "accelerate + dualstack@us-west-2",
+              "documentation": "accelerate + dualstack@eu-west-1",
               "expect": {
                 "endpoint": {
                   "properties": {
@@ -14246,7 +14246,7 @@
                       {
                         "name": "sigv4",
                         "signingName": "s3",
-                        "signingRegion": "us-west-2",
+                        "signingRegion": "eu-west-1",
                         "disableDoubleEncoding": true
                       }
                     ]
@@ -14257,7 +14257,7 @@
               "operationInputs": [
                 {
                   "builtInParams": {
-                    "AWS::Region": "us-west-2",
+                    "AWS::Region": "eu-west-1",
                     "AWS::UseDualStack": true,
                     "AWS::S3::Accelerate": true
                   },
@@ -14272,13 +14272,13 @@
                 "Accelerate": true,
                 "Bucket": "bucket-name",
                 "ForcePathStyle": false,
-                "Region": "us-west-2",
+                "Region": "eu-west-1",
                 "UseDualStack": true,
                 "UseFIPS": false
               }
             },
             {
-              "documentation": "accelerate (dualstack=false)@us-west-2",
+              "documentation": "accelerate (dualstack=false)@eu-west-1",
               "expect": {
                 "endpoint": {
                   "properties": {
@@ -14286,7 +14286,7 @@
                       {
                         "name": "sigv4",
                         "signingName": "s3",
-                        "signingRegion": "us-west-2",
+                        "signingRegion": "eu-west-1",
                         "disableDoubleEncoding": true
                       }
                     ]
@@ -14297,7 +14297,7 @@
               "operationInputs": [
                 {
                   "builtInParams": {
-                    "AWS::Region": "us-west-2",
+                    "AWS::Region": "eu-west-1",
                     "AWS::S3::Accelerate": true
                   },
                   "operationName": "GetObject",
@@ -14311,13 +14311,13 @@
                 "Accelerate": true,
                 "Bucket": "bucket-name",
                 "ForcePathStyle": false,
-                "Region": "us-west-2",
+                "Region": "eu-west-1",
                 "UseDualStack": false,
                 "UseFIPS": false
               }
             },
             {
-              "documentation": "virtual addressing + fips@us-west-2",
+              "documentation": "virtual addressing + fips@eu-west-1",
               "expect": {
                 "endpoint": {
                   "properties": {
@@ -14325,18 +14325,18 @@
                       {
                         "name": "sigv4",
                         "signingName": "s3",
-                        "signingRegion": "us-west-2",
+                        "signingRegion": "eu-west-1",
                         "disableDoubleEncoding": true
                       }
                     ]
                   },
-                  "url": "https://bucket-name.s3-fips.us-west-2.amazonaws.com"
+                  "url": "https://bucket-name.s3-fips.eu-west-1.amazonaws.com"
                 }
               },
               "operationInputs": [
                 {
                   "builtInParams": {
-                    "AWS::Region": "us-west-2",
+                    "AWS::Region": "eu-west-1",
                     "AWS::UseFIPS": true
                   },
                   "operationName": "GetObject",
@@ -14350,13 +14350,13 @@
                 "Accelerate": false,
                 "Bucket": "bucket-name",
                 "ForcePathStyle": false,
-                "Region": "us-west-2",
+                "Region": "eu-west-1",
                 "UseDualStack": false,
                 "UseFIPS": true
               }
             },
             {
-              "documentation": "virtual addressing + dualstack + fips@us-west-2",
+              "documentation": "virtual addressing + dualstack + fips@eu-west-1",
               "expect": {
                 "endpoint": {
                   "properties": {
@@ -14364,18 +14364,18 @@
                       {
                         "name": "sigv4",
                         "signingName": "s3",
-                        "signingRegion": "us-west-2",
+                        "signingRegion": "eu-west-1",
                         "disableDoubleEncoding": true
                       }
                     ]
                   },
-                  "url": "https://bucket-name.s3-fips.dualstack.us-west-2.amazonaws.com"
+                  "url": "https://bucket-name.s3-fips.dualstack.eu-west-1.amazonaws.com"
                 }
               },
               "operationInputs": [
                 {
                   "builtInParams": {
-                    "AWS::Region": "us-west-2",
+                    "AWS::Region": "eu-west-1",
                     "AWS::UseFIPS": true,
                     "AWS::UseDualStack": true
                   },
@@ -14390,20 +14390,20 @@
                 "Accelerate": false,
                 "Bucket": "bucket-name",
                 "ForcePathStyle": false,
-                "Region": "us-west-2",
+                "Region": "eu-west-1",
                 "UseDualStack": true,
                 "UseFIPS": true
               }
             },
             {
-              "documentation": "accelerate + fips = error@us-west-2",
+              "documentation": "accelerate + fips = error@eu-west-1",
               "expect": {
                 "error": "Accelerate cannot be used with FIPS"
               },
               "operationInputs": [
                 {
                   "builtInParams": {
-                    "AWS::Region": "us-west-2",
+                    "AWS::Region": "eu-west-1",
                     "AWS::UseFIPS": true,
                     "AWS::S3::Accelerate": true
                   },
@@ -14418,7 +14418,7 @@
                 "Accelerate": true,
                 "Bucket": "bucket-name",
                 "ForcePathStyle": false,
-                "Region": "us-west-2",
+                "Region": "eu-west-1",
                 "UseDualStack": false,
                 "UseFIPS": true
               }
@@ -14792,7 +14792,7 @@
               }
             },
             {
-              "documentation": "vanilla path style@us-west-2",
+              "documentation": "vanilla path style@eu-west-1",
               "expect": {
                 "endpoint": {
                   "properties": {
@@ -14800,18 +14800,18 @@
                       {
                         "name": "sigv4",
                         "signingName": "s3",
-                        "signingRegion": "us-west-2",
+                        "signingRegion": "eu-west-1",
                         "disableDoubleEncoding": true
                       }
                     ]
                   },
-                  "url": "https://s3.us-west-2.amazonaws.com/bucket-name"
+                  "url": "https://s3.eu-west-1.amazonaws.com/bucket-name"
                 }
               },
               "operationInputs": [
                 {
                   "builtInParams": {
-                    "AWS::Region": "us-west-2",
+                    "AWS::Region": "eu-west-1",
                     "AWS::S3::ForcePathStyle": true
                   },
                   "operationName": "GetObject",
@@ -14825,7 +14825,7 @@
                 "Accelerate": false,
                 "Bucket": "bucket-name",
                 "ForcePathStyle": true,
-                "Region": "us-west-2",
+                "Region": "eu-west-1",
                 "UseDualStack": false,
                 "UseFIPS": false
               }
@@ -14870,14 +14870,14 @@
               }
             },
             {
-              "documentation": "path style + accelerate = error@us-west-2",
+              "documentation": "path style + accelerate = error@eu-west-1",
               "expect": {
                 "error": "Path-style addressing cannot be used with S3 Accelerate"
               },
               "operationInputs": [
                 {
                   "builtInParams": {
-                    "AWS::Region": "us-west-2",
+                    "AWS::Region": "eu-west-1",
                     "AWS::S3::ForcePathStyle": true,
                     "AWS::S3::Accelerate": true
                   },
@@ -14892,13 +14892,13 @@
                 "Accelerate": true,
                 "Bucket": "bucket-name",
                 "ForcePathStyle": true,
-                "Region": "us-west-2",
+                "Region": "eu-west-1",
                 "UseDualStack": false,
                 "UseFIPS": false
               }
             },
             {
-              "documentation": "path style + dualstack@us-west-2",
+              "documentation": "path style + dualstack@eu-west-1",
               "expect": {
                 "endpoint": {
                   "properties": {
@@ -14906,18 +14906,18 @@
                       {
                         "name": "sigv4",
                         "signingName": "s3",
-                        "signingRegion": "us-west-2",
+                        "signingRegion": "eu-west-1",
                         "disableDoubleEncoding": true
                       }
                     ]
                   },
-                  "url": "https://s3.dualstack.us-west-2.amazonaws.com/bucket-name"
+                  "url": "https://s3.dualstack.eu-west-1.amazonaws.com/bucket-name"
                 }
               },
               "operationInputs": [
                 {
                   "builtInParams": {
-                    "AWS::Region": "us-west-2",
+                    "AWS::Region": "eu-west-1",
                     "AWS::UseDualStack": true,
                     "AWS::S3::ForcePathStyle": true
                   },
@@ -14932,20 +14932,20 @@
                 "Accelerate": false,
                 "Bucket": "bucket-name",
                 "ForcePathStyle": true,
-                "Region": "us-west-2",
+                "Region": "eu-west-1",
                 "UseDualStack": true,
                 "UseFIPS": false
               }
             },
             {
-              "documentation": "path style + arn is error@us-west-2",
+              "documentation": "path style + arn is error@eu-west-1",
               "expect": {
                 "error": "Path-style addressing cannot be used with ARN buckets"
               },
               "operationInputs": [
                 {
                   "builtInParams": {
-                    "AWS::Region": "us-west-2",
+                    "AWS::Region": "eu-west-1",
                     "AWS::S3::ForcePathStyle": true
                   },
                   "operationName": "GetObject",
@@ -14959,13 +14959,13 @@
                 "Accelerate": false,
                 "Bucket": "arn:PARTITION:s3-outposts:REGION:123456789012:outpost:op-01234567890123456:bucket:mybucket",
                 "ForcePathStyle": true,
-                "Region": "us-west-2",
+                "Region": "eu-west-1",
                 "UseDualStack": false,
                 "UseFIPS": false
               }
             },
             {
-              "documentation": "path style + invalid DNS name@us-west-2",
+              "documentation": "path style + invalid DNS name@eu-west-1",
               "expect": {
                 "endpoint": {
                   "properties": {
@@ -14973,18 +14973,18 @@
                       {
                         "name": "sigv4",
                         "signingName": "s3",
-                        "signingRegion": "us-west-2",
+                        "signingRegion": "eu-west-1",
                         "disableDoubleEncoding": true
                       }
                     ]
                   },
-                  "url": "https://s3.us-west-2.amazonaws.com/99a_b"
+                  "url": "https://s3.eu-west-1.amazonaws.com/99a_b"
                 }
               },
               "operationInputs": [
                 {
                   "builtInParams": {
-                    "AWS::Region": "us-west-2",
+                    "AWS::Region": "eu-west-1",
                     "AWS::S3::ForcePathStyle": true
                   },
                   "operationName": "GetObject",
@@ -14998,13 +14998,13 @@
                 "Accelerate": false,
                 "Bucket": "99a_b",
                 "ForcePathStyle": true,
-                "Region": "us-west-2",
+                "Region": "eu-west-1",
                 "UseDualStack": false,
                 "UseFIPS": false
               }
             },
             {
-              "documentation": "no path style + invalid DNS name@us-west-2",
+              "documentation": "no path style + invalid DNS name@eu-west-1",
               "expect": {
                 "endpoint": {
                   "properties": {
@@ -15012,18 +15012,18 @@
                       {
                         "name": "sigv4",
                         "signingName": "s3",
-                        "signingRegion": "us-west-2",
+                        "signingRegion": "eu-west-1",
                         "disableDoubleEncoding": true
                       }
                     ]
                   },
-                  "url": "https://s3.us-west-2.amazonaws.com/99a_b"
+                  "url": "https://s3.eu-west-1.amazonaws.com/99a_b"
                 }
               },
               "operationInputs": [
                 {
                   "builtInParams": {
-                    "AWS::Region": "us-west-2"
+                    "AWS::Region": "eu-west-1"
                   },
                   "operationName": "GetObject",
                   "operationParams": {
@@ -15035,7 +15035,7 @@
               "params": {
                 "Accelerate": false,
                 "Bucket": "99a_b",
-                "Region": "us-west-2",
+                "Region": "eu-west-1",
                 "UseDualStack": false,
                 "UseFIPS": false
               }
@@ -15529,7 +15529,7 @@
               }
             },
             {
-              "documentation": "virtual addressing + private link@us-west-2",
+              "documentation": "virtual addressing + private link@eu-west-1",
               "expect": {
                 "endpoint": {
                   "properties": {
@@ -15537,19 +15537,19 @@
                       {
                         "name": "sigv4",
                         "signingName": "s3",
-                        "signingRegion": "us-west-2",
+                        "signingRegion": "eu-west-1",
                         "disableDoubleEncoding": true
                       }
                     ]
                   },
-                  "url": "http://bucket-name.control.vpce-1a2b3c4d-5e6f.s3.us-west-2.vpce.amazonaws.com"
+                  "url": "http://bucket-name.control.vpce-1a2b3c4d-5e6f.s3.eu-west-1.vpce.amazonaws.com"
                 }
               },
               "operationInputs": [
                 {
                   "builtInParams": {
-                    "AWS::Region": "us-west-2",
-                    "SDK::Endpoint": "http://control.vpce-1a2b3c4d-5e6f.s3.us-west-2.vpce.amazonaws.com"
+                    "AWS::Region": "eu-west-1",
+                    "SDK::Endpoint": "http://control.vpce-1a2b3c4d-5e6f.s3.eu-west-1.vpce.amazonaws.com"
                   },
                   "operationName": "GetObject",
                   "operationParams": {
@@ -15562,14 +15562,14 @@
                 "Accelerate": false,
                 "Bucket": "bucket-name",
                 "ForcePathStyle": false,
-                "Endpoint": "http://control.vpce-1a2b3c4d-5e6f.s3.us-west-2.vpce.amazonaws.com",
-                "Region": "us-west-2",
+                "Endpoint": "http://control.vpce-1a2b3c4d-5e6f.s3.eu-west-1.vpce.amazonaws.com",
+                "Region": "eu-west-1",
                 "UseDualStack": false,
                 "UseFIPS": false
               }
             },
             {
-              "documentation": "path style + private link@us-west-2",
+              "documentation": "path style + private link@eu-west-1",
               "expect": {
                 "endpoint": {
                   "properties": {
@@ -15577,19 +15577,19 @@
                       {
                         "name": "sigv4",
                         "signingName": "s3",
-                        "signingRegion": "us-west-2",
+                        "signingRegion": "eu-west-1",
                         "disableDoubleEncoding": true
                       }
                     ]
                   },
-                  "url": "https://control.vpce-1a2b3c4d-5e6f.s3.us-west-2.vpce.amazonaws.com/bucket-name"
+                  "url": "https://control.vpce-1a2b3c4d-5e6f.s3.eu-west-1.vpce.amazonaws.com/bucket-name"
                 }
               },
               "operationInputs": [
                 {
                   "builtInParams": {
-                    "AWS::Region": "us-west-2",
-                    "SDK::Endpoint": "https://control.vpce-1a2b3c4d-5e6f.s3.us-west-2.vpce.amazonaws.com",
+                    "AWS::Region": "eu-west-1",
+                    "SDK::Endpoint": "https://control.vpce-1a2b3c4d-5e6f.s3.eu-west-1.vpce.amazonaws.com",
                     "AWS::S3::ForcePathStyle": true
                   },
                   "operationName": "GetObject",
@@ -15603,23 +15603,23 @@
                 "Accelerate": false,
                 "Bucket": "bucket-name",
                 "ForcePathStyle": true,
-                "Endpoint": "https://control.vpce-1a2b3c4d-5e6f.s3.us-west-2.vpce.amazonaws.com",
-                "Region": "us-west-2",
+                "Endpoint": "https://control.vpce-1a2b3c4d-5e6f.s3.eu-west-1.vpce.amazonaws.com",
+                "Region": "eu-west-1",
                 "UseDualStack": false,
                 "UseFIPS": false
               }
             },
             {
-              "documentation": "SDK::Host + FIPS@us-west-2",
+              "documentation": "SDK::Host + FIPS@eu-west-1",
               "expect": {
                 "error": "A custom endpoint cannot be combined with FIPS"
               },
               "operationInputs": [
                 {
                   "builtInParams": {
-                    "AWS::Region": "us-west-2",
+                    "AWS::Region": "eu-west-1",
                     "AWS::UseFIPS": true,
-                    "SDK::Endpoint": "https://control.vpce-1a2b3c4d-5e6f.s3.us-west-2.vpce.amazonaws.com"
+                    "SDK::Endpoint": "https://control.vpce-1a2b3c4d-5e6f.s3.eu-west-1.vpce.amazonaws.com"
                   },
                   "operationName": "GetObject",
                   "operationParams": {
@@ -15632,23 +15632,23 @@
                 "Accelerate": false,
                 "Bucket": "bucket-name",
                 "ForcePathStyle": false,
-                "Endpoint": "https://control.vpce-1a2b3c4d-5e6f.s3.us-west-2.vpce.amazonaws.com",
-                "Region": "us-west-2",
+                "Endpoint": "https://control.vpce-1a2b3c4d-5e6f.s3.eu-west-1.vpce.amazonaws.com",
+                "Region": "eu-west-1",
                 "UseDualStack": false,
                 "UseFIPS": true
               }
             },
             {
-              "documentation": "SDK::Host + DualStack@us-west-2",
+              "documentation": "SDK::Host + DualStack@eu-west-1",
               "expect": {
                 "error": "Cannot set dual-stack in combination with a custom endpoint."
               },
               "operationInputs": [
                 {
                   "builtInParams": {
-                    "AWS::Region": "us-west-2",
+                    "AWS::Region": "eu-west-1",
                     "AWS::UseDualStack": true,
-                    "SDK::Endpoint": "https://control.vpce-1a2b3c4d-5e6f.s3.us-west-2.vpce.amazonaws.com"
+                    "SDK::Endpoint": "https://control.vpce-1a2b3c4d-5e6f.s3.eu-west-1.vpce.amazonaws.com"
                   },
                   "operationName": "GetObject",
                   "operationParams": {
@@ -15661,22 +15661,22 @@
                 "Accelerate": false,
                 "Bucket": "bucket-name",
                 "ForcePathStyle": false,
-                "Endpoint": "https://control.vpce-1a2b3c4d-5e6f.s3.us-west-2.vpce.amazonaws.com",
-                "Region": "us-west-2",
+                "Endpoint": "https://control.vpce-1a2b3c4d-5e6f.s3.eu-west-1.vpce.amazonaws.com",
+                "Region": "eu-west-1",
                 "UseDualStack": true,
                 "UseFIPS": false
               }
             },
             {
-              "documentation": "SDK::HOST + accelerate@us-west-2",
+              "documentation": "SDK::HOST + accelerate@eu-west-1",
               "expect": {
                 "error": "A custom endpoint cannot be combined with S3 Accelerate"
               },
               "operationInputs": [
                 {
                   "builtInParams": {
-                    "AWS::Region": "us-west-2",
-                    "SDK::Endpoint": "http://control.vpce-1a2b3c4d-5e6f.s3.us-west-2.vpce.amazonaws.com",
+                    "AWS::Region": "eu-west-1",
+                    "SDK::Endpoint": "http://control.vpce-1a2b3c4d-5e6f.s3.eu-west-1.vpce.amazonaws.com",
                     "AWS::S3::Accelerate": true
                   },
                   "operationName": "GetObject",
@@ -15690,14 +15690,14 @@
                 "Accelerate": true,
                 "Bucket": "bucket-name",
                 "ForcePathStyle": false,
-                "Endpoint": "http://control.vpce-1a2b3c4d-5e6f.s3.us-west-2.vpce.amazonaws.com",
-                "Region": "us-west-2",
+                "Endpoint": "http://control.vpce-1a2b3c4d-5e6f.s3.eu-west-1.vpce.amazonaws.com",
+                "Region": "eu-west-1",
                 "UseDualStack": false,
                 "UseFIPS": false
               }
             },
             {
-              "documentation": "SDK::Host + access point ARN@us-west-2",
+              "documentation": "SDK::Host + access point ARN@eu-west-1",
               "expect": {
                 "endpoint": {
                   "properties": {
@@ -15705,7 +15705,7 @@
                       {
                         "name": "sigv4",
                         "signingName": "s3",
-                        "signingRegion": "us-west-2",
+                        "signingRegion": "eu-west-1",
                         "disableDoubleEncoding": true
                       }
                     ]
@@ -15716,22 +15716,22 @@
               "operationInputs": [
                 {
                   "builtInParams": {
-                    "AWS::Region": "us-west-2",
+                    "AWS::Region": "eu-west-1",
                     "SDK::Endpoint": "https://beta.example.com"
                   },
                   "operationName": "GetObject",
                   "operationParams": {
-                    "Bucket": "arn:aws:s3:us-west-2:123456789012:accesspoint:myendpoint",
+                    "Bucket": "arn:aws:s3:eu-west-1:123456789012:accesspoint:myendpoint",
                     "Key": "key"
                   }
                 }
               ],
               "params": {
                 "Accelerate": false,
-                "Bucket": "arn:aws:s3:us-west-2:123456789012:accesspoint:myendpoint",
+                "Bucket": "arn:aws:s3:eu-west-1:123456789012:accesspoint:myendpoint",
                 "ForcePathStyle": false,
                 "Endpoint": "https://beta.example.com",
-                "Region": "us-west-2",
+                "Region": "eu-west-1",
                 "UseDualStack": false,
                 "UseFIPS": false
               }
@@ -15750,14 +15750,14 @@
                       }
                     ]
                   },
-                  "url": "https://bucket-name.control.vpce-1a2b3c4d-5e6f.s3.us-west-2.vpce.amazonaws.com"
+                  "url": "https://bucket-name.control.vpce-1a2b3c4d-5e6f.s3.eu-west-1.vpce.amazonaws.com"
                 }
               },
               "operationInputs": [
                 {
                   "builtInParams": {
                     "AWS::Region": "cn-north-1",
-                    "SDK::Endpoint": "https://control.vpce-1a2b3c4d-5e6f.s3.us-west-2.vpce.amazonaws.com"
+                    "SDK::Endpoint": "https://control.vpce-1a2b3c4d-5e6f.s3.eu-west-1.vpce.amazonaws.com"
                   },
                   "operationName": "GetObject",
                   "operationParams": {
@@ -15770,7 +15770,7 @@
                 "Accelerate": false,
                 "Bucket": "bucket-name",
                 "ForcePathStyle": false,
-                "Endpoint": "https://control.vpce-1a2b3c4d-5e6f.s3.us-west-2.vpce.amazonaws.com",
+                "Endpoint": "https://control.vpce-1a2b3c4d-5e6f.s3.eu-west-1.vpce.amazonaws.com",
                 "Region": "cn-north-1",
                 "UseDualStack": false,
                 "UseFIPS": false
@@ -15790,14 +15790,14 @@
                       }
                     ]
                   },
-                  "url": "https://control.vpce-1a2b3c4d-5e6f.s3.us-west-2.vpce.amazonaws.com/bucket-name"
+                  "url": "https://control.vpce-1a2b3c4d-5e6f.s3.eu-west-1.vpce.amazonaws.com/bucket-name"
                 }
               },
               "operationInputs": [
                 {
                   "builtInParams": {
                     "AWS::Region": "cn-north-1",
-                    "SDK::Endpoint": "https://control.vpce-1a2b3c4d-5e6f.s3.us-west-2.vpce.amazonaws.com",
+                    "SDK::Endpoint": "https://control.vpce-1a2b3c4d-5e6f.s3.eu-west-1.vpce.amazonaws.com",
                     "AWS::S3::ForcePathStyle": true
                   },
                   "operationName": "GetObject",
@@ -15811,7 +15811,7 @@
                 "Accelerate": false,
                 "Bucket": "bucket-name",
                 "ForcePathStyle": true,
-                "Endpoint": "https://control.vpce-1a2b3c4d-5e6f.s3.us-west-2.vpce.amazonaws.com",
+                "Endpoint": "https://control.vpce-1a2b3c4d-5e6f.s3.eu-west-1.vpce.amazonaws.com",
                 "Region": "cn-north-1",
                 "UseDualStack": false,
                 "UseFIPS": false
@@ -15841,7 +15841,7 @@
                   "builtInParams": {
                     "AWS::Region": "cn-north-1",
                     "AWS::UseDualStack": true,
-                    "SDK::Endpoint": "https://control.vpce-1a2b3c4d-5e6f.s3.us-west-2.vpce.amazonaws.com"
+                    "SDK::Endpoint": "https://control.vpce-1a2b3c4d-5e6f.s3.eu-west-1.vpce.amazonaws.com"
                   },
                   "operationName": "GetObject",
                   "operationParams": {
@@ -15854,7 +15854,7 @@
                 "Accelerate": false,
                 "Bucket": "bucket-name",
                 "ForcePathStyle": false,
-                "Endpoint": "https://control.vpce-1a2b3c4d-5e6f.s3.us-west-2.vpce.amazonaws.com",
+                "Endpoint": "https://control.vpce-1a2b3c4d-5e6f.s3.eu-west-1.vpce.amazonaws.com",
                 "Region": "cn-north-1",
                 "UseDualStack": true,
                 "UseFIPS": false
@@ -15869,7 +15869,7 @@
                 "Accelerate": true,
                 "Bucket": "bucket-name",
                 "ForcePathStyle": false,
-                "Endpoint": "https://control.vpce-1a2b3c4d-5e6f.s3.us-west-2.vpce.amazonaws.com",
+                "Endpoint": "https://control.vpce-1a2b3c4d-5e6f.s3.eu-west-1.vpce.amazonaws.com",
                 "Region": "cn-north-1",
                 "UseDualStack": false,
                 "UseFIPS": false
@@ -15929,14 +15929,14 @@
                       }
                     ]
                   },
-                  "url": "https://bucket-name.control.vpce-1a2b3c4d-5e6f.s3.us-west-2.vpce.amazonaws.com"
+                  "url": "https://bucket-name.control.vpce-1a2b3c4d-5e6f.s3.eu-west-1.vpce.amazonaws.com"
                 }
               },
               "operationInputs": [
                 {
                   "builtInParams": {
                     "AWS::Region": "af-south-1",
-                    "SDK::Endpoint": "https://control.vpce-1a2b3c4d-5e6f.s3.us-west-2.vpce.amazonaws.com"
+                    "SDK::Endpoint": "https://control.vpce-1a2b3c4d-5e6f.s3.eu-west-1.vpce.amazonaws.com"
                   },
                   "operationName": "GetObject",
                   "operationParams": {
@@ -15949,7 +15949,7 @@
                 "Accelerate": false,
                 "Bucket": "bucket-name",
                 "ForcePathStyle": false,
-                "Endpoint": "https://control.vpce-1a2b3c4d-5e6f.s3.us-west-2.vpce.amazonaws.com",
+                "Endpoint": "https://control.vpce-1a2b3c4d-5e6f.s3.eu-west-1.vpce.amazonaws.com",
                 "Region": "af-south-1",
                 "UseDualStack": false,
                 "UseFIPS": false
@@ -15969,14 +15969,14 @@
                       }
                     ]
                   },
-                  "url": "https://control.vpce-1a2b3c4d-5e6f.s3.us-west-2.vpce.amazonaws.com/bucket-name"
+                  "url": "https://control.vpce-1a2b3c4d-5e6f.s3.eu-west-1.vpce.amazonaws.com/bucket-name"
                 }
               },
               "operationInputs": [
                 {
                   "builtInParams": {
                     "AWS::Region": "af-south-1",
-                    "SDK::Endpoint": "https://control.vpce-1a2b3c4d-5e6f.s3.us-west-2.vpce.amazonaws.com",
+                    "SDK::Endpoint": "https://control.vpce-1a2b3c4d-5e6f.s3.eu-west-1.vpce.amazonaws.com",
                     "AWS::S3::ForcePathStyle": true
                   },
                   "operationName": "GetObject",
@@ -15990,7 +15990,7 @@
                 "Accelerate": false,
                 "Bucket": "bucket-name",
                 "ForcePathStyle": true,
-                "Endpoint": "https://control.vpce-1a2b3c4d-5e6f.s3.us-west-2.vpce.amazonaws.com",
+                "Endpoint": "https://control.vpce-1a2b3c4d-5e6f.s3.eu-west-1.vpce.amazonaws.com",
                 "Region": "af-south-1",
                 "UseDualStack": false,
                 "UseFIPS": false
@@ -16006,7 +16006,7 @@
                   "builtInParams": {
                     "AWS::Region": "af-south-1",
                     "AWS::UseFIPS": true,
-                    "SDK::Endpoint": "https://control.vpce-1a2b3c4d-5e6f.s3.us-west-2.vpce.amazonaws.com"
+                    "SDK::Endpoint": "https://control.vpce-1a2b3c4d-5e6f.s3.eu-west-1.vpce.amazonaws.com"
                   },
                   "operationName": "GetObject",
                   "operationParams": {
@@ -16019,7 +16019,7 @@
                 "Accelerate": false,
                 "Bucket": "bucket-name",
                 "ForcePathStyle": false,
-                "Endpoint": "https://control.vpce-1a2b3c4d-5e6f.s3.us-west-2.vpce.amazonaws.com",
+                "Endpoint": "https://control.vpce-1a2b3c4d-5e6f.s3.eu-west-1.vpce.amazonaws.com",
                 "Region": "af-south-1",
                 "UseDualStack": false,
                 "UseFIPS": true
@@ -16035,7 +16035,7 @@
                   "builtInParams": {
                     "AWS::Region": "af-south-1",
                     "AWS::UseDualStack": true,
-                    "SDK::Endpoint": "https://control.vpce-1a2b3c4d-5e6f.s3.us-west-2.vpce.amazonaws.com"
+                    "SDK::Endpoint": "https://control.vpce-1a2b3c4d-5e6f.s3.eu-west-1.vpce.amazonaws.com"
                   },
                   "operationName": "GetObject",
                   "operationParams": {
@@ -16048,7 +16048,7 @@
                 "Accelerate": false,
                 "Bucket": "bucket-name",
                 "ForcePathStyle": false,
-                "Endpoint": "https://control.vpce-1a2b3c4d-5e6f.s3.us-west-2.vpce.amazonaws.com",
+                "Endpoint": "https://control.vpce-1a2b3c4d-5e6f.s3.eu-west-1.vpce.amazonaws.com",
                 "Region": "af-south-1",
                 "UseDualStack": true,
                 "UseFIPS": false
@@ -16063,7 +16063,7 @@
                 {
                   "builtInParams": {
                     "AWS::Region": "af-south-1",
-                    "SDK::Endpoint": "https://control.vpce-1a2b3c4d-5e6f.s3.us-west-2.vpce.amazonaws.com",
+                    "SDK::Endpoint": "https://control.vpce-1a2b3c4d-5e6f.s3.eu-west-1.vpce.amazonaws.com",
                     "AWS::S3::Accelerate": true
                   },
                   "operationName": "GetObject",
@@ -16077,7 +16077,7 @@
                 "Accelerate": true,
                 "Bucket": "bucket-name",
                 "ForcePathStyle": false,
-                "Endpoint": "https://control.vpce-1a2b3c4d-5e6f.s3.us-west-2.vpce.amazonaws.com",
+                "Endpoint": "https://control.vpce-1a2b3c4d-5e6f.s3.eu-west-1.vpce.amazonaws.com",
                 "Region": "af-south-1",
                 "UseDualStack": false,
                 "UseFIPS": false
@@ -16124,7 +16124,7 @@
               }
             },
             {
-              "documentation": "vanilla access point arn@us-west-2",
+              "documentation": "vanilla access point arn@eu-west-1",
               "expect": {
                 "endpoint": {
                   "properties": {
@@ -16132,37 +16132,37 @@
                       {
                         "name": "sigv4",
                         "signingName": "s3",
-                        "signingRegion": "us-west-2",
+                        "signingRegion": "eu-west-1",
                         "disableDoubleEncoding": true
                       }
                     ]
                   },
-                  "url": "https://myendpoint-123456789012.s3-accesspoint.us-west-2.amazonaws.com"
+                  "url": "https://myendpoint-123456789012.s3-accesspoint.eu-west-1.amazonaws.com"
                 }
               },
               "operationInputs": [
                 {
                   "builtInParams": {
-                    "AWS::Region": "us-west-2"
+                    "AWS::Region": "eu-west-1"
                   },
                   "operationName": "GetObject",
                   "operationParams": {
-                    "Bucket": "arn:aws:s3:us-west-2:123456789012:accesspoint:myendpoint",
+                    "Bucket": "arn:aws:s3:eu-west-1:123456789012:accesspoint:myendpoint",
                     "Key": "key"
                   }
                 }
               ],
               "params": {
                 "Accelerate": false,
-                "Bucket": "arn:aws:s3:us-west-2:123456789012:accesspoint:myendpoint",
+                "Bucket": "arn:aws:s3:eu-west-1:123456789012:accesspoint:myendpoint",
                 "ForcePathStyle": false,
-                "Region": "us-west-2",
+                "Region": "eu-west-1",
                 "UseDualStack": false,
                 "UseFIPS": false
               }
             },
             {
-              "documentation": "access point arn + FIPS@us-west-2",
+              "documentation": "access point arn + FIPS@eu-west-1",
               "expect": {
                 "endpoint": {
                   "properties": {
@@ -16170,65 +16170,65 @@
                       {
                         "name": "sigv4",
                         "signingName": "s3",
-                        "signingRegion": "us-west-2",
+                        "signingRegion": "eu-west-1",
                         "disableDoubleEncoding": true
                       }
                     ]
                   },
-                  "url": "https://myendpoint-123456789012.s3-accesspoint-fips.us-west-2.amazonaws.com"
+                  "url": "https://myendpoint-123456789012.s3-accesspoint-fips.eu-west-1.amazonaws.com"
                 }
               },
               "operationInputs": [
                 {
                   "builtInParams": {
-                    "AWS::Region": "us-west-2",
+                    "AWS::Region": "eu-west-1",
                     "AWS::UseFIPS": true
                   },
                   "operationName": "GetObject",
                   "operationParams": {
-                    "Bucket": "arn:aws:s3:us-west-2:123456789012:accesspoint:myendpoint",
+                    "Bucket": "arn:aws:s3:eu-west-1:123456789012:accesspoint:myendpoint",
                     "Key": "key"
                   }
                 }
               ],
               "params": {
                 "Accelerate": false,
-                "Bucket": "arn:aws:s3:us-west-2:123456789012:accesspoint:myendpoint",
+                "Bucket": "arn:aws:s3:eu-west-1:123456789012:accesspoint:myendpoint",
                 "ForcePathStyle": false,
-                "Region": "us-west-2",
+                "Region": "eu-west-1",
                 "UseDualStack": false,
                 "UseFIPS": true
               }
             },
             {
-              "documentation": "access point arn + accelerate = error@us-west-2",
+              "documentation": "access point arn + accelerate = error@eu-west-1",
               "expect": {
                 "error": "Access Points do not support S3 Accelerate"
               },
               "operationInputs": [
                 {
                   "builtInParams": {
-                    "AWS::Region": "us-west-2",
+                    "AWS::Region": "eu-west-1",
                     "AWS::S3::Accelerate": true
                   },
                   "operationName": "GetObject",
                   "operationParams": {
-                    "Bucket": "arn:aws:s3:us-west-2:123456789012:accesspoint:myendpoint",
+                    "Bucket": "arn:aws:s3:eu-west-1:123456789012:accesspoint:myendpoint",
                     "Key": "key"
                   }
                 }
               ],
               "params": {
                 "Accelerate": true,
-                "Bucket": "arn:aws:s3:us-west-2:123456789012:accesspoint:myendpoint",
+                "Bucket": "arn:aws:s3:eu-west-1:123456789012:accesspoint:myendpoint",
                 "ForcePathStyle": false,
-                "Region": "us-west-2",
+                "Region": "eu-west-1",
                 "UseDualStack": false,
                 "UseFIPS": false
               }
             },
             {
-              "documentation": "access point arn + FIPS + DualStack@us-west-2",
+              "documentation": "access point arn + FIPS + DualStack@eu-west-1",
               "expect": {
                 "endpoint": {
                   "properties": {
@@ -16236,33 +16236,33 @@
                       {
                         "name": "sigv4",
                         "signingName": "s3",
-                        "signingRegion": "us-west-2",
+                        "signingRegion": "eu-west-1",
                         "disableDoubleEncoding": true
                       }
                     ]
                   },
-                  "url": "https://myendpoint-123456789012.s3-accesspoint-fips.dualstack.us-west-2.amazonaws.com"
+                  "url": "https://myendpoint-123456789012.s3-accesspoint-fips.dualstack.eu-west-1.amazonaws.com"
                 }
               },
               "operationInputs": [
                 {
                   "builtInParams": {
-                    "AWS::Region": "us-west-2",
+                    "AWS::Region": "eu-west-1",
                     "AWS::UseFIPS": true,
                     "AWS::UseDualStack": true
                   },
                   "operationName": "GetObject",
                   "operationParams": {
-                    "Bucket": "arn:aws:s3:us-west-2:123456789012:accesspoint:myendpoint",
+                    "Bucket": "arn:aws:s3:eu-west-1:123456789012:accesspoint:myendpoint",
                     "Key": "key"
                   }
                 }
               ],
               "params": {
                 "Accelerate": false,
-                "Bucket": "arn:aws:s3:us-west-2:123456789012:accesspoint:myendpoint",
+                "Bucket": "arn:aws:s3:eu-west-1:123456789012:accesspoint:myendpoint",
                 "ForcePathStyle": false,
-                "Region": "us-west-2",
+                "Region": "eu-west-1",
                 "UseDualStack": true,
                 "UseFIPS": true
               }
@@ -16521,32 +16521,32 @@
                       {
                         "name": "sigv4",
                         "signingName": "s3-outposts",
-                        "signingRegion": "us-west-2",
+                        "signingRegion": "eu-west-1",
                         "disableDoubleEncoding": true
                       }
                     ]
                   },
-                  "url": "https://reports-123456789012.op-01234567890123456.s3-outposts.us-west-2.amazonaws.com"
+                  "url": "https://reports-123456789012.op-01234567890123456.s3-outposts.eu-west-1.amazonaws.com"
                 }
               },
               "operationInputs": [
                 {
                   "builtInParams": {
-                    "AWS::Region": "us-west-2"
+                    "AWS::Region": "eu-west-1"
                   },
                   "operationName": "GetObject",
                   "operationParams": {
-                    "Bucket": "arn:aws:s3-outposts:us-west-2:123456789012:outpost/op-01234567890123456/accesspoint/reports",
+                    "Bucket": "arn:aws:s3-outposts:eu-west-1:123456789012:outpost/op-01234567890123456/accesspoint/reports",
                     "Key": "key"
                   }
                 }
               ],
               "params": {
-                "Region": "us-west-2",
+                "Region": "eu-west-1",
                 "UseFIPS": false,
                 "UseDualStack": false,
                 "Accelerate": false,
-                "Bucket": "arn:aws:s3-outposts:us-west-2:123456789012:outpost/op-01234567890123456/accesspoint/reports"
+                "Bucket": "arn:aws:s3-outposts:eu-west-1:123456789012:outpost/op-01234567890123456/accesspoint/reports"
               }
             },
             {
@@ -16566,7 +16566,7 @@
                       {
                         "name": "sigv4",
                         "signingName": "s3-outposts",
-                        "signingRegion": "us-west-2",
+                        "signingRegion": "eu-west-1",
                         "disableDoubleEncoding": true
                       }
                     ]
@@ -16577,34 +16577,34 @@
               "operationInputs": [
                 {
                   "builtInParams": {
-                    "AWS::Region": "us-west-2",
+                    "AWS::Region": "eu-west-1",
                     "SDK::Endpoint": "https://example.amazonaws.com"
                   },
                   "operationName": "GetObject",
                   "operationParams": {
-                    "Bucket": "arn:aws:s3-outposts:us-west-2:123456789012:outpost/op-01234567890123456/accesspoint/reports",
+                    "Bucket": "arn:aws:s3-outposts:eu-west-1:123456789012:outpost/op-01234567890123456/accesspoint/reports",
                     "Key": "key"
                   }
                 }
               ],
               "params": {
-                "Region": "us-west-2",
+                "Region": "eu-west-1",
                 "UseFIPS": false,
                 "UseDualStack": false,
                 "Accelerate": false,
-                "Bucket": "arn:aws:s3-outposts:us-west-2:123456789012:outpost/op-01234567890123456/accesspoint/reports",
+                "Bucket": "arn:aws:s3-outposts:eu-west-1:123456789012:outpost/op-01234567890123456/accesspoint/reports",
                 "Endpoint": "https://example.amazonaws.com"
               }
             },
             {
               "documentation": "outposts arn with region mismatch and UseArnRegion=false",
               "expect": {
-                "error": "Invalid configuration: region from ARN `us-east-1` does not match client region `us-west-2` and UseArnRegion is `false`"
+                "error": "Invalid configuration: region from ARN `us-east-1` does not match client region `eu-west-1` and UseArnRegion is `false`"
               },
               "operationInputs": [
                 {
                   "builtInParams": {
-                    "AWS::Region": "us-west-2",
+                    "AWS::Region": "eu-west-1",
                     "AWS::S3::UseArnRegion": false
                   },
                   "operationName": "GetObject",
@@ -16619,7 +16619,7 @@
                 "Bucket": "arn:aws:s3-outposts:us-east-1:123456789012:outpost:op-01234567890123456:accesspoint:myaccesspoint",
                 "ForcePathStyle": false,
                 "UseArnRegion": false,
-                "Region": "us-west-2",
+                "Region": "eu-west-1",
                 "UseDualStack": false,
                 "UseFIPS": false
               }
@@ -16627,12 +16627,12 @@
             {
               "documentation": "outposts arn with region mismatch, custom region and UseArnRegion=false",
               "expect": {
-                "error": "Invalid configuration: region from ARN `us-east-1` does not match client region `us-west-2` and UseArnRegion is `false`"
+                "error": "Invalid configuration: region from ARN `us-east-1` does not match client region `eu-west-1` and UseArnRegion is `false`"
               },
               "operationInputs": [
                 {
                   "builtInParams": {
-                    "AWS::Region": "us-west-2",
+                    "AWS::Region": "eu-west-1",
                     "SDK::Endpoint": "https://example.com",
                     "AWS::S3::UseArnRegion": false
                   },
@@ -16649,7 +16649,7 @@
                 "Endpoint": "https://example.com",
                 "ForcePathStyle": false,
                 "UseArnRegion": false,
-                "Region": "us-west-2",
+                "Region": "eu-west-1",
                 "UseDualStack": false,
                 "UseFIPS": false
               }
@@ -16682,7 +16682,7 @@
               "operationInputs": [
                 {
                   "builtInParams": {
-                    "AWS::Region": "us-west-2",
+                    "AWS::Region": "eu-west-1",
                     "AWS::S3::UseArnRegion": true
                   },
                   "operationName": "GetObject",
@@ -16697,7 +16697,7 @@
                 "Bucket": "arn:aws:s3-outposts:us-east-1:123456789012:outpost:op-01234567890123456:accesspoint:myaccesspoint",
                 "ForcePathStyle": false,
                 "UseArnRegion": true,
-                "Region": "us-west-2",
+                "Region": "eu-west-1",
                 "UseDualStack": false,
                 "UseFIPS": false
               }
@@ -16730,7 +16730,7 @@
               "operationInputs": [
                 {
                   "builtInParams": {
-                    "AWS::Region": "us-west-2"
+                    "AWS::Region": "eu-west-1"
                   },
                   "operationName": "GetObject",
                   "operationParams": {
@@ -16743,7 +16743,7 @@
                 "Accelerate": false,
                 "Bucket": "arn:aws:s3-outposts:us-east-1:123456789012:outpost:op-01234567890123456:accesspoint:myaccesspoint",
                 "ForcePathStyle": false,
-                "Region": "us-west-2",
+                "Region": "eu-west-1",
                 "UseDualStack": false,
                 "UseFIPS": false
               }
@@ -16756,7 +16756,7 @@
               "operationInputs": [
                 {
                   "builtInParams": {
-                    "AWS::Region": "us-west-2",
+                    "AWS::Region": "eu-west-1",
                     "AWS::S3::UseArnRegion": true
                   },
                   "operationName": "GetObject",
@@ -16771,7 +16771,7 @@
                 "Bucket": "arn:aws:s3-outposts:cn-north-1:123456789012:outpost:op-01234567890123456:accesspoint:myaccesspoint",
                 "ForcePathStyle": false,
                 "UseArnRegion": true,
-                "Region": "us-west-2",
+                "Region": "eu-west-1",
                 "UseDualStack": false,
                 "UseFIPS": false
               }
@@ -16833,7 +16833,7 @@
                 "UseFIPS": false,
                 "UseDualStack": true,
                 "Accelerate": false,
-                "Bucket": "arn:aws:s3-outposts:us-west-2:123456789012:outpost/op-01234567890123456/accesspoint/reports"
+                "Bucket": "arn:aws:s3-outposts:eu-west-1:123456789012:outpost/op-01234567890123456/accesspoint/reports"
               }
             },
             {
@@ -16846,7 +16846,7 @@
                 "UseFIPS": true,
                 "UseDualStack": false,
                 "Accelerate": false,
-                "Bucket": "arn:aws:s3-outposts:us-west-2:123456789012:outpost/op-01234567890123456/accesspoint/reports"
+                "Bucket": "arn:aws:s3-outposts:eu-west-1:123456789012:outpost/op-01234567890123456/accesspoint/reports"
               }
             },
             {
@@ -16859,7 +16859,7 @@
                 "UseFIPS": false,
                 "UseDualStack": false,
                 "Accelerate": true,
-                "Bucket": "arn:aws:s3-outposts:us-west-2:123456789012:outpost/op-01234567890123456/accesspoint/reports"
+                "Bucket": "arn:aws:s3-outposts:eu-west-1:123456789012:outpost/op-01234567890123456/accesspoint/reports"
               }
             },
             {
@@ -16868,11 +16868,11 @@
                 "error": "Invalid Arn: Outpost Access Point ARN contains sub resources"
               },
               "params": {
-                "Region": "us-west-2",
+                "Region": "eu-west-1",
                 "UseFIPS": false,
                 "UseDualStack": false,
                 "Accelerate": false,
-                "Bucket": "arn:aws:s3-outposts:us-west-2:123456789012:outpost:op-01234567890123456:accesspoint:mybucket:object:foo"
+                "Bucket": "arn:aws:s3-outposts:eu-west-1:123456789012:outpost:op-01234567890123456:accesspoint:mybucket:object:foo"
               }
             },
             {
@@ -16915,7 +16915,7 @@
               }
             },
             {
-              "documentation": "object lambda @us-west-2",
+              "documentation": "object lambda @eu-west-1",
               "expect": {
                 "endpoint": {
                   "properties": {
@@ -16923,38 +16923,38 @@
                       {
                         "name": "sigv4",
                         "signingName": "s3-object-lambda",
-                        "signingRegion": "us-west-2",
+                        "signingRegion": "eu-west-1",
                         "disableDoubleEncoding": true
                       }
                     ]
                   },
-                  "url": "https://mybanner-123456789012.s3-object-lambda.us-west-2.amazonaws.com"
+                  "url": "https://mybanner-123456789012.s3-object-lambda.eu-west-1.amazonaws.com"
                 }
               },
               "operationInputs": [
                 {
                   "builtInParams": {
-                    "AWS::Region": "us-west-2",
+                    "AWS::Region": "eu-west-1",
                     "AWS::S3::UseArnRegion": false
                   },
                   "operationName": "GetObject",
                   "operationParams": {
-                    "Bucket": "arn:aws:s3-object-lambda:us-west-2:123456789012:accesspoint/mybanner",
+                    "Bucket": "arn:aws:s3-object-lambda:eu-west-1:123456789012:accesspoint/mybanner",
                     "Key": "key"
                   }
                 }
               ],
               "params": {
-                "Region": "us-west-2",
+                "Region": "eu-west-1",
                 "UseFIPS": false,
                 "UseDualStack": false,
                 "Accelerate": false,
                 "UseArnRegion": false,
-                "Bucket": "arn:aws:s3-object-lambda:us-west-2:123456789012:accesspoint/mybanner"
+                "Bucket": "arn:aws:s3-object-lambda:eu-west-1:123456789012:accesspoint/mybanner"
               }
             },
             {
-              "documentation": "object lambda, colon resource deliminator @us-west-2",
+              "documentation": "object lambda, colon resource deliminator @eu-west-1",
               "expect": {
                 "endpoint": {
                   "properties": {
@@ -16962,38 +16962,38 @@
                       {
                         "name": "sigv4",
                         "signingName": "s3-object-lambda",
-                        "signingRegion": "us-west-2",
+                        "signingRegion": "eu-west-1",
                         "disableDoubleEncoding": true
                       }
                     ]
                   },
-                  "url": "https://mybanner-123456789012.s3-object-lambda.us-west-2.amazonaws.com"
+                  "url": "https://mybanner-123456789012.s3-object-lambda.eu-west-1.amazonaws.com"
                 }
               },
               "operationInputs": [
                 {
                   "builtInParams": {
-                    "AWS::Region": "us-west-2",
+                    "AWS::Region": "eu-west-1",
                     "AWS::S3::UseArnRegion": false
                   },
                   "operationName": "GetObject",
                   "operationParams": {
-                    "Bucket": "arn:aws:s3-object-lambda:us-west-2:123456789012:accesspoint:mybanner",
+                    "Bucket": "arn:aws:s3-object-lambda:eu-west-1:123456789012:accesspoint:mybanner",
                     "Key": "key"
                   }
                 }
               ],
               "params": {
-                "Region": "us-west-2",
+                "Region": "eu-west-1",
                 "UseFIPS": false,
                 "UseDualStack": false,
                 "Accelerate": false,
                 "UseArnRegion": false,
-                "Bucket": "arn:aws:s3-object-lambda:us-west-2:123456789012:accesspoint:mybanner"
+                "Bucket": "arn:aws:s3-object-lambda:eu-west-1:123456789012:accesspoint:mybanner"
               }
             },
             {
-              "documentation": "object lambda @us-east-1, client region us-west-2, useArnRegion=true",
+              "documentation": "object lambda @us-east-1, client region eu-west-1, useArnRegion=true",
               "expect": {
                 "endpoint": {
                   "properties": {
@@ -17012,7 +17012,7 @@
               "operationInputs": [
                 {
                   "builtInParams": {
-                    "AWS::Region": "us-west-2",
+                    "AWS::Region": "eu-west-1",
                     "AWS::S3::UseArnRegion": true
                   },
                   "operationName": "GetObject",
@@ -17023,7 +17023,7 @@
                 }
               ],
               "params": {
-                "Region": "us-west-2",
+                "Region": "eu-west-1",
                 "UseFIPS": false,
                 "UseDualStack": false,
                 "Accelerate": false,
@@ -17164,7 +17164,7 @@
               }
             },
             {
-              "documentation": "object lambda @cn-north-1, client region us-west-2 (cross partition), useArnRegion=true",
+              "documentation": "object lambda @cn-north-1, client region eu-west-1 (cross partition), useArnRegion=true",
               "expect": {
                 "error": "Client was configured for partition `aws` but ARN (`arn:aws-cn:s3-object-lambda:cn-north-1:123456789012:accesspoint/mybanner`) has `aws-cn`"
               },
@@ -17198,24 +17198,24 @@
               "operationInputs": [
                 {
                   "builtInParams": {
-                    "AWS::Region": "us-west-2",
+                    "AWS::Region": "eu-west-1",
                     "AWS::UseDualStack": true,
                     "AWS::S3::UseArnRegion": false
                   },
                   "operationName": "GetObject",
                   "operationParams": {
-                    "Bucket": "arn:aws:s3-object-lambda:us-west-2:123456789012:accesspoint/mybanner",
+                    "Bucket": "arn:aws:s3-object-lambda:eu-west-1:123456789012:accesspoint/mybanner",
                     "Key": "key"
                   }
                 }
               ],
               "params": {
-                "Region": "us-west-2",
+                "Region": "eu-west-1",
                 "UseFIPS": false,
                 "UseDualStack": true,
                 "Accelerate": false,
                 "UseArnRegion": false,
-                "Bucket": "arn:aws:s3-object-lambda:us-west-2:123456789012:accesspoint/mybanner"
+                "Bucket": "arn:aws:s3-object-lambda:eu-west-1:123456789012:accesspoint/mybanner"
               }
             },
             {
@@ -17292,51 +17292,51 @@
               "operationInputs": [
                 {
                   "builtInParams": {
-                    "AWS::Region": "us-west-2",
+                    "AWS::Region": "eu-west-1",
                     "AWS::S3::Accelerate": true,
                     "AWS::S3::UseArnRegion": false
                   },
                   "operationName": "GetObject",
                   "operationParams": {
-                    "Bucket": "arn:aws:s3-object-lambda:us-west-2:123456789012:accesspoint/mybanner",
+                    "Bucket": "arn:aws:s3-object-lambda:eu-west-1:123456789012:accesspoint/mybanner",
                     "Key": "key"
                   }
                 }
               ],
               "params": {
-                "Region": "us-west-2",
+                "Region": "eu-west-1",
                 "UseFIPS": false,
                 "UseDualStack": false,
                 "Accelerate": true,
                 "UseArnRegion": false,
-                "Bucket": "arn:aws:s3-object-lambda:us-west-2:123456789012:accesspoint/mybanner"
+                "Bucket": "arn:aws:s3-object-lambda:eu-west-1:123456789012:accesspoint/mybanner"
               }
             },
             {
               "documentation": "object lambda with invalid arn - bad service and someresource",
               "expect": {
-                "error": "Invalid ARN: Unrecognized format: arn:aws:sqs:us-west-2:123456789012:someresource (type: someresource)"
+                "error": "Invalid ARN: Unrecognized format: arn:aws:sqs:eu-west-1:123456789012:someresource (type: someresource)"
               },
               "operationInputs": [
                 {
                   "builtInParams": {
-                    "AWS::Region": "us-west-2",
+                    "AWS::Region": "eu-west-1",
                     "AWS::S3::UseArnRegion": false
                   },
                   "operationName": "GetObject",
                   "operationParams": {
-                    "Bucket": "arn:aws:sqs:us-west-2:123456789012:someresource",
+                    "Bucket": "arn:aws:sqs:eu-west-1:123456789012:someresource",
                     "Key": "key"
                   }
                 }
               ],
               "params": {
-                "Region": "us-west-2",
+                "Region": "eu-west-1",
                 "UseFIPS": false,
                 "UseDualStack": false,
                 "Accelerate": false,
                 "UseArnRegion": false,
-                "Bucket": "arn:aws:sqs:us-west-2:123456789012:someresource"
+                "Bucket": "arn:aws:sqs:eu-west-1:123456789012:someresource"
               }
             },
             {
@@ -17345,12 +17345,12 @@
                 "error": "Invalid ARN: Object Lambda ARNs only support `accesspoint` arn types, but found: `bucket_name`"
               },
               "params": {
-                "Region": "us-west-2",
+                "Region": "eu-west-1",
                 "UseFIPS": false,
                 "UseDualStack": false,
                 "Accelerate": false,
                 "UseArnRegion": false,
-                "Bucket": "arn:aws:s3-object-lambda:us-west-2:123456789012:bucket_name:mybucket"
+                "Bucket": "arn:aws:s3-object-lambda:eu-west-1:123456789012:bucket_name:mybucket"
               }
             },
             {
@@ -17359,7 +17359,7 @@
                 "error": "Invalid ARN: bucket ARN is missing a region"
               },
               "params": {
-                "Region": "us-west-2",
+                "Region": "eu-west-1",
                 "UseFIPS": false,
                 "UseDualStack": false,
                 "Accelerate": false,
@@ -17373,12 +17373,12 @@
                 "error": "Invalid ARN: Missing account id"
               },
               "params": {
-                "Region": "us-west-2",
+                "Region": "eu-west-1",
                 "UseFIPS": false,
                 "UseDualStack": false,
                 "Accelerate": false,
                 "UseArnRegion": true,
-                "Bucket": "arn:aws:s3-object-lambda:us-west-2::accesspoint/mybanner"
+                "Bucket": "arn:aws:s3-object-lambda:eu-west-1::accesspoint/mybanner"
               }
             },
             {
@@ -17389,23 +17389,23 @@
               "operationInputs": [
                 {
                   "builtInParams": {
-                    "AWS::Region": "us-west-2",
+                    "AWS::Region": "eu-west-1",
                     "AWS::S3::UseArnRegion": true
                   },
                   "operationName": "GetObject",
                   "operationParams": {
-                    "Bucket": "arn:aws:s3-object-lambda:us-west-2:123.45678.9012:accesspoint:mybucket",
+                    "Bucket": "arn:aws:s3-object-lambda:eu-west-1:123.45678.9012:accesspoint:mybucket",
                     "Key": "key"
                   }
                 }
               ],
               "params": {
-                "Region": "us-west-2",
+                "Region": "eu-west-1",
                 "UseFIPS": false,
                 "UseDualStack": false,
                 "Accelerate": false,
                 "UseArnRegion": true,
-                "Bucket": "arn:aws:s3-object-lambda:us-west-2:123.45678.9012:accesspoint:mybucket"
+                "Bucket": "arn:aws:s3-object-lambda:eu-west-1:123.45678.9012:accesspoint:mybucket"
               }
             },
             {
@@ -17414,12 +17414,12 @@
                 "error": "Invalid ARN: Expected a resource of the format `accesspoint:<accesspoint name>` but no name was provided"
               },
               "params": {
-                "Region": "us-west-2",
+                "Region": "eu-west-1",
                 "UseFIPS": false,
                 "UseDualStack": false,
                 "Accelerate": false,
                 "UseArnRegion": true,
-                "Bucket": "arn:aws:s3-object-lambda:us-west-2:123456789012:accesspoint"
+                "Bucket": "arn:aws:s3-object-lambda:eu-west-1:123456789012:accesspoint"
               }
             },
             {
@@ -17428,12 +17428,12 @@
                 "error": "Invalid ARN: The access point name may only contain a-z, A-Z, 0-9 and `-`. Found: `*`"
               },
               "params": {
-                "Region": "us-west-2",
+                "Region": "eu-west-1",
                 "UseFIPS": false,
                 "UseDualStack": false,
                 "Accelerate": false,
                 "UseArnRegion": true,
-                "Bucket": "arn:aws:s3-object-lambda:us-west-2:123456789012:accesspoint:*"
+                "Bucket": "arn:aws:s3-object-lambda:eu-west-1:123456789012:accesspoint:*"
               }
             },
             {
@@ -17442,12 +17442,12 @@
                 "error": "Invalid ARN: The access point name may only contain a-z, A-Z, 0-9 and `-`. Found: `my.bucket`"
               },
               "params": {
-                "Region": "us-west-2",
+                "Region": "eu-west-1",
                 "UseFIPS": false,
                 "UseDualStack": false,
                 "Accelerate": false,
                 "UseArnRegion": true,
-                "Bucket": "arn:aws:s3-object-lambda:us-west-2:123456789012:accesspoint:my.bucket"
+                "Bucket": "arn:aws:s3-object-lambda:eu-west-1:123456789012:accesspoint:my.bucket"
               }
             },
             {
@@ -17456,12 +17456,12 @@
                 "error": "Invalid ARN: The ARN may only contain a single resource component after `accesspoint`."
               },
               "params": {
-                "Region": "us-west-2",
+                "Region": "eu-west-1",
                 "UseFIPS": false,
                 "UseDualStack": false,
                 "Accelerate": false,
                 "UseArnRegion": true,
-                "Bucket": "arn:aws:s3-object-lambda:us-west-2:123456789012:accesspoint:mybucket:object:foo"
+                "Bucket": "arn:aws:s3-object-lambda:eu-west-1:123456789012:accesspoint:mybucket:object:foo"
               }
             },
             {
@@ -17473,7 +17473,7 @@
                       {
                         "name": "sigv4",
                         "signingName": "s3-object-lambda",
-                        "signingRegion": "us-west-2",
+                        "signingRegion": "eu-west-1",
                         "disableDoubleEncoding": true
                       }
                     ]
@@ -17484,36 +17484,36 @@
               "operationInputs": [
                 {
                   "builtInParams": {
-                    "AWS::Region": "us-west-2",
+                    "AWS::Region": "eu-west-1",
                     "SDK::Endpoint": "https://my-endpoint.com",
                     "AWS::S3::UseArnRegion": false
                   },
                   "operationName": "GetObject",
                   "operationParams": {
-                    "Bucket": "arn:aws:s3-object-lambda:us-west-2:123456789012:accesspoint/mybanner",
+                    "Bucket": "arn:aws:s3-object-lambda:eu-west-1:123456789012:accesspoint/mybanner",
                     "Key": "key"
                   }
                 }
               ],
               "params": {
-                "Region": "us-west-2",
+                "Region": "eu-west-1",
                 "UseFIPS": false,
                 "UseDualStack": false,
                 "Accelerate": false,
                 "UseArnRegion": false,
-                "Bucket": "arn:aws:s3-object-lambda:us-west-2:123456789012:accesspoint/mybanner",
+                "Bucket": "arn:aws:s3-object-lambda:eu-west-1:123456789012:accesspoint/mybanner",
                 "Endpoint": "https://my-endpoint.com"
               }
             },
             {
               "documentation": "object lambda arn with region mismatch and UseArnRegion=false",
               "expect": {
-                "error": "Invalid configuration: region from ARN `us-east-1` does not match client region `us-west-2` and UseArnRegion is `false`"
+                "error": "Invalid configuration: region from ARN `us-east-1` does not match client region `eu-west-1` and UseArnRegion is `false`"
               },
               "operationInputs": [
                 {
                   "builtInParams": {
-                    "AWS::Region": "us-west-2",
+                    "AWS::Region": "eu-west-1",
                     "AWS::S3::UseArnRegion": false
                   },
                   "operationName": "GetObject",
@@ -17528,7 +17528,7 @@
                 "Bucket": "arn:aws:s3-object-lambda:us-east-1:123456789012:accesspoint/mybanner",
                 "ForcePathStyle": false,
                 "UseArnRegion": false,
-                "Region": "us-west-2",
+                "Region": "eu-west-1",
                 "UseDualStack": false,
                 "UseFIPS": false
               }
@@ -18053,19 +18053,19 @@
                       {
                         "name": "sigv4-s3express",
                         "signingName": "s3express",
-                        "signingRegion": "us-west-2",
+                        "signingRegion": "eu-west-1",
                         "disableDoubleEncoding": true
                       }
                     ],
                     "backend": "S3Express"
                   },
-                  "url": "https://mybucket--test-zone-ab1--x-s3.s3express-test-zone-ab1.us-west-2.amazonaws.com"
+                  "url": "https://mybucket--test-zone-ab1--x-s3.s3express-test-zone-ab1.eu-west-1.amazonaws.com"
                 }
               },
               "operationInputs": [
                 {
                   "builtInParams": {
-                    "AWS::Region": "us-west-2"
+                    "AWS::Region": "eu-west-1"
                   },
                   "operationName": "GetObject",
                   "operationParams": {
@@ -18075,7 +18075,7 @@
                 }
               ],
               "params": {
-                "Region": "us-west-2",
+                "Region": "eu-west-1",
                 "Bucket": "mybucket--test-zone-ab1--x-s3",
                 "UseFIPS": false,
                 "UseDualStack": false,
@@ -18092,19 +18092,19 @@
                       {
                         "name": "sigv4-s3express",
                         "signingName": "s3express",
-                        "signingRegion": "us-west-2",
+                        "signingRegion": "eu-west-1",
                         "disableDoubleEncoding": true
                       }
                     ],
                     "backend": "S3Express"
                   },
-                  "url": "https://myaccesspoint--test-zone-ab1--xa-s3.s3express-test-zone-ab1.us-west-2.amazonaws.com"
+                  "url": "https://myaccesspoint--test-zone-ab1--xa-s3.s3express-test-zone-ab1.eu-west-1.amazonaws.com"
                 }
               },
               "operationInputs": [
                 {
                   "builtInParams": {
-                    "AWS::Region": "us-west-2"
+                    "AWS::Region": "eu-west-1"
                   },
                   "operationName": "GetObject",
                   "operationParams": {
@@ -18114,7 +18114,7 @@
                 }
               ],
               "params": {
-                "Region": "us-west-2",
+                "Region": "eu-west-1",
                 "Bucket": "myaccesspoint--test-zone-ab1--xa-s3",
                 "UseFIPS": false,
                 "UseDualStack": false,
@@ -18131,19 +18131,19 @@
                       {
                         "name": "sigv4-s3express",
                         "signingName": "s3express",
-                        "signingRegion": "us-west-2",
+                        "signingRegion": "eu-west-1",
                         "disableDoubleEncoding": true
                       }
                     ],
                     "backend": "S3Express"
                   },
-                  "url": "https://mybucket--test1-zone-ab1--x-s3.s3express-test1-zone-ab1.us-west-2.amazonaws.com"
+                  "url": "https://mybucket--test1-zone-ab1--x-s3.s3express-test1-zone-ab1.eu-west-1.amazonaws.com"
                 }
               },
               "operationInputs": [
                 {
                   "builtInParams": {
-                    "AWS::Region": "us-west-2"
+                    "AWS::Region": "eu-west-1"
                   },
                   "operationName": "GetObject",
                   "operationParams": {
@@ -18153,7 +18153,7 @@
                 }
               ],
               "params": {
-                "Region": "us-west-2",
+                "Region": "eu-west-1",
                 "Bucket": "mybucket--test1-zone-ab1--x-s3",
                 "UseFIPS": false,
                 "UseDualStack": false,
@@ -18170,19 +18170,19 @@
                       {
                         "name": "sigv4-s3express",
                         "signingName": "s3express",
-                        "signingRegion": "us-west-2",
+                        "signingRegion": "eu-west-1",
                         "disableDoubleEncoding": true
                       }
                     ],
                     "backend": "S3Express"
                   },
-                  "url": "https://myaccesspoint--test1-zone-ab1--xa-s3.s3express-test1-zone-ab1.us-west-2.amazonaws.com"
+                  "url": "https://myaccesspoint--test1-zone-ab1--xa-s3.s3express-test1-zone-ab1.eu-west-1.amazonaws.com"
                 }
               },
               "operationInputs": [
                 {
                   "builtInParams": {
-                    "AWS::Region": "us-west-2"
+                    "AWS::Region": "eu-west-1"
                   },
                   "operationName": "GetObject",
                   "operationParams": {
@@ -18192,7 +18192,7 @@
                 }
               ],
               "params": {
-                "Region": "us-west-2",
+                "Region": "eu-west-1",
                 "Bucket": "myaccesspoint--test1-zone-ab1--xa-s3",
                 "UseFIPS": false,
                 "UseDualStack": false,
@@ -18209,19 +18209,19 @@
                       {
                         "name": "sigv4-s3express",
                         "signingName": "s3express",
-                        "signingRegion": "us-west-2",
+                        "signingRegion": "eu-west-1",
                         "disableDoubleEncoding": true
                       }
                     ],
                     "backend": "S3Express"
                   },
-                  "url": "https://mybucket--test1-long1-zone-ab1--x-s3.s3express-test1-long1-zone-ab1.us-west-2.amazonaws.com"
+                  "url": "https://mybucket--test1-long1-zone-ab1--x-s3.s3express-test1-long1-zone-ab1.eu-west-1.amazonaws.com"
                 }
               },
               "operationInputs": [
                 {
                   "builtInParams": {
-                    "AWS::Region": "us-west-2"
+                    "AWS::Region": "eu-west-1"
                   },
                   "operationName": "GetObject",
                   "operationParams": {
@@ -18231,7 +18231,7 @@
                 }
               ],
               "params": {
-                "Region": "us-west-2",
+                "Region": "eu-west-1",
                 "Bucket": "mybucket--test1-long1-zone-ab1--x-s3",
                 "UseFIPS": false,
                 "UseDualStack": false,
@@ -18248,19 +18248,19 @@
                       {
                         "name": "sigv4-s3express",
                         "signingName": "s3express",
-                        "signingRegion": "us-west-2",
+                        "signingRegion": "eu-west-1",
                         "disableDoubleEncoding": true
                       }
                     ],
                     "backend": "S3Express"
                   },
-                  "url": "https://myaccesspoint--test1-long1-zone-ab1--xa-s3.s3express-test1-long1-zone-ab1.us-west-2.amazonaws.com"
+                  "url": "https://myaccesspoint--test1-long1-zone-ab1--xa-s3.s3express-test1-long1-zone-ab1.eu-west-1.amazonaws.com"
                 }
               },
               "operationInputs": [
                 {
                   "builtInParams": {
-                    "AWS::Region": "us-west-2"
+                    "AWS::Region": "eu-west-1"
                   },
                   "operationName": "GetObject",
                   "operationParams": {
@@ -18270,7 +18270,7 @@
                 }
               ],
               "params": {
-                "Region": "us-west-2",
+                "Region": "eu-west-1",
                 "Bucket": "myaccesspoint--test1-long1-zone-ab1--xa-s3",
                 "UseFIPS": false,
                 "UseDualStack": false,
@@ -18421,19 +18421,19 @@
                       {
                         "name": "sigv4-s3express",
                         "signingName": "s3express",
-                        "signingRegion": "us-west-2",
+                        "signingRegion": "eu-west-1",
                         "disableDoubleEncoding": true
                       }
                     ],
                     "backend": "S3Express"
                   },
-                  "url": "https://mybucket--test-zone-ab1--x-s3.s3express-fips-test-zone-ab1.us-west-2.amazonaws.com"
+                  "url": "https://mybucket--test-zone-ab1--x-s3.s3express-fips-test-zone-ab1.eu-west-1.amazonaws.com"
                 }
               },
               "operationInputs": [
                 {
                   "builtInParams": {
-                    "AWS::Region": "us-west-2",
+                    "AWS::Region": "eu-west-1",
                     "AWS::UseFIPS": true
                   },
                   "operationName": "GetObject",
@@ -18444,7 +18444,7 @@
                 }
               ],
               "params": {
-                "Region": "us-west-2",
+                "Region": "eu-west-1",
                 "Bucket": "mybucket--test-zone-ab1--x-s3",
                 "UseFIPS": true,
                 "UseDualStack": false,
@@ -18461,19 +18461,19 @@
                       {
                         "name": "sigv4-s3express",
                         "signingName": "s3express",
-                        "signingRegion": "us-west-2",
+                        "signingRegion": "eu-west-1",
                         "disableDoubleEncoding": true
                       }
                     ],
                     "backend": "S3Express"
                   },
-                  "url": "https://myaccesspoint--test-zone-ab1--xa-s3.s3express-fips-test-zone-ab1.us-west-2.amazonaws.com"
+                  "url": "https://myaccesspoint--test-zone-ab1--xa-s3.s3express-fips-test-zone-ab1.eu-west-1.amazonaws.com"
                 }
               },
               "operationInputs": [
                 {
                   "builtInParams": {
-                    "AWS::Region": "us-west-2",
+                    "AWS::Region": "eu-west-1",
                     "AWS::UseFIPS": true
                   },
                   "operationName": "GetObject",
@@ -18484,7 +18484,7 @@
                 }
               ],
               "params": {
-                "Region": "us-west-2",
+                "Region": "eu-west-1",
                 "Bucket": "myaccesspoint--test-zone-ab1--xa-s3",
                 "UseFIPS": true,
                 "UseDualStack": false,
@@ -18501,19 +18501,19 @@
                       {
                         "name": "sigv4-s3express",
                         "signingName": "s3express",
-                        "signingRegion": "us-west-2",
+                        "signingRegion": "eu-west-1",
                         "disableDoubleEncoding": true
                       }
                     ],
                     "backend": "S3Express"
                   },
-                  "url": "https://mybucket--test1-zone-ab1--x-s3.s3express-fips-test1-zone-ab1.us-west-2.amazonaws.com"
+                  "url": "https://mybucket--test1-zone-ab1--x-s3.s3express-fips-test1-zone-ab1.eu-west-1.amazonaws.com"
                 }
               },
               "operationInputs": [
                 {
                   "builtInParams": {
-                    "AWS::Region": "us-west-2",
+                    "AWS::Region": "eu-west-1",
                     "AWS::UseFIPS": true
                   },
                   "operationName": "GetObject",
@@ -18524,7 +18524,7 @@
                 }
               ],
               "params": {
-                "Region": "us-west-2",
+                "Region": "eu-west-1",
                 "Bucket": "mybucket--test1-zone-ab1--x-s3",
                 "UseFIPS": true,
                 "UseDualStack": false,
@@ -18541,19 +18541,19 @@
                       {
                         "name": "sigv4-s3express",
                         "signingName": "s3express",
-                        "signingRegion": "us-west-2",
+                        "signingRegion": "eu-west-1",
                         "disableDoubleEncoding": true
                       }
                     ],
                     "backend": "S3Express"
                   },
-                  "url": "https://myaccesspoint--test1-zone-ab1--xa-s3.s3express-fips-test1-zone-ab1.us-west-2.amazonaws.com"
+                  "url": "https://myaccesspoint--test1-zone-ab1--xa-s3.s3express-fips-test1-zone-ab1.eu-west-1.amazonaws.com"
                 }
               },
               "operationInputs": [
                 {
                   "builtInParams": {
-                    "AWS::Region": "us-west-2",
+                    "AWS::Region": "eu-west-1",
                     "AWS::UseFIPS": true
                   },
                   "operationName": "GetObject",
@@ -18564,7 +18564,7 @@
                 }
               ],
               "params": {
-                "Region": "us-west-2",
+                "Region": "eu-west-1",
                 "Bucket": "myaccesspoint--test1-zone-ab1--xa-s3",
                 "UseFIPS": true,
                 "UseDualStack": false,
@@ -18581,19 +18581,19 @@
                       {
                         "name": "sigv4-s3express",
                         "signingName": "s3express",
-                        "signingRegion": "us-west-2",
+                        "signingRegion": "eu-west-1",
                         "disableDoubleEncoding": true
                       }
                     ],
                     "backend": "S3Express"
                   },
-                  "url": "https://mybucket--test1-long1-zone-ab1--x-s3.s3express-fips-test1-long1-zone-ab1.us-west-2.amazonaws.com"
+                  "url": "https://mybucket--test1-long1-zone-ab1--x-s3.s3express-fips-test1-long1-zone-ab1.eu-west-1.amazonaws.com"
                 }
               },
               "operationInputs": [
                 {
                   "builtInParams": {
-                    "AWS::Region": "us-west-2",
+                    "AWS::Region": "eu-west-1",
                     "AWS::UseFIPS": true
                   },
                   "operationName": "GetObject",
@@ -18604,7 +18604,7 @@
                 }
               ],
               "params": {
-                "Region": "us-west-2",
+                "Region": "eu-west-1",
                 "Bucket": "mybucket--test1-long1-zone-ab1--x-s3",
                 "UseFIPS": true,
                 "UseDualStack": false,
@@ -18621,19 +18621,19 @@
                       {
                         "name": "sigv4-s3express",
                         "signingName": "s3express",
-                        "signingRegion": "us-west-2",
+                        "signingRegion": "eu-west-1",
                         "disableDoubleEncoding": true
                       }
                     ],
                     "backend": "S3Express"
                   },
-                  "url": "https://myaccesspoint--test1-long1-zone-ab1--xa-s3.s3express-fips-test1-long1-zone-ab1.us-west-2.amazonaws.com"
+                  "url": "https://myaccesspoint--test1-long1-zone-ab1--xa-s3.s3express-fips-test1-long1-zone-ab1.eu-west-1.amazonaws.com"
                 }
               },
               "operationInputs": [
                 {
                   "builtInParams": {
-                    "AWS::Region": "us-west-2",
+                    "AWS::Region": "eu-west-1",
                     "AWS::UseFIPS": true
                   },
                   "operationName": "GetObject",
@@ -18644,7 +18644,7 @@
                 }
               ],
               "params": {
-                "Region": "us-west-2",
+                "Region": "eu-west-1",
                 "Bucket": "myaccesspoint--test1-long1-zone-ab1--xa-s3",
                 "UseFIPS": true,
                 "UseDualStack": false,
@@ -18661,19 +18661,19 @@
                       {
                         "name": "sigv4-s3express",
                         "signingName": "s3express",
-                        "signingRegion": "us-west-2",
+                        "signingRegion": "eu-west-1",
                         "disableDoubleEncoding": true
                       }
                     ],
                     "backend": "S3Express"
                   },
-                  "url": "https://mybucket--test1-az1--x-s3.s3express-test1-az1.us-west-2.amazonaws.com"
+                  "url": "https://mybucket--test1-az1--x-s3.s3express-test1-az1.eu-west-1.amazonaws.com"
                 }
               },
               "operationInputs": [
                 {
                   "builtInParams": {
-                    "AWS::Region": "us-west-2"
+                    "AWS::Region": "eu-west-1"
                   },
                   "operationName": "GetObject",
                   "operationParams": {
@@ -18683,7 +18683,7 @@
                 }
               ],
               "params": {
-                "Region": "us-west-2",
+                "Region": "eu-west-1",
                 "Bucket": "mybucket--test1-az1--x-s3",
                 "UseFIPS": false,
                 "UseDualStack": false,
@@ -18700,19 +18700,19 @@
                       {
                         "name": "sigv4-s3express",
                         "signingName": "s3express",
-                        "signingRegion": "us-west-2",
+                        "signingRegion": "eu-west-1",
                         "disableDoubleEncoding": true
                       }
                     ],
                     "backend": "S3Express"
                   },
-                  "url": "https://myaccesspoint--test1-az1--xa-s3.s3express-test1-az1.us-west-2.amazonaws.com"
+                  "url": "https://myaccesspoint--test1-az1--xa-s3.s3express-test1-az1.eu-west-1.amazonaws.com"
                 }
               },
               "operationInputs": [
                 {
                   "builtInParams": {
-                    "AWS::Region": "us-west-2"
+                    "AWS::Region": "eu-west-1"
                   },
                   "operationName": "GetObject",
                   "operationParams": {
@@ -18722,7 +18722,7 @@
                 }
               ],
               "params": {
-                "Region": "us-west-2",
+                "Region": "eu-west-1",
                 "Bucket": "myaccesspoint--test1-az1--xa-s3",
                 "UseFIPS": false,
                 "UseDualStack": false,
@@ -18739,19 +18739,19 @@
                       {
                         "name": "sigv4-s3express",
                         "signingName": "s3express",
-                        "signingRegion": "us-west-2",
+                        "signingRegion": "eu-west-1",
                         "disableDoubleEncoding": true
                       }
                     ],
                     "backend": "S3Express"
                   },
-                  "url": "https://mybucket--test1-az1--x-s3.s3express-fips-test1-az1.us-west-2.amazonaws.com"
+                  "url": "https://mybucket--test1-az1--x-s3.s3express-fips-test1-az1.eu-west-1.amazonaws.com"
                 }
               },
               "operationInputs": [
                 {
                   "builtInParams": {
-                    "AWS::Region": "us-west-2",
+                    "AWS::Region": "eu-west-1",
                     "AWS::UseFIPS": true
                   },
                   "operationName": "GetObject",
@@ -18762,7 +18762,7 @@
                 }
               ],
               "params": {
-                "Region": "us-west-2",
+                "Region": "eu-west-1",
                 "Bucket": "mybucket--test1-az1--x-s3",
                 "UseFIPS": true,
                 "UseDualStack": false,
@@ -18779,19 +18779,19 @@
                       {
                         "name": "sigv4-s3express",
                         "signingName": "s3express",
-                        "signingRegion": "us-west-2",
+                        "signingRegion": "eu-west-1",
                         "disableDoubleEncoding": true
                       }
                     ],
                     "backend": "S3Express"
                   },
-                  "url": "https://myaccesspoint--test1-az1--xa-s3.s3express-fips-test1-az1.us-west-2.amazonaws.com"
+                  "url": "https://myaccesspoint--test1-az1--xa-s3.s3express-fips-test1-az1.eu-west-1.amazonaws.com"
                 }
               },
               "operationInputs": [
                 {
                   "builtInParams": {
-                    "AWS::Region": "us-west-2",
+                    "AWS::Region": "eu-west-1",
                     "AWS::UseFIPS": true
                   },
                   "operationName": "GetObject",
@@ -18802,7 +18802,7 @@
                 }
               ],
               "params": {
-                "Region": "us-west-2",
+                "Region": "eu-west-1",
                 "Bucket": "myaccesspoint--test1-az1--xa-s3",
                 "UseFIPS": true,
                 "UseDualStack": false,
@@ -19018,17 +19018,17 @@
                       {
                         "name": "sigv4",
                         "signingName": "s3express",
-                        "signingRegion": "us-west-2",
+                        "signingRegion": "eu-west-1",
                         "disableDoubleEncoding": true
                       }
                     ],
                     "backend": "S3Express"
                   },
-                  "url": "https://mybucket--usw2-az1--x-s3.s3express-usw2-az1.us-west-2.amazonaws.com"
+                  "url": "https://mybucket--usw2-az1--x-s3.s3express-usw2-az1.eu-west-1.amazonaws.com"
                 }
               },
               "params": {
-                "Region": "us-west-2",
+                "Region": "eu-west-1",
                 "Bucket": "mybucket--usw2-az1--x-s3",
                 "UseFIPS": false,
                 "UseDualStack": false,
@@ -19045,17 +19045,17 @@
                       {
                         "name": "sigv4",
                         "signingName": "s3express",
-                        "signingRegion": "us-west-2",
+                        "signingRegion": "eu-west-1",
                         "disableDoubleEncoding": true
                       }
                     ],
                     "backend": "S3Express"
                   },
-                  "url": "https://myaccesspoint--usw2-az1--xa-s3.s3express-usw2-az1.us-west-2.amazonaws.com"
+                  "url": "https://myaccesspoint--usw2-az1--xa-s3.s3express-usw2-az1.eu-west-1.amazonaws.com"
                 }
               },
               "params": {
-                "Region": "us-west-2",
+                "Region": "eu-west-1",
                 "Bucket": "myaccesspoint--usw2-az1--xa-s3",
                 "UseFIPS": false,
                 "UseDualStack": false,
@@ -19072,17 +19072,17 @@
                       {
                         "name": "sigv4",
                         "signingName": "s3express",
-                        "signingRegion": "us-west-2",
+                        "signingRegion": "eu-west-1",
                         "disableDoubleEncoding": true
                       }
                     ],
                     "backend": "S3Express"
                   },
-                  "url": "https://mybucket--test-zone-ab1--x-s3.s3express-test-zone-ab1.us-west-2.amazonaws.com"
+                  "url": "https://mybucket--test-zone-ab1--x-s3.s3express-test-zone-ab1.eu-west-1.amazonaws.com"
                 }
               },
               "params": {
-                "Region": "us-west-2",
+                "Region": "eu-west-1",
                 "Bucket": "mybucket--test-zone-ab1--x-s3",
                 "UseFIPS": false,
                 "UseDualStack": false,
@@ -19099,17 +19099,17 @@
                       {
                         "name": "sigv4",
                         "signingName": "s3express",
-                        "signingRegion": "us-west-2",
+                        "signingRegion": "eu-west-1",
                         "disableDoubleEncoding": true
                       }
                     ],
                     "backend": "S3Express"
                   },
-                  "url": "https://myaccesspoint--test-zone-ab1--xa-s3.s3express-test-zone-ab1.us-west-2.amazonaws.com"
+                  "url": "https://myaccesspoint--test-zone-ab1--xa-s3.s3express-test-zone-ab1.eu-west-1.amazonaws.com"
                 }
               },
               "params": {
-                "Region": "us-west-2",
+                "Region": "eu-west-1",
                 "Bucket": "myaccesspoint--test-zone-ab1--xa-s3",
                 "UseFIPS": false,
                 "UseDualStack": false,
@@ -19126,17 +19126,17 @@
                       {
                         "name": "sigv4",
                         "signingName": "s3express",
-                        "signingRegion": "us-west-2",
+                        "signingRegion": "eu-west-1",
                         "disableDoubleEncoding": true
                       }
                     ],
                     "backend": "S3Express"
                   },
-                  "url": "https://mybucket--usw2-az1--x-s3.s3express-fips-usw2-az1.us-west-2.amazonaws.com"
+                  "url": "https://mybucket--usw2-az1--x-s3.s3express-fips-usw2-az1.eu-west-1.amazonaws.com"
                 }
               },
               "params": {
-                "Region": "us-west-2",
+                "Region": "eu-west-1",
                 "Bucket": "mybucket--usw2-az1--x-s3",
                 "UseFIPS": true,
                 "UseDualStack": false,
@@ -19153,17 +19153,17 @@
                       {
                         "name": "sigv4",
                         "signingName": "s3express",
-                        "signingRegion": "us-west-2",
+                        "signingRegion": "eu-west-1",
                         "disableDoubleEncoding": true
                       }
                     ],
                     "backend": "S3Express"
                   },
-                  "url": "https://myaccesspoint--usw2-az1--xa-s3.s3express-fips-usw2-az1.us-west-2.amazonaws.com"
+                  "url": "https://myaccesspoint--usw2-az1--xa-s3.s3express-fips-usw2-az1.eu-west-1.amazonaws.com"
                 }
               },
               "params": {
-                "Region": "us-west-2",
+                "Region": "eu-west-1",
                 "Bucket": "myaccesspoint--usw2-az1--xa-s3",
                 "UseFIPS": true,
                 "UseDualStack": false,
@@ -19180,17 +19180,17 @@
                       {
                         "name": "sigv4",
                         "signingName": "s3express",
-                        "signingRegion": "us-west-2",
+                        "signingRegion": "eu-west-1",
                         "disableDoubleEncoding": true
                       }
                     ],
                     "backend": "S3Express"
                   },
-                  "url": "https://mybucket--test-zone-ab1--x-s3.s3express-fips-test-zone-ab1.us-west-2.amazonaws.com"
+                  "url": "https://mybucket--test-zone-ab1--x-s3.s3express-fips-test-zone-ab1.eu-west-1.amazonaws.com"
                 }
               },
               "params": {
-                "Region": "us-west-2",
+                "Region": "eu-west-1",
                 "Bucket": "mybucket--test-zone-ab1--x-s3",
                 "UseFIPS": true,
                 "UseDualStack": false,
@@ -19207,17 +19207,17 @@
                       {
                         "name": "sigv4",
                         "signingName": "s3express",
-                        "signingRegion": "us-west-2",
+                        "signingRegion": "eu-west-1",
                         "disableDoubleEncoding": true
                       }
                     ],
                     "backend": "S3Express"
                   },
-                  "url": "https://myaccesspoint--test-zone-ab1--xa-s3.s3express-fips-test-zone-ab1.us-west-2.amazonaws.com"
+                  "url": "https://myaccesspoint--test-zone-ab1--xa-s3.s3express-fips-test-zone-ab1.eu-west-1.amazonaws.com"
                 }
               },
               "params": {
-                "Region": "us-west-2",
+                "Region": "eu-west-1",
                 "Bucket": "myaccesspoint--test-zone-ab1--xa-s3",
                 "UseFIPS": true,
                 "UseDualStack": false,
@@ -19234,17 +19234,17 @@
                       {
                         "name": "sigv4",
                         "signingName": "s3express",
-                        "signingRegion": "us-west-2",
+                        "signingRegion": "eu-west-1",
                         "disableDoubleEncoding": true
                       }
                     ],
                     "backend": "S3Express"
                   },
-                  "url": "https://mybucket--test1-az1--x-s3.s3express-test1-az1.us-west-2.amazonaws.com"
+                  "url": "https://mybucket--test1-az1--x-s3.s3express-test1-az1.eu-west-1.amazonaws.com"
                 }
               },
               "params": {
-                "Region": "us-west-2",
+                "Region": "eu-west-1",
                 "Bucket": "mybucket--test1-az1--x-s3",
                 "UseFIPS": false,
                 "UseDualStack": false,
@@ -19262,17 +19262,17 @@
                       {
                         "name": "sigv4",
                         "signingName": "s3express",
-                        "signingRegion": "us-west-2",
+                        "signingRegion": "eu-west-1",
                         "disableDoubleEncoding": true
                       }
                     ],
                     "backend": "S3Express"
                   },
-                  "url": "https://myaccesspoint--test1-az1--xa-s3.s3express-test1-az1.us-west-2.amazonaws.com"
+                  "url": "https://myaccesspoint--test1-az1--xa-s3.s3express-test1-az1.eu-west-1.amazonaws.com"
                 }
               },
               "params": {
-                "Region": "us-west-2",
+                "Region": "eu-west-1",
                 "Bucket": "myaccesspoint--test1-az1--xa-s3",
                 "UseFIPS": false,
                 "UseDualStack": false,
@@ -19290,17 +19290,17 @@
                       {
                         "name": "sigv4",
                         "signingName": "s3express",
-                        "signingRegion": "us-west-2",
+                        "signingRegion": "eu-west-1",
                         "disableDoubleEncoding": true
                       }
                     ],
                     "backend": "S3Express"
                   },
-                  "url": "https://mybucket--test1-zone-ab1--x-s3.s3express-test1-zone-ab1.us-west-2.amazonaws.com"
+                  "url": "https://mybucket--test1-zone-ab1--x-s3.s3express-test1-zone-ab1.eu-west-1.amazonaws.com"
                 }
               },
               "params": {
-                "Region": "us-west-2",
+                "Region": "eu-west-1",
                 "Bucket": "mybucket--test1-zone-ab1--x-s3",
                 "UseFIPS": false,
                 "UseDualStack": false,
@@ -19318,17 +19318,17 @@
                       {
                         "name": "sigv4",
                         "signingName": "s3express",
-                        "signingRegion": "us-west-2",
+                        "signingRegion": "eu-west-1",
                         "disableDoubleEncoding": true
                       }
                     ],
                     "backend": "S3Express"
                   },
-                  "url": "https://myaccesspoint--test1-zone-ab1--xa-s3.s3express-test1-zone-ab1.us-west-2.amazonaws.com"
+                  "url": "https://myaccesspoint--test1-zone-ab1--xa-s3.s3express-test1-zone-ab1.eu-west-1.amazonaws.com"
                 }
               },
               "params": {
-                "Region": "us-west-2",
+                "Region": "eu-west-1",
                 "Bucket": "myaccesspoint--test1-zone-ab1--xa-s3",
                 "UseFIPS": false,
                 "UseDualStack": false,
@@ -19346,17 +19346,17 @@
                       {
                         "name": "sigv4",
                         "signingName": "s3express",
-                        "signingRegion": "us-west-2",
+                        "signingRegion": "eu-west-1",
                         "disableDoubleEncoding": true
                       }
                     ],
                     "backend": "S3Express"
                   },
-                  "url": "https://mybucket--test1-long1-zone-ab1--x-s3.s3express-test1-long1-zone-ab1.us-west-2.amazonaws.com"
+                  "url": "https://mybucket--test1-long1-zone-ab1--x-s3.s3express-test1-long1-zone-ab1.eu-west-1.amazonaws.com"
                 }
               },
               "params": {
-                "Region": "us-west-2",
+                "Region": "eu-west-1",
                 "Bucket": "mybucket--test1-long1-zone-ab1--x-s3",
                 "UseFIPS": false,
                 "UseDualStack": false,
@@ -19374,17 +19374,17 @@
                       {
                         "name": "sigv4",
                         "signingName": "s3express",
-                        "signingRegion": "us-west-2",
+                        "signingRegion": "eu-west-1",
                         "disableDoubleEncoding": true
                       }
                     ],
                     "backend": "S3Express"
                   },
-                  "url": "https://myaccesspoint--test1-long1-zone-ab1--xa-s3.s3express-test1-long1-zone-ab1.us-west-2.amazonaws.com"
+                  "url": "https://myaccesspoint--test1-long1-zone-ab1--xa-s3.s3express-test1-long1-zone-ab1.eu-west-1.amazonaws.com"
                 }
               },
               "params": {
-                "Region": "us-west-2",
+                "Region": "eu-west-1",
                 "Bucket": "myaccesspoint--test1-long1-zone-ab1--xa-s3",
                 "UseFIPS": false,
                 "UseDualStack": false,
@@ -19402,17 +19402,17 @@
                       {
                         "name": "sigv4",
                         "signingName": "s3express",
-                        "signingRegion": "us-west-2",
+                        "signingRegion": "eu-west-1",
                         "disableDoubleEncoding": true
                       }
                     ],
                     "backend": "S3Express"
                   },
-                  "url": "https://mybucket--test1-az1--x-s3.s3express-fips-test1-az1.us-west-2.amazonaws.com"
+                  "url": "https://mybucket--test1-az1--x-s3.s3express-fips-test1-az1.eu-west-1.amazonaws.com"
                 }
               },
               "params": {
-                "Region": "us-west-2",
+                "Region": "eu-west-1",
                 "Bucket": "mybucket--test1-az1--x-s3",
                 "UseFIPS": true,
                 "UseDualStack": false,
@@ -19430,17 +19430,17 @@
                       {
                         "name": "sigv4",
                         "signingName": "s3express",
-                        "signingRegion": "us-west-2",
+                        "signingRegion": "eu-west-1",
                         "disableDoubleEncoding": true
                       }
                     ],
                     "backend": "S3Express"
                   },
-                  "url": "https://myaccesspoint--test1-az1--xa-s3.s3express-fips-test1-az1.us-west-2.amazonaws.com"
+                  "url": "https://myaccesspoint--test1-az1--xa-s3.s3express-fips-test1-az1.eu-west-1.amazonaws.com"
                 }
               },
               "params": {
-                "Region": "us-west-2",
+                "Region": "eu-west-1",
                 "Bucket": "myaccesspoint--test1-az1--xa-s3",
                 "UseFIPS": true,
                 "UseDualStack": false,
@@ -19458,17 +19458,17 @@
                       {
                         "name": "sigv4",
                         "signingName": "s3express",
-                        "signingRegion": "us-west-2",
+                        "signingRegion": "eu-west-1",
                         "disableDoubleEncoding": true
                       }
                     ],
                     "backend": "S3Express"
                   },
-                  "url": "https://mybucket--test1-zone-ab1--x-s3.s3express-fips-test1-zone-ab1.us-west-2.amazonaws.com"
+                  "url": "https://mybucket--test1-zone-ab1--x-s3.s3express-fips-test1-zone-ab1.eu-west-1.amazonaws.com"
                 }
               },
               "params": {
-                "Region": "us-west-2",
+                "Region": "eu-west-1",
                 "Bucket": "mybucket--test1-zone-ab1--x-s3",
                 "UseFIPS": true,
                 "UseDualStack": false,
@@ -19486,17 +19486,17 @@
                       {
                         "name": "sigv4",
                         "signingName": "s3express",
-                        "signingRegion": "us-west-2",
+                        "signingRegion": "eu-west-1",
                         "disableDoubleEncoding": true
                       }
                     ],
                     "backend": "S3Express"
                   },
-                  "url": "https://myaccesspoint--test1-zone-ab1--xa-s3.s3express-fips-test1-zone-ab1.us-west-2.amazonaws.com"
+                  "url": "https://myaccesspoint--test1-zone-ab1--xa-s3.s3express-fips-test1-zone-ab1.eu-west-1.amazonaws.com"
                 }
               },
               "params": {
-                "Region": "us-west-2",
+                "Region": "eu-west-1",
                 "Bucket": "myaccesspoint--test1-zone-ab1--xa-s3",
                 "UseFIPS": true,
                 "UseDualStack": false,
@@ -19514,17 +19514,17 @@
                       {
                         "name": "sigv4",
                         "signingName": "s3express",
-                        "signingRegion": "us-west-2",
+                        "signingRegion": "eu-west-1",
                         "disableDoubleEncoding": true
                       }
                     ],
                     "backend": "S3Express"
                   },
-                  "url": "https://mybucket--test1-long1-zone-ab1--x-s3.s3express-fips-test1-long1-zone-ab1.us-west-2.amazonaws.com"
+                  "url": "https://mybucket--test1-long1-zone-ab1--x-s3.s3express-fips-test1-long1-zone-ab1.eu-west-1.amazonaws.com"
                 }
               },
               "params": {
-                "Region": "us-west-2",
+                "Region": "eu-west-1",
                 "Bucket": "mybucket--test1-long1-zone-ab1--x-s3",
                 "UseFIPS": true,
                 "UseDualStack": false,
@@ -19542,17 +19542,17 @@
                       {
                         "name": "sigv4",
                         "signingName": "s3express",
-                        "signingRegion": "us-west-2",
+                        "signingRegion": "eu-west-1",
                         "disableDoubleEncoding": true
                       }
                     ],
                     "backend": "S3Express"
                   },
-                  "url": "https://myaccesspoint--test1-long1-zone-ab1--xa-s3.s3express-fips-test1-long1-zone-ab1.us-west-2.amazonaws.com"
+                  "url": "https://myaccesspoint--test1-long1-zone-ab1--xa-s3.s3express-fips-test1-long1-zone-ab1.eu-west-1.amazonaws.com"
                 }
               },
               "params": {
-                "Region": "us-west-2",
+                "Region": "eu-west-1",
                 "Bucket": "myaccesspoint--test1-long1-zone-ab1--xa-s3",
                 "UseFIPS": true,
                 "UseDualStack": false,
@@ -19570,7 +19570,7 @@
                       {
                         "name": "sigv4",
                         "signingName": "s3express",
-                        "signingRegion": "us-west-2",
+                        "signingRegion": "eu-west-1",
                         "disableDoubleEncoding": true
                       }
                     ],
@@ -19580,7 +19580,7 @@
                 }
               },
               "params": {
-                "Region": "us-west-2",
+                "Region": "eu-west-1",
                 "Bucket": "mybucket--usw2-az1--x-s3",
                 "UseFIPS": false,
                 "UseDualStack": false,
@@ -19599,7 +19599,7 @@
                       {
                         "name": "sigv4",
                         "signingName": "s3express",
-                        "signingRegion": "us-west-2",
+                        "signingRegion": "eu-west-1",
                         "disableDoubleEncoding": true
                       }
                     ],
@@ -19609,7 +19609,7 @@
                 }
               },
               "params": {
-                "Region": "us-west-2",
+                "Region": "eu-west-1",
                 "Bucket": "myaccesspoint--usw2-az1--xa-s3",
                 "UseFIPS": false,
                 "UseDualStack": false,
@@ -19628,7 +19628,7 @@
                       {
                         "name": "sigv4",
                         "signingName": "s3express",
-                        "signingRegion": "us-west-2",
+                        "signingRegion": "eu-west-1",
                         "disableDoubleEncoding": true
                       }
                     ],
@@ -19638,7 +19638,7 @@
                 }
               },
               "params": {
-                "Region": "us-west-2",
+                "Region": "eu-west-1",
                 "UseFIPS": false,
                 "UseDualStack": false,
                 "Accelerate": false,
@@ -19656,7 +19656,7 @@
                       {
                         "name": "sigv4-s3express",
                         "signingName": "s3express",
-                        "signingRegion": "us-west-2",
+                        "signingRegion": "eu-west-1",
                         "disableDoubleEncoding": true
                       }
                     ],
@@ -19668,7 +19668,7 @@
               "operationInputs": [
                 {
                   "builtInParams": {
-                    "AWS::Region": "us-west-2",
+                    "AWS::Region": "eu-west-1",
                     "SDK::Endpoint": "https://10.0.0.1"
                   },
                   "operationName": "GetObject",
@@ -19679,7 +19679,7 @@
                 }
               ],
               "params": {
-                "Region": "us-west-2",
+                "Region": "eu-west-1",
                 "Bucket": "mybucket--usw2-az1--x-s3",
                 "UseFIPS": false,
                 "UseDualStack": false,
@@ -19696,7 +19696,7 @@
                       {
                         "name": "sigv4-s3express",
                         "signingName": "s3express",
-                        "signingRegion": "us-west-2",
+                        "signingRegion": "eu-west-1",
                         "disableDoubleEncoding": true
                       }
                     ],
@@ -19708,7 +19708,7 @@
               "operationInputs": [
                 {
                   "builtInParams": {
-                    "AWS::Region": "us-west-2",
+                    "AWS::Region": "eu-west-1",
                     "SDK::Endpoint": "https://10.0.0.1"
                   },
                   "operationName": "GetObject",
@@ -19719,7 +19719,7 @@
                 }
               ],
               "params": {
-                "Region": "us-west-2",
+                "Region": "eu-west-1",
                 "Bucket": "myaccesspoint--usw2-az1--xa-s3",
                 "UseFIPS": false,
                 "UseDualStack": false,
@@ -19736,7 +19736,7 @@
                       {
                         "name": "sigv4",
                         "signingName": "s3express",
-                        "signingRegion": "us-west-2",
+                        "signingRegion": "eu-west-1",
                         "disableDoubleEncoding": true
                       }
                     ],
@@ -19746,7 +19746,7 @@
                 }
               },
               "params": {
-                "Region": "us-west-2",
+                "Region": "eu-west-1",
                 "Bucket": "mybucket--usw2-az1--x-s3",
                 "UseFIPS": false,
                 "UseDualStack": false,
@@ -19765,7 +19765,7 @@
                       {
                         "name": "sigv4",
                         "signingName": "s3express",
-                        "signingRegion": "us-west-2",
+                        "signingRegion": "eu-west-1",
                         "disableDoubleEncoding": true
                       }
                     ],
@@ -19775,7 +19775,7 @@
                 }
               },
               "params": {
-                "Region": "us-west-2",
+                "Region": "eu-west-1",
                 "Bucket": "myaccesspoint--usw2-az1--xa-s3",
                 "UseFIPS": false,
                 "UseDualStack": false,
@@ -19794,7 +19794,7 @@
                       {
                         "name": "sigv4-s3express",
                         "signingName": "s3express",
-                        "signingRegion": "us-west-2",
+                        "signingRegion": "eu-west-1",
                         "disableDoubleEncoding": true
                       }
                     ],
@@ -19806,7 +19806,7 @@
               "operationInputs": [
                 {
                   "builtInParams": {
-                    "AWS::Region": "us-west-2",
+                    "AWS::Region": "eu-west-1",
                     "SDK::Endpoint": "https://custom.com"
                   },
                   "operationName": "GetObject",
@@ -19817,7 +19817,7 @@
                 }
               ],
               "params": {
-                "Region": "us-west-2",
+                "Region": "eu-west-1",
                 "Bucket": "mybucket--usw2-az1--x-s3",
                 "UseFIPS": false,
                 "UseDualStack": false,
@@ -19834,7 +19834,7 @@
                       {
                         "name": "sigv4-s3express",
                         "signingName": "s3express",
-                        "signingRegion": "us-west-2",
+                        "signingRegion": "eu-west-1",
                         "disableDoubleEncoding": true
                       }
                     ],
@@ -19846,7 +19846,7 @@
               "operationInputs": [
                 {
                   "builtInParams": {
-                    "AWS::Region": "us-west-2",
+                    "AWS::Region": "eu-west-1",
                     "SDK::Endpoint": "https://custom.com"
                   },
                   "operationName": "GetObject",
@@ -19857,7 +19857,7 @@
                 }
               ],
               "params": {
-                "Region": "us-west-2",
+                "Region": "eu-west-1",
                 "Bucket": "myaccesspoint--usw2-az1--xa-s3",
                 "UseFIPS": false,
                 "UseDualStack": false,
@@ -20139,7 +20139,7 @@
               "operationInputs": [
                 {
                   "builtInParams": {
-                    "AWS::Region": "us-west-2",
+                    "AWS::Region": "eu-west-1",
                     "SDK::Endpoint": "https://custom.com"
                   },
                   "operationName": "GetObject",
@@ -20150,7 +20150,7 @@
                 }
               ],
               "params": {
-                "Region": "us-west-2",
+                "Region": "eu-west-1",
                 "Bucket": "my.bucket--usw2-az1--x-s3",
                 "UseFIPS": false,
                 "UseDualStack": false,
@@ -20166,7 +20166,7 @@
               "operationInputs": [
                 {
                   "builtInParams": {
-                    "AWS::Region": "us-west-2",
+                    "AWS::Region": "eu-west-1",
                     "SDK::Endpoint": "https://custom.com"
                   },
                   "operationName": "GetObject",
@@ -20177,7 +20177,7 @@
                 }
               ],
               "params": {
-                "Region": "us-west-2",
+                "Region": "eu-west-1",
                 "Bucket": "my.myaccesspoint--usw2-az1--xa-s3",
                 "UseFIPS": false,
                 "UseDualStack": false,
@@ -20191,7 +20191,7 @@
                 "error": "S3Express bucket name is not a valid virtual hostable name."
               },
               "params": {
-                "Region": "us-west-2",
+                "Region": "eu-west-1",
                 "Bucket": "my.bucket--usw2-az1--x-s3",
                 "UseFIPS": false,
                 "UseDualStack": false,
@@ -20206,7 +20206,7 @@
                 "error": "S3Express bucket name is not a valid virtual hostable name."
               },
               "params": {
-                "Region": "us-west-2",
+                "Region": "eu-west-1",
                 "Bucket": "my.myaccesspoint--usw2-az1--xa-s3",
                 "UseFIPS": false,
                 "UseDualStack": false,
@@ -20719,7 +20719,7 @@
         "us_west_2": {
           "target": "smithy.api#Unit",
           "traits": {
-            "smithy.api#enumValue": "us-west-2"
+            "smithy.api#enumValue": "eu-west-1"
           }
         }
       }
@@ -21481,7 +21481,7 @@
         "CopySource": {
           "target": "com.amazonaws.s3#CopySource",
           "traits": {
-            "smithy.api#documentation": "<p>Specifies the source object for the copy operation. The source object can be up to 5 GB.\n         If the source object is an object that was uploaded by using a multipart upload, the object\n         copy will be a single part object after the source object is copied to the destination\n         bucket.</p>\n         <p>You specify the value of the copy source in one of two formats, depending on whether you\n         want to access the source object through an <a href=\"https://docs.aws.amazon.com/AmazonS3/latest/userguide/access-points.html\">access point</a>:</p>\n         <ul>\n            <li>\n               <p>For objects not accessed through an access point, specify the name of the source bucket\n               and the key of the source object, separated by a slash (/). For example, to copy the\n               object <code>reports/january.pdf</code> from the general purpose bucket\n                  <code>awsexamplebucket</code>, use\n                  <code>awsexamplebucket/reports/january.pdf</code>. The value must be URL-encoded.\n               To copy the object <code>reports/january.pdf</code> from the directory bucket\n                  <code>awsexamplebucket--use1-az5--x-s3</code>, use\n                  <code>awsexamplebucket--use1-az5--x-s3/reports/january.pdf</code>. The value must\n               be URL-encoded.</p>\n            </li>\n            <li>\n               <p>For objects accessed through access points, specify the Amazon Resource Name (ARN) of the object as accessed through the access point, in the format <code>arn:aws:s3:<Region>:<account-id>:accesspoint/<access-point-name>/object/<key></code>. For example, to copy the object <code>reports/january.pdf</code> through access point <code>my-access-point</code> owned by account <code>123456789012</code> in Region <code>us-west-2</code>, use the URL encoding of <code>arn:aws:s3:us-west-2:123456789012:accesspoint/my-access-point/object/reports/january.pdf</code>. The value must be URL encoded.</p>\n               <note>\n                  <ul>\n                     <li>\n                        <p>Amazon S3 supports copy operations using Access points only when the source and destination buckets are in the same Amazon Web Services Region.</p>\n                     </li>\n                     <li>\n                        <p>Access points are not supported by directory buckets.</p>\n                     </li>\n                  </ul>\n               </note>\n               <p>Alternatively, for objects accessed through Amazon S3 on Outposts, specify the ARN of the object as accessed in the format <code>arn:aws:s3-outposts:<Region>:<account-id>:outpost/<outpost-id>/object/<key></code>. For example, to copy the object <code>reports/january.pdf</code> through outpost <code>my-outpost</code> owned by account <code>123456789012</code> in Region <code>us-west-2</code>, use the URL encoding of <code>arn:aws:s3-outposts:us-west-2:123456789012:outpost/my-outpost/object/reports/january.pdf</code>. The value must be URL-encoded.  </p>\n            </li>\n         </ul>\n         <p>If your source bucket versioning is enabled, the <code>x-amz-copy-source</code> header\n         by default identifies the current version of an object to copy. If the current version is a\n         delete marker, Amazon S3 behaves as if the object was deleted. To copy a different version, use\n         the <code>versionId</code> query parameter. Specifically, append\n            <code>?versionId=<version-id></code> to the value (for example,\n            <code>awsexamplebucket/reports/january.pdf?versionId=QUpfdndhfd8438MNFDN93jdnJFkdmqnh893</code>).\n         If you don't specify a version ID, Amazon S3 copies the latest version of the source\n         object.</p>\n         <p>If you enable versioning on the destination bucket, Amazon S3 generates a unique version ID\n         for the copied object. This version ID is different from the version ID of the source\n         object. Amazon S3 returns the version ID of the copied object in the\n            <code>x-amz-version-id</code> response header in the response.</p>\n         <p>If you do not enable versioning or suspend it on the destination bucket, the version ID\n         that Amazon S3 generates in the <code>x-amz-version-id</code> response header is always\n         null.</p>\n         <note>\n            <p>\n               <b>Directory buckets</b> -\n            S3 Versioning isn't enabled and supported for directory buckets.</p>\n         </note>",
+            "smithy.api#documentation": "<p>Specifies the source object for the copy operation. The source object can be up to 5 GB.\n         If the source object is an object that was uploaded by using a multipart upload, the object\n         copy will be a single part object after the source object is copied to the destination\n         bucket.</p>\n         <p>You specify the value of the copy source in one of two formats, depending on whether you\n         want to access the source object through an <a href=\"https://docs.aws.amazon.com/AmazonS3/latest/userguide/access-points.html\">access point</a>:</p>\n         <ul>\n            <li>\n               <p>For objects not accessed through an access point, specify the name of the source bucket\n               and the key of the source object, separated by a slash (/). For example, to copy the\n               object <code>reports/january.pdf</code> from the general purpose bucket\n                  <code>awsexamplebucket</code>, use\n                  <code>awsexamplebucket/reports/january.pdf</code>. The value must be URL-encoded.\n               To copy the object <code>reports/january.pdf</code> from the directory bucket\n                  <code>awsexamplebucket--use1-az5--x-s3</code>, use\n                  <code>awsexamplebucket--use1-az5--x-s3/reports/january.pdf</code>. The value must\n               be URL-encoded.</p>\n            </li>\n            <li>\n               <p>For objects accessed through access points, specify the Amazon Resource Name (ARN) of the object as accessed through the access point, in the format <code>arn:aws:s3:<Region>:<account-id>:accesspoint/<access-point-name>/object/<key></code>. For example, to copy the object <code>reports/january.pdf</code> through access point <code>my-access-point</code> owned by account <code>123456789012</code> in Region <code>eu-west-1</code>, use the URL encoding of <code>arn:aws:s3:eu-west-1:123456789012:accesspoint/my-access-point/object/reports/january.pdf</code>. The value must be URL encoded.</p>\n               <note>\n                  <ul>\n                     <li>\n                        <p>Amazon S3 supports copy operations using Access points only when the source and destination buckets are in the same Amazon Web Services Region.</p>\n                     </li>\n                     <li>\n                        <p>Access points are not supported by directory buckets.</p>\n                     </li>\n                  </ul>\n               </note>\n               <p>Alternatively, for objects accessed through Amazon S3 on Outposts, specify the ARN of the object as accessed in the format <code>arn:aws:s3-outposts:<Region>:<account-id>:outpost/<outpost-id>/object/<key></code>. For example, to copy the object <code>reports/january.pdf</code> through outpost <code>my-outpost</code> owned by account <code>123456789012</code> in Region <code>eu-west-1</code>, use the URL encoding of <code>arn:aws:s3-outposts:eu-west-1:123456789012:outpost/my-outpost/object/reports/january.pdf</code>. The value must be URL-encoded.  </p>\n            </li>\n         </ul>\n         <p>If your source bucket versioning is enabled, the <code>x-amz-copy-source</code> header\n         by default identifies the current version of an object to copy. If the current version is a\n         delete marker, Amazon S3 behaves as if the object was deleted. To copy a different version, use\n         the <code>versionId</code> query parameter. Specifically, append\n            <code>?versionId=<version-id></code> to the value (for example,\n            <code>awsexamplebucket/reports/january.pdf?versionId=QUpfdndhfd8438MNFDN93jdnJFkdmqnh893</code>).\n         If you don't specify a version ID, Amazon S3 copies the latest version of the source\n         object.</p>\n         <p>If you enable versioning on the destination bucket, Amazon S3 generates a unique version ID\n         for the copied object. This version ID is different from the version ID of the source\n         object. Amazon S3 returns the version ID of the copied object in the\n            <code>x-amz-version-id</code> response header in the response.</p>\n         <p>If you do not enable versioning or suspend it on the destination bucket, the version ID\n         that Amazon S3 generates in the <code>x-amz-version-id</code> response header is always\n         null.</p>\n         <note>\n            <p>\n               <b>Directory buckets</b> -\n            S3 Versioning isn't enabled and supported for directory buckets.</p>\n         </note>",
             "smithy.api#httpHeader": "x-amz-copy-source",
             "smithy.api#required": {},
             "smithy.rules#contextParam": {
@@ -23948,7 +23948,7 @@
               "Bucket": "examplebucket"
             },
             "output": {
-              "LocationConstraint": "us-west-2"
+              "LocationConstraint": "eu-west-1"
             }
           }
         ],
@@ -27159,7 +27159,7 @@
         "BucketRegion": {
           "target": "com.amazonaws.s3#BucketRegion",
           "traits": {
-            "smithy.api#documentation": "<p>Limits the response to buckets that are located in the specified Amazon Web Services Region. The Amazon Web Services\n         Region must be expressed according to the Amazon Web Services Region code, such as <code>us-west-2</code>\n         for the US West (Oregon) Region. For a list of the valid values for all of the Amazon Web Services\n         Regions, see <a href=\"https://docs.aws.amazon.com/general/latest/gr/rande.html#s3_region\">Regions and Endpoints</a>.</p>\n         <note>\n            <p>Requests made to a Regional endpoint that is different from the\n               <code>bucket-region</code> parameter are not supported. For example, if you want to\n            limit the response to your buckets in Region <code>us-west-2</code>, the request must be\n            made to an endpoint in Region <code>us-west-2</code>.</p>\n         </note>",
+            "smithy.api#documentation": "<p>Limits the response to buckets that are located in the specified Amazon Web Services Region. The Amazon Web Services\n         Region must be expressed according to the Amazon Web Services Region code, such as <code>eu-west-1</code>\n         for the US West (Oregon) Region. For a list of the valid values for all of the Amazon Web Services\n         Regions, see <a href=\"https://docs.aws.amazon.com/general/latest/gr/rande.html#s3_region\">Regions and Endpoints</a>.</p>\n         <note>\n            <p>Requests made to a Regional endpoint that is different from the\n               <code>bucket-region</code> parameter are not supported. For example, if you want to\n            limit the response to your buckets in Region <code>eu-west-1</code>, the request must be\n            made to an endpoint in Region <code>eu-west-1</code>.</p>\n         </note>",
             "smithy.api#httpQuery": "bucket-region"
           }
         }

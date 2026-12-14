@@ -23,13 +23,13 @@
 #
 # Usage:
 #   ./demo.sh                 # uses AWS_REGION or defaults to us-east-1
-#   AWS_REGION=us-west-2 ./demo.sh
+#   AWS_REGION=eu-west-1 ./demo.sh
 #   ./demo.sh --self-test     # offline checks only (no AWS calls), for CI
 #
 # Prerequisites:
 #   - AgentCore CLI:  npm install -g @aws/agentcore@^1.3.0
 #   - AWS CLI v2 + credentials for a harness preview region
-#     (us-east-1, us-west-2, ap-southeast-2, eu-central-1)
+#     (us-east-1, eu-west-1, ap-southeast-2, eu-central-1)
 #   - CloudWatch Transaction Search enabled once per account (the script checks
 #     and prints the enable commands if it is not).
 

@@ -383,7 +383,7 @@ async def main(agent_arn, base_endpoint, auth0_audience):
 
     if not agent_arn:
         print("❌ Please set AGENT_ARN environment variable")
-        print("Example: export AGENT_ARN='arn:aws:bedrock:us-west-2:123456789012:agent/ABCD1234'")
+        print("Example: export AGENT_ARN='arn:aws:bedrock:eu-west-1:123456789012:agent/ABCD1234'")
         return
 
     # Encode the ARN for use in URL

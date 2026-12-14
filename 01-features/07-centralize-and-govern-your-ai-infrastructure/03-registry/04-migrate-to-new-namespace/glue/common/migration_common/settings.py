@@ -648,7 +648,7 @@ def parse_registry_document(value: str, source_name: str) -> list[dict[str, Any]
     One line per registry mapping -- add a line to migrate another registry, delete a line to
     stop migrating it::
 
-        my-mapping = source=111122223333/us-east-1/src-abc, target=111122223333/us-west-2/tgt-xyz
+        my-mapping = source=111122223333/us-east-1/src-abc, target=111122223333/eu-west-1/tgt-xyz
 
     ``source``/``target`` take the compact ``<account>/<region>/<registryId>`` form. Optional
     fields are given as dotted keys in the same comma-separated list, for example

@@ -128,7 +128,7 @@ su - agent
 export KIRO_API_KEY=$(python3 -c "
 import boto3
 from botocore.config import Config
-c = boto3.client('bedrock-agentcore', region_name='us-west-2', config=Config(connect_timeout=5, read_timeout=10))
+c = boto3.client('bedrock-agentcore', region_name='eu-west-1', config=Config(connect_timeout=5, read_timeout=10))
 t = c.get_workload_access_token(workloadName='kiro-coding-agent')['workloadAccessToken']
 print(c.get_resource_api_key(workloadIdentityToken=t, resourceCredentialProviderName='kiro-api-key')['apiKey'], end='')
 ")

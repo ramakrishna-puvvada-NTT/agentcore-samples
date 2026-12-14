@@ -28,7 +28,7 @@ import uuid
 import boto3
 
 RUNTIME_ARN = os.environ.get("RUNTIME_ARN", "")
-REGION = os.environ.get("AWS_REGION", "us-west-2")
+REGION = os.environ.get("AWS_REGION", "eu-west-1")
 # Bounded, jittered pacing (the thundering-herd fix). Each replay waits a random
 # interval in [DRAIN_MIN, DRAIN_MAX] seconds before re-invoking, so the recovered
 # tier sees a trickle, not a wall. Concurrency=1 + batch=1 (CDK) does the rest.

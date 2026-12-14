@@ -55,7 +55,7 @@ def main() -> None:
 
     # `or`, not a get() default: .env ships the key present but empty, and a
     # get() default does not fire for an empty string.
-    region = os.environ.get("AWS_REGION") or "us-west-2"
+    region = os.environ.get("AWS_REGION") or "eu-west-1"
     runtime_name = must_env("AGENT_RUNTIME_NAME")
     disco = discovery_url(idp)
     audiences = allowed_audiences(idp, must_env("IDP_AUDIENCE"))

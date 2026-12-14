@@ -124,7 +124,7 @@ if hasattr(response, "message"):
 pip install -r ../requirements.txt
 ```
 
-Requires access to Claude Haiku 4.5 (`global.anthropic.claude-haiku-4-5-20251001-v1:0`) in your region. Set `AWS_DEFAULT_REGION=us-west-2` or configure `BEDROCK_MODEL_ID` to override.
+Requires access to Claude Haiku 4.5 (`global.anthropic.claude-haiku-4-5-20251001-v1:0`) in your region. Set `AWS_DEFAULT_REGION=eu-west-1` or configure `BEDROCK_MODEL_ID` to override.
 
 ## Usage
 

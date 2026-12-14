@@ -60,7 +60,7 @@ from datetime import datetime
 
 import os
 
-region = os.getenv("AWS_REGION", "us-west-2")
+region = os.getenv("AWS_REGION", "eu-west-1")
 
 logging.basicConfig(
     level=logging.INFO,
@@ -87,8 +87,24 @@ from bedrock_agentcore.memory import MemoryClient  # noqa: E402
 from botocore.exceptions import ClientError  # noqa: E402
 
 
+# WARNING: disables SSL verification for boto3 clients (insecure; use only in trusted dev environments).
+# Note: NODE_TLS_REJECT_UNAUTHORIZED only affects Node.js, not Python/boto3.
+import boto3  # noqa: E402
+import urllib3  # noqa: E402
+
+urllib3.disable_warnings(urllib3.exceptions.InsecureRequestWarning)
+_orig_session_client = boto3.Session.client
+
+
+def _client_no_verify(self, *args, **kwargs):
+    kwargs.setdefault("verify", False)
+    return _orig_session_client(self, *args, **kwargs)
+
+
+boto3.Session.client = _client_no_verify
+
 client = MemoryClient(region_name=region)
-memory_name = "FitnessCoach"
+memory_name = "kanoShortTermMemory"
 memory_id = None
 
 
@@ -97,11 +113,12 @@ try:
     # Create the memory resource
     memory = client.create_memory_and_wait(
         name=memory_name,  # This name is unique across all memories in this account
-        description="Fitness Coach Agent",  # Human-readable description
+        description="kano-shortterm-memory",  # Human-readable description
         strategies=[],  # No memory strategies for short-term memory
         event_expiry_days=7,  # Memories expire after 7 days
         max_wait=300,  # Maximum time to wait for memory creation (5 minutes)
         poll_interval=10,  # Check status every 10 seconds
+        
     )
 
     # Extract and print the memory ID
@@ -302,7 +319,7 @@ new_agent = create_agent(client, memory_id, actor_id, session_id)
 
 # Test if the new agent remembers our preferences
 response = langgraph_bedrock(
-    {"prompt": "Hello again! Can you remind me about my last workout session?"},
+    {"prompt": "Hello again! Can you share me what is my last query or ask to the agent?"},
     new_agent,
 )
 

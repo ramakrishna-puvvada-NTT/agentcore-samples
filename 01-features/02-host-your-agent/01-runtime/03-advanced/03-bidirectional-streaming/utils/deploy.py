@@ -10,7 +10,7 @@ Usage:
 
 Examples:
     python deploy.py 01-bedrock-sonic-ws
-    python deploy.py 02-strands-ws --region us-west-2
+    python deploy.py 02-strands-ws --region eu-west-1
     python deploy.py 03-langchain-transcribe-polly-ws --agent-name my-langchain-agent
     python deploy.py 01-bedrock-sonic-ws --agent-name my-sonic-agent
 """
@@ -842,7 +842,7 @@ def main():
         epilog="""
 Examples:
   python deploy.py 01-bedrock-sonic-ws
-  python deploy.py 02-strands-ws --region us-west-2
+  python deploy.py 02-strands-ws --region eu-west-1
   python deploy.py 03-langchain-transcribe-polly-ws --agent-name my-langchain-agent
 
 The image is always built remotely with CodeBuild, because AgentCore requires

@@ -60,15 +60,25 @@ from bedrock_agentcore.memory import MemoryClient
 from langchain.chat_models import init_chat_model
 from langchain.tools import tool
 from langgraph.prebuilt import create_react_agent
-
+import boto3  # noqa: E402
+import urllib3  # noqa: E402
 # Import the AgentCoreMemorySaver that we will use as a checkpointer
 from langgraph_checkpoint_aws import AgentCoreMemorySaver
+urllib3.disable_warnings(urllib3.exceptions.InsecureRequestWarning)
+_orig_session_client = boto3.Session.client
 
-region = os.getenv("AWS_REGION", "us-west-2")
+
+def _client_no_verify(self, *args, **kwargs):
+    kwargs.setdefault("verify", False)
+    return _orig_session_client(self, *args, **kwargs)
+
+boto3.Session.client = _client_no_verify
+
+region = os.getenv("AWS_REGION", "eu-west-1")
 logging.getLogger("math-agent").setLevel(logging.DEBUG)
 
 # Create or get the memory resource
-memory_name = "MathLanggraphAgent"
+memory_name = "kanoShortTermMemory"
 client = MemoryClient(region_name=region)
 memory = client.create_or_get_memory(name=memory_name)
 memory_id = memory["id"]  # Keep this memory ID for later use

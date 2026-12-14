@@ -7,7 +7,7 @@ set -e
 
 # Configuration
 STACK_NAME="${1:-basic-agent-demo}"
-REGION="${2:-us-west-2}"
+REGION="${2:-eu-west-1}"
 
 echo "=========================================="
 echo "Cleaning up Basic Agent Runtime"

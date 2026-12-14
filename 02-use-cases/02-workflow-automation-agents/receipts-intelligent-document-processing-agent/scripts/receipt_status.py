@@ -3,7 +3,7 @@
 cross-three-log-groups forensic dig.
 
   # one receipt's fate (a single GetItem on receiptId = hash(s3_uri)):
-  python3 scripts/receipt_status.py --s3-uri s3://receipts-inbox-<acct>-us-west-2/receipts/sroie/012.jpg
+  python3 scripts/receipt_status.py --s3-uri s3://receipts-inbox-<acct>-eu-west-1/receipts/sroie/012.jpg
 
   # every error today (a single GSI query on status):
   python3 scripts/receipt_status.py --status error
@@ -29,7 +29,7 @@ def receipt_id(s3_uri: str) -> str:
 
 def main() -> None:
     ap = argparse.ArgumentParser()
-    ap.add_argument("--region", default="us-west-2")
+    ap.add_argument("--region", default="eu-west-1")
     ap.add_argument("--table", default="ReceiptsAgent-ProcessingRuns")
     ap.add_argument("--s3-uri", help="look up one receipt by its S3 URI")
     ap.add_argument("--status", help="list all runs with this status (processed/needs_review/deferred/error)")

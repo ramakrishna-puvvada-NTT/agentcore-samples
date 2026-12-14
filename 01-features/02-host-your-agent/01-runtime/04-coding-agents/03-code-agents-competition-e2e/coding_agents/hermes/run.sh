@@ -31,7 +31,7 @@ if [ -z "${AWS_REGION:-}" ] && [ -r /proc/1/environ ]; then
   export AWS_REGION
 fi
 
-export AWS_DEFAULT_REGION="${AWS_DEFAULT_REGION:-${AWS_REGION:-us-west-2}}"
+export AWS_DEFAULT_REGION="${AWS_DEFAULT_REGION:-${AWS_REGION:-eu-west-1}}"
 export AWS_REGION="${AWS_REGION:-$AWS_DEFAULT_REGION}"
 export HERMES_INFERENCE_PROVIDER=bedrock
 export HERMES_INFERENCE_MODEL="${HERMES_INFERENCE_MODEL:-global.anthropic.claude-sonnet-4-5-20250929-v1:0}"

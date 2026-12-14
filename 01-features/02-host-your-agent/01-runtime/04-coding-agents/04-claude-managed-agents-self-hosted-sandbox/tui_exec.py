@@ -21,7 +21,7 @@ def main() -> int:
     p = argparse.ArgumentParser(formatter_class=argparse.RawDescriptionHelpFormatter)
     p.add_argument("--agent-arn", default=os.environ.get("AGENTCORE_RUNTIME_ARN"))
     p.add_argument("--runtime-session-id", required=True, help="Anthropic session id (sesn_...) to attach to")
-    p.add_argument("--region", default=os.environ.get("AGENTCORE_REGION", "us-west-2"))
+    p.add_argument("--region", default=os.environ.get("AGENTCORE_REGION", "eu-west-1"))
     p.add_argument("--qualifier", default="DEFAULT")
     p.add_argument("--timeout", type=int, default=15, help="server-side command timeout in seconds")
     p.add_argument("command", nargs="+", help="shell command to run")

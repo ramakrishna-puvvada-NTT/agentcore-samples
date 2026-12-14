@@ -9,7 +9,7 @@ import boto3
 from botocore.config import Config
 
 ROOT = Path(__file__).resolve().parent.parent
-REGION = "us-west-2"  # the bucket is created in the same region as the runtime
+REGION = "eu-west-1"  # the bucket is created in the same region as the runtime
 NAME = "s3mount-isolation"
 STACK_NAME = NAME
 RUNTIME_NAME = NAME.replace("-", "_")

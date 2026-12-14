@@ -17,8 +17,8 @@ Architecture:
   Gateway → Lambda tools (IAM role — zero agent code)
 
 Usage:
-    python3 scripts/test_auth.py --region us-west-2
-    python3 scripts/test_auth.py --region us-west-2 --test 1   # Run single test
+    python3 scripts/test_auth.py --region eu-west-1
+    python3 scripts/test_auth.py --region eu-west-1 --test 1   # Run single test
 """
 
 import argparse
@@ -379,7 +379,7 @@ def run_tests(region: str, test_num: int = None) -> bool:
 
 def main():
     parser = argparse.ArgumentParser(description="Test authentication patterns")
-    parser.add_argument("--region", default="us-west-2", help="AWS region")
+    parser.add_argument("--region", default="eu-west-1", help="AWS region")
     parser.add_argument("--test", type=int, default=None, help="Run a single test (1-6)")
     args = parser.parse_args()
 

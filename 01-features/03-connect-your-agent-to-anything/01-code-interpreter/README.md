@@ -44,7 +44,7 @@ The simplest way to use the code interpreter is the `code_session()` context man
 ```python
 from bedrock_agentcore.tools.code_interpreter_client import code_session
 
-with code_session("us-west-2") as client:
+with code_session("eu-west-1") as client:
     response = client.invoke("executeCode", {
         "code": "print(2 + 2)",
         "language": "python",

@@ -21,7 +21,7 @@ import boto3
 import pytest
 from boto3.dynamodb.conditions import Key
 
-REGION = os.environ.get("AWS_REGION", "us-west-2")
+REGION = os.environ.get("AWS_REGION", "eu-west-1")
 EXPENSES_TABLE = os.environ.get("EXPENSES_TABLE", "ReceiptsAgent-Expenses")
 DEFER_QUEUE = "ReceiptsAgent-L4Defer"
 

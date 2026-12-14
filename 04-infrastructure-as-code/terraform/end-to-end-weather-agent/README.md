@@ -159,7 +159,7 @@ Edit `terraform.tfvars` with your preferred values:
 - `agent_name`: Name for the weather agent (default: "WeatherAgent")
 - `memory_name`: Name for memory resource (default: "WeatherAgentMemory")
 - `stack_name`: Stack identifier (default: "agentcore-weather")
-- `aws_region`: AWS region for deployment (default: "us-west-2")
+- `aws_region`: AWS region for deployment (default: "eu-west-1")
 - `network_mode`: PUBLIC (the example does not create VPC resources)
 
 ### 2. Initialize Terraform

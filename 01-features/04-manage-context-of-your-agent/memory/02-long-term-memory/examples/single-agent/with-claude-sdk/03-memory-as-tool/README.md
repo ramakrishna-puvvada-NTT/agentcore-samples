@@ -96,7 +96,7 @@ Tool **descriptions are load-bearing** — Claude decides whether and when to ca
 
 - Python 3.10+
 - AWS credentials with **both** AgentCore Memory permissions and Amazon Bedrock model-invocation permissions. The `AnthropicBedrock` client and `MemoryClient` both resolve credentials from the standard AWS chain (environment variables, `~/.aws/credentials`, or an instance/role profile).
-- **Amazon Bedrock model access for Claude Sonnet 4.6** in your region. Request it in the Bedrock console under *Model access*. (Model availability varies by region; `us-west-2` is a safe default.)
+- **Amazon Bedrock model access for Claude Sonnet 4.6** in your region. Request it in the Bedrock console under *Model access*. (Model availability varies by region; `eu-west-1` is a safe default.)
 - No IAM execution role is required — built-in strategies use AgentCore-managed models for extraction and consolidation.
 
 ## How to run
@@ -104,8 +104,8 @@ Tool **descriptions are load-bearing** — Claude decides whether and when to ca
 ```bash
 pip install -r requirements.txt
 
-# Optional: override the region (defaults to us-west-2)
-export AWS_REGION=us-west-2
+# Optional: override the region (defaults to eu-west-1)
+export AWS_REGION=eu-west-1
 
 python claude-sdk-ltm-memory-tool.py
 ```

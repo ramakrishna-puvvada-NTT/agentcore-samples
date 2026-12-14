@@ -25,7 +25,7 @@ Usage
 
     # Set your deployed agent ARN
     export AGENT_RUNTIME_ARN=$(cat .agent_arn)   # or set manually
-    export AWS_REGION=us-west-2
+    export AWS_REGION=eu-west-1
 
     # Run full cycle (all phases)
     uv run python optimization/optimize_agent.py
@@ -72,12 +72,12 @@ where both variants can run on the same runtime.
 
 To run Phase 7 you need a second deployed runtime (v2). Deploy it with:
 
-    uv run python deploy.py --agent-name market_trends_agent_v2 --region us-west-2
+    uv run python deploy.py --agent-name market_trends_agent_v2 --region eu-west-1
 
 Then pass the v2 ARN:
 
     uv run python optimization/optimize_agent.py --phases 7 \
-        --v2-arn arn:aws:bedrock-agentcore:us-west-2:<account>:runtime/<v2-id> \
+        --v2-arn arn:aws:bedrock-agentcore:eu-west-1:<account>:runtime/<v2-id> \
         --state-file optimization/state.json   # reuses gateway from a prior run
 
 Config Bundle Integration
@@ -166,7 +166,7 @@ from botocore.config import Config
 # Configuration
 # ---------------------------------------------------------------------------
 
-REGION = os.environ.get("AWS_REGION", "us-west-2")
+REGION = os.environ.get("AWS_REGION", "eu-west-1")
 
 
 def _load_agent_arn() -> str:

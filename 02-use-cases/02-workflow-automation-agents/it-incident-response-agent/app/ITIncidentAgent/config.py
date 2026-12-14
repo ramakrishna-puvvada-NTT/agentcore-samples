@@ -21,7 +21,7 @@ GATEWAY_OAUTH_AUDIENCE = os.getenv("GATEWAY_OAUTH_AUDIENCE") or os.getenv("GATEW
 MEMORY_ID = os.getenv("MEMORY_ID") or os.getenv("MEMORY_ITINCIDENTAGENTMEMORY_ID", "")
 
 # ─── AWS Region ──────────────────────────────────────────────────────────────
-REGION = os.getenv("AWS_REGION") or os.getenv("AWS_DEFAULT_REGION", "us-west-2")
+REGION = os.getenv("AWS_REGION") or os.getenv("AWS_DEFAULT_REGION", "eu-west-1")
 
 # ─── DynamoDB ────────────────────────────────────────────────────────────────
 TICKETS_TABLE = os.getenv("TICKETS_TABLE", "")

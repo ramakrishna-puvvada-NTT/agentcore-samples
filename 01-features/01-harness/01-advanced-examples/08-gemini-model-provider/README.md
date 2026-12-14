@@ -29,10 +29,10 @@ the credential by name. The key never sits in the harness config.
     || echo "ERROR: these samples need AgentCore CLI 1.x, version 1.3.0 or later. Run: npm install -g @aws/agentcore@^1.3.0"
   agentcore --version          # 1.3.0 or later
   ```
-- **AWS credentials** for a harness preview region: `us-east-1`, `us-west-2`,
+- **AWS credentials** for a harness preview region: `us-east-1`, `eu-west-1`,
   `ap-southeast-2`, or `eu-central-1`.
   ```bash
-  export AWS_REGION=us-west-2 AWS_DEFAULT_REGION=us-west-2   # the CLI reads AWS_REGION first
+  export AWS_REGION=eu-west-1 AWS_DEFAULT_REGION=eu-west-1   # the CLI reads AWS_REGION first
   ```
 - A **Google Gemini API key** (Google AI Studio). Read it with a hidden prompt so
   it does not land in your shell history:

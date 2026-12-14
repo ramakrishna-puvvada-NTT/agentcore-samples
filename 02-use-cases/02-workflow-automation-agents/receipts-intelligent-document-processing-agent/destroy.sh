@@ -21,7 +21,7 @@ set -euo pipefail
 # can remove the handful by hand. Nothing is left silently orphaned.
 # ============================================================================
 
-REGION="${1:-us-west-2}"
+REGION="${1:-eu-west-1}"
 STACK="${RECEIPTS_STACK:-AgentCore-ReceiptsAgent-dev}"
 export AWS_REGION="$REGION"
 export AWS_DEFAULT_REGION="$REGION"

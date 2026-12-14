@@ -28,7 +28,7 @@ print(f"Authenticated as: {identity['Arn']}")
 
 # -- Load env ----------------------------------------------------------------
 PAYMENT_MANAGER_ARN = os.environ["PAYMENT_MANAGER_ARN"]
-REGION = os.environ.get("AWS_REGION", os.environ.get("AWS_DEFAULT_REGION", "us-west-2"))
+REGION = os.environ.get("AWS_REGION", os.environ.get("AWS_DEFAULT_REGION", "eu-west-1"))
 USER_ID = os.environ["USER_ID"]
 INSTRUMENT_ID = os.environ["INSTRUMENT_ID"]
 

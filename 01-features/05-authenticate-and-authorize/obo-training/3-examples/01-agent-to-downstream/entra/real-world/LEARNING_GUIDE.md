@@ -189,7 +189,7 @@ CloudTrail records the AWS API call that *triggered* the exchange — you'll see
 ```bash
 # Events in the last 30 min where your agent called the OBO flow
 aws cloudtrail lookup-events \
-  --region us-west-2 \
+  --region eu-west-1 \
   --lookup-attributes AttributeKey=EventName,AttributeValue=GetResourceOauth2Token \
   --max-results 10 \
   --query 'Events[].[EventTime,Username,Resources[0].ResourceName]' \

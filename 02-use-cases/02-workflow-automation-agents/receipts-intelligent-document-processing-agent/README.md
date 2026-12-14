@@ -51,9 +51,9 @@ walkthrough + the Mermaid source in [docs/ARCHITECTURE.md](docs/ARCHITECTURE.md)
 ## Deploy
 
 ```bash
-./deploy.sh us-west-2     # CDK infra + AgentCore Runtime, one command
-python3 scripts/test_invoke.py --region us-west-2
-./destroy.sh us-west-2    # leaves nothing billable
+./deploy.sh eu-west-1     # CDK infra + AgentCore Runtime, one command
+python3 scripts/test_invoke.py --region eu-west-1
+./destroy.sh eu-west-1    # leaves nothing billable
 ```
 
 Prerequisites: the `@aws/agentcore` CLI, Node + TypeScript, Python 3.12 + `uv`, a
@@ -65,7 +65,7 @@ Using Finch? Start its VM once before deploying, and `deploy.sh` auto-selects it
 
 ```bash
 finch vm status || finch vm start     # ensure the Finch VM is running
-./deploy.sh us-west-2                  # auto-detects Finch (or set CDK_DOCKER=finch)
+./deploy.sh eu-west-1                  # auto-detects Finch (or set CDK_DOCKER=finch)
 ```
 
 The container engine is only needed for full `deploy` (it builds + pushes the
@@ -114,7 +114,7 @@ SNS topic (`ReceiptsAgent-RunErrors` — subscribe an email/Chatbot endpoint). "
 happened to receipt X?" is one lookup, not a log dig ([ADR-0015](docs/decisions/0015-processing-runs-ledger.md)):
 
 ```bash
-python3 scripts/receipt_status.py --s3-uri s3://receipts-inbox-<acct>-us-west-2/receipts/u/r.jpg
+python3 scripts/receipt_status.py --s3-uri s3://receipts-inbox-<acct>-eu-west-1/receipts/u/r.jpg
 python3 scripts/receipt_status.py --status error        # every error (GSI query)
 python3 scripts/receipt_status.py --status needs_review # everything in review, with the validator's concern
 ```

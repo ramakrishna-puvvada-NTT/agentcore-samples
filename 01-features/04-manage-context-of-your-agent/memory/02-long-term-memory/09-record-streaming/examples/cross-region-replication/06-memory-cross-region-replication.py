@@ -12,7 +12,7 @@ logging.basicConfig(level=logging.INFO, format="%(asctime)s [%(levelname)s] %(me
 
 # Configure regions — override with environment variables if needed
 PRIMARY_REGION = os.getenv("PRIMARY_REGION", "us-east-1")
-SECONDARY_REGION = os.getenv("SECONDARY_REGION", "us-west-2")
+SECONDARY_REGION = os.getenv("SECONDARY_REGION", "eu-west-1")
 ACCOUNT_ID = boto3.client("sts").get_caller_identity()["Account"]
 
 # Used by the cleanup cells to find CloudFormation stacks and S3 buckets

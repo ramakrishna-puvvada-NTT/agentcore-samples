@@ -29,8 +29,8 @@ The routing domain can be any publicly resolvable domain that routes to your pri
 
 | Option | Routing Domain | Target URL |
 |--------|---------------|------------|
-| **Internal ALB** | `internal-<name>-<id>.us-west-2.elb.amazonaws.com` | Private DNS name of the resource behind the ALB |
-| **Internal NLB** | `internal-<name>-<id>.us-west-2.elb.amazonaws.com` | Private DNS name of the resource behind the NLB |
+| **Internal ALB** | `internal-<name>-<id>.eu-west-1.elb.amazonaws.com` | Private DNS name of the resource behind the ALB |
+| **Internal NLB** | `internal-<name>-<id>.eu-west-1.elb.amazonaws.com` | Private DNS name of the resource behind the NLB |
 | **VPC Endpoint (VPCE)** | `<vpce-id>.execute-api.<region>.vpce.amazonaws.com` | Private API gateway hostname (e.g., `https://<api-id>.execute-api.<region>.amazonaws.com`) |
 
 ## Private Certificates: ALB Workaround

@@ -95,7 +95,7 @@ Each call reports per-record success and failure independently — partial succe
 
 ```bash
 pip install --upgrade boto3 bedrock-agentcore
-export AWS_REGION=us-west-2
+export AWS_REGION=eu-west-1
 
 python direct-ingest-api.py                      # IngestData — boto3 only, the SDK doesn't wrap it yet
 python batch-create-update-delete.py boto3       # batch CRUD, direct service calls

@@ -40,7 +40,7 @@ This is a customer support agent implementation using Amazon Bedrock AgentCore d
 
    | Region Code   | Region Name          | Status      |
    |---------------|----------------------|-------------|
-   | `us-west-2`   | US West (Oregon)     | ✅ Supported |
+   | `eu-west-1`   | US West (Oregon)     | ✅ Supported |
 
    > **Note**: To deploy in other regions, you'll need to update the DynamoDB prefix list mappings in `cloudformation/vpc-stack.yaml`. See the [VPC Stack documentation](cloudformation/vpc-stack.yaml) for details.
 
@@ -55,7 +55,7 @@ chmod +x deploy.sh
 
 ./deploy.sh --help
 # Or customize the model
-./deploy.sh --model global.anthropic.claude-haiku-4-5-20251001-v1:0 --region us-west-2 --env dev --email <EmailAddress> --password <Password>
+./deploy.sh --model global.anthropic.claude-haiku-4-5-20251001-v1:0 --region eu-west-1 --env dev --email <EmailAddress> --password <Password>
 
 
 ```
@@ -293,7 +293,7 @@ chmod +x cleanup.sh
 ./cleanup.sh --help
 
 # Delete all stacks except VPC
-./cleanup.sh --delete-s3  --region us-west-2
+./cleanup.sh --delete-s3  --region eu-west-1
 
 ```
 
@@ -301,5 +301,5 @@ chmod +x cleanup.sh
 > Amazon Bedrock AgentCore Runtime creates [ENIs](https://docs.aws.amazon.com/AWSEC2/latest/UserGuide/using-eni.html) in the VPC. These ENIs take ~8 hours to be automatically removed by the service. Please manually delete the VPC stack after the ENIs are removed.
 
 ```bash
-./cleanup.sh --delete-vpc  --region us-west-2
+./cleanup.sh --delete-vpc  --region eu-west-1
 ```

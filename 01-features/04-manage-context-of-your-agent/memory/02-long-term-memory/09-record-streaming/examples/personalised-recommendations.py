@@ -108,7 +108,7 @@ os.environ["PYTHON_REPL_INTERACTIVE"] = "false"
 
 
 # Configuration
-REGION = "us-west-2"
+REGION = "eu-west-1"
 MODEL_ID = "global.anthropic.claude-opus-4-6-v1"
 
 # Initialize clients

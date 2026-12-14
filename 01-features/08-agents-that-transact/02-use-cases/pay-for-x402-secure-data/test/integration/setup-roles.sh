@@ -32,7 +32,7 @@ need_cmd aws
 need_cmd jq
 need_cmd python3
 
-AWS_REGION="${AWS_REGION:-us-west-2}"
+AWS_REGION="${AWS_REGION:-eu-west-1}"
 ROLE_NAME_PREFIX="${ROLE_NAME_PREFIX:-AgentCoreX402SecureData}"
 CONTROL_PLANE_ROLE_NAME="${CONTROL_PLANE_ROLE_NAME:-${ROLE_NAME_PREFIX}ControlPlaneRole}"
 MANAGEMENT_ROLE_NAME="${MANAGEMENT_ROLE_NAME:-${ROLE_NAME_PREFIX}ManagementRole}"

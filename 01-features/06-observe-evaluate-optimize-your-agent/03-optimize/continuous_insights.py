@@ -119,7 +119,7 @@ def generate(args: argparse.Namespace) -> int:
         preset=args.preset,
         scenario=args.scenario,
         sessions=args.sessions,
-        region=args.region or "us-west-2",
+        region=args.region or "eu-west-1",
         profile=args.profile,
         concurrency=args.concurrency,
         output=args.output,

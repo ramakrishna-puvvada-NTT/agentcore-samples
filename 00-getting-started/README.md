@@ -20,7 +20,7 @@ session ID. The entrypoint constructs a fresh Agent, validates input and filters
 - Node.js **20.12+** (supported LTS recommended), npm and Git.
 - Python **3.13**, managed by [uv](https://docs.astral.sh/uv/getting-started/installation/).
 - A Region with AgentCore Runtime CodeZip support and on-demand **Amazon Nova Lite v1** access
-  (`amazon.nova-lite-v1:0`); start with `us-west-2`.
+  (`amazon.nova-lite-v1:0`); start with `eu-west-1`.
 
 Local and cloud model invocations incur Bedrock charges; deployments create billable resources.
 Read [cleanup](#cleanup) before deploying. Use fictional data only.
@@ -68,7 +68,7 @@ In **each** terminal that calls AWS, select and verify your sandbox identity:
 
 ```bash
 export AWS_PROFILE=your-sandbox-profile
-export AWS_REGION=us-west-2
+export AWS_REGION=eu-west-1
 export AWS_DEFAULT_REGION="$AWS_REGION"
 aws sso login --profile "$AWS_PROFILE"  # or your organization's login mechanism
 aws sts get-caller-identity

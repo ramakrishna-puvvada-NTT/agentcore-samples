@@ -19,7 +19,7 @@ Create a Route 53 private hosted zone for your domain, associated with your VPC.
 ```bash
 aws route53 create-hosted-zone \
   --name your-domain.com \
-  --vpc VPCRegion=us-west-2,VPCId=<your-vpc-id> \
+  --vpc VPCRegion=eu-west-1,VPCId=<your-vpc-id> \
   --caller-reference $(date +%s) \
   --hosted-zone-config PrivateZone=true \
   --profile default

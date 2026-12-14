@@ -27,7 +27,7 @@ AGENT_FILES = ["utils/travel_agent.py"]
 
 PLATFORM_ENV_VARS = {
     "DASH0_AUTH_TOKEN": os.getenv("DASH0_AUTH_TOKEN", ""),
-    "DASH0_OTLP_ENDPOINT": os.getenv("DASH0_OTLP_ENDPOINT", "https://ingress.us-west-2.aws.dash0.com"),
+    "DASH0_OTLP_ENDPOINT": os.getenv("DASH0_OTLP_ENDPOINT", "https://ingress.eu-west-1.aws.dash0.com"),
     "DASH0_DATASET": os.getenv("DASH0_DATASET", "default"),
     "OTEL_SERVICE_NAME": os.getenv("OTEL_SERVICE_NAME", "agentcore-travel-agent"),
     "DISABLE_ADOT_OBSERVABILITY": "true",

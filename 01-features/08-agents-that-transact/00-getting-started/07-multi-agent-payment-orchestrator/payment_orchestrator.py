@@ -35,7 +35,7 @@ app = BedrockAgentCoreApp()
 # Read at import time but do NOT hard-fail here — a missing var must not crash the
 # runtime container on start. It is validated per-request in handle_request instead.
 PAYMENT_MANAGER_ARN = os.environ.get("PAYMENT_MANAGER_ARN", "")
-REGION = os.environ.get("AWS_REGION", "us-west-2")
+REGION = os.environ.get("AWS_REGION", "eu-west-1")
 MODEL_ID = os.environ.get("MODEL_ID", "us.anthropic.claude-sonnet-4-6")
 
 

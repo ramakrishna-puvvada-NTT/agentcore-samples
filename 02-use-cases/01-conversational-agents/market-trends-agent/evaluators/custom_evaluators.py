@@ -24,7 +24,7 @@ so that user_simulated_dataset.py and optimize_agent.py can pick them up automat
 
 Usage
 -----
-    export AWS_REGION=us-west-2
+    export AWS_REGION=eu-west-1
     uv run python evaluators/custom_evaluators.py
 
     # List already-created evaluators (no create, just show)
@@ -55,7 +55,7 @@ logging.basicConfig(
 )
 logger = logging.getLogger(__name__)
 
-REGION = os.environ.get("AWS_REGION", "us-west-2")
+REGION = os.environ.get("AWS_REGION", "eu-west-1")
 IDS_FILE = Path(__file__).parent.parent / "optimization" / "custom_evaluator_ids.json"
 
 # Evaluator model — Claude Sonnet is recommended for nuanced financial rubrics.

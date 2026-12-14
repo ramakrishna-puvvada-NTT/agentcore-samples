@@ -159,7 +159,7 @@ Once prerequisites are met, you are now ready to use **AWS Agent registry** Kiro
 
 > Tip: If you are in a single Kiro IDE session, you don't have to mention the registry name every time — Kiro remembers it from context.
 
-1. "List all registries in my account in the us-west-2 region"
+1. "List all registries in my account in the eu-west-1 region"
 2. "Show me the list of records in registry `<REGISTRY-NAME>`"
 3. "Create a new MCP server record in registry `<REGISTRY-NAME>` for my `<YOUR-TOOL>`"
 4. "Create an A2A agent card record for my `<YOUR-AGENT>` in registry `<REGISTRY-NAME>`"

@@ -131,7 +131,7 @@ For adjusters group:
   --zip-file fileb://response-interceptor-lambda.zip \
   --timeout 30 \
   --memory-size 256 \
-  --environment "Variables={COGNITO_REGION=us-west-2,COGNITO_USER_POOL_ID=<pool-id>,COGNITO_APP_CLIENT_ID=<client-id>,TENANT_ROLE_MAPPING_TABLE=lakehouse_tenant_role_map}"
+  --environment "Variables={COGNITO_REGION=eu-west-1,COGNITO_USER_POOL_ID=<pool-id>,COGNITO_APP_CLIENT_ID=<client-id>,TENANT_ROLE_MAPPING_TABLE=lakehouse_tenant_role_map}"
 ```
 
 ## Gateway Configuration

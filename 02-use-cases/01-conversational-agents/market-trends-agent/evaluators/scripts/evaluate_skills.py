@@ -1,7 +1,7 @@
 """Evaluate Market Trends Agent Skills with AgentCore Evaluations.
 
 Prerequisite:
-    uv run python deploy_skill_agent.py --region us-west-2
+    uv run python deploy_skill_agent.py --region eu-west-1
 
 Usage:
     uv run python evaluators/scripts/evaluate_skills.py

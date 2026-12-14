@@ -77,7 +77,7 @@ async def test_real_sdk_retry_path(monkeypatch, tmp_path, caplog, mode, expected
     monkeypatch.setenv("AWS_ACCESS_KEY_ID", "offline")
     monkeypatch.setenv("AWS_SECRET_ACCESS_KEY", "offline")
     monkeypatch.setenv("AWS_EC2_METADATA_DISABLED", "true")
-    monkeypatch.setenv("AWS_REGION", "us-west-2")
+    monkeypatch.setenv("AWS_REGION", "eu-west-1")
     for name in ("AWS_PROFILE", "AWS_DEFAULT_PROFILE", "AWS_SESSION_TOKEN", "AWS_SECURITY_TOKEN"):
         monkeypatch.delenv(name, raising=False)
 

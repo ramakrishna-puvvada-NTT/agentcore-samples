@@ -44,7 +44,7 @@ from utils import (
 ENV_FILE = os.path.join(os.path.dirname(os.path.dirname(os.path.abspath(__file__))), ".env")
 load_dotenv(ENV_FILE, override=True)
 
-AWS_REGION = os.environ.get("AWS_REGION", "us-west-2")
+AWS_REGION = os.environ.get("AWS_REGION", "eu-west-1")
 CP_ENDPOINT = os.environ.get(
     "PAYMENTS_CP_ENDPOINT",
     f"https://bedrock-agentcore-control.{AWS_REGION}.amazonaws.com",

@@ -15,7 +15,7 @@
 #     --source-memory-id mem-aaaaaaaaaa \
 #     --target-memory-id mem-bbbbbbbbbb \
 #     --source-region us-east-1 \
-#     --target-region us-west-2 \
+#     --target-region eu-west-1 \
 #     [--memory-execution-role arn:aws:iam::...:role/...] \
 #     [--bucket my-deploy-bucket] \
 #     [--stream-name agentcore-ltm-stream]

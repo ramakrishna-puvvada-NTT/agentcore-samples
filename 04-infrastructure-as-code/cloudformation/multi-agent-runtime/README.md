@@ -123,17 +123,17 @@ aws cloudformation create-stack \
   --stack-name multi-agent-demo \
   --template-body file://template.yaml \
   --capabilities CAPABILITY_NAMED_IAM \
-  --region us-west-2
+  --region eu-west-1
 
 # Wait for stack creation
 aws cloudformation wait stack-create-complete \
   --stack-name multi-agent-demo \
-  --region us-west-2
+  --region eu-west-1
 
 # Get the Runtime IDs
 aws cloudformation describe-stacks \
   --stack-name multi-agent-demo \
-  --region us-west-2 \
+  --region eu-west-1 \
   --query 'Stacks[0].Outputs'
 ```
 
@@ -162,13 +162,13 @@ Agent 1 is your main entry point. It will handle simple queries directly or dele
 # Get Agent1 Runtime ID and construct ARN
 AGENT1_ID=$(aws cloudformation describe-stacks \
   --stack-name multi-agent-demo \
-  --region us-west-2 \
+  --region eu-west-1 \
   --query 'Stacks[0].Outputs[?OutputKey==`Agent1RuntimeId`].OutputValue' \
   --output text)
 
 # Get account ID and construct the ARN
 ACCOUNT_ID=$(aws sts get-caller-identity --query Account --output text)
-REGION="us-west-2"
+REGION="eu-west-1"
 AGENT1_ARN="arn:aws:bedrock-agentcore:${REGION}:${ACCOUNT_ID}:runtime/${AGENT1_ID}"
 
 # Test with a simple query (Agent1 handles directly)
@@ -177,7 +177,7 @@ aws bedrock-agentcore invoke-agent-runtime \
   --agent-runtime-arn $AGENT1_ARN \
   --qualifier DEFAULT \
   --payload $PAYLOAD1 \
-  --region us-west-2 \
+  --region eu-west-1 \
   response1.json
 
 # Test with a complex query (Agent1 delegates to Agent2)
@@ -186,7 +186,7 @@ aws bedrock-agentcore invoke-agent-runtime \
   --agent-runtime-arn $AGENT1_ARN \
   --qualifier DEFAULT \
   --payload $PAYLOAD2 \
-  --region us-west-2 \
+  --region eu-west-1 \
   response2.json
 
 cat response1.json
@@ -216,13 +216,13 @@ You can also test Agent 2 directly to see its specialized capabilities.
 # Get Agent2 Runtime ID and construct ARN
 AGENT2_ID=$(aws cloudformation describe-stacks \
   --stack-name multi-agent-demo \
-  --region us-west-2 \
+  --region eu-west-1 \
   --query 'Stacks[0].Outputs[?OutputKey==`Agent2RuntimeId`].OutputValue' \
   --output text)
 
 # Get account ID and construct the ARN
 ACCOUNT_ID=$(aws sts get-caller-identity --query Account --output text)
-REGION="us-west-2"
+REGION="eu-west-1"
 AGENT2_ARN="arn:aws:bedrock-agentcore:${REGION}:${ACCOUNT_ID}:runtime/${AGENT2_ID}"
 
 # Prepare the payload (base64 encoded, note the -n flag)
@@ -233,7 +233,7 @@ aws bedrock-agentcore invoke-agent-runtime \
   --agent-runtime-arn $AGENT2_ARN \
   --qualifier DEFAULT \
   --payload $PAYLOAD3 \
-  --region us-west-2 \
+  --region eu-west-1 \
   response3.json
 
 cat response3.json
@@ -297,12 +297,12 @@ chmod +x cleanup.sh
 ```bash
 aws cloudformation delete-stack \
   --stack-name multi-agent-demo \
-  --region us-west-2
+  --region eu-west-1
 
 # Wait for deletion to complete
 aws cloudformation wait stack-delete-complete \
   --stack-name multi-agent-demo \
-  --region us-west-2
+  --region eu-west-1
 ```
 
 ### Using AWS Console

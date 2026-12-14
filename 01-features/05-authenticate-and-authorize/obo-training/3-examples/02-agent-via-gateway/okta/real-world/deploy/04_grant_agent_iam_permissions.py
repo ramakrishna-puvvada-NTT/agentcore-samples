@@ -202,7 +202,7 @@ def main() -> None:
     real_world_root = Path(__file__).resolve().parent.parent
     load_dotenv(real_world_root / ".env")
 
-    region = os.environ.get("AWS_REGION", "us-west-2")
+    region = os.environ.get("AWS_REGION", "eu-west-1")
     agent_runtime_name = must_env("AGENT_RUNTIME_NAME")
     workload_name = must_env("AGENT_WORKLOAD_NAME")
 

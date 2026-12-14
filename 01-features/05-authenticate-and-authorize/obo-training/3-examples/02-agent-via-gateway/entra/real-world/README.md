@@ -244,7 +244,7 @@ This adds:
 ```bash
 # From inside $AGENT_RUNTIME_NAME/
 ACCOUNT_ID=$(aws sts get-caller-identity --query Account --output text)
-REGION=${AWS_REGION:-us-west-2}
+REGION=${AWS_REGION:-eu-west-1}
 
 cat > agentcore/aws-targets.json <<EOF
 [{ "name": "default", "account": "$ACCOUNT_ID", "region": "$REGION" }]
@@ -349,7 +349,7 @@ If you're constructing the URL from a raw ARN instead:
 
 ```bash
 python -c "import urllib.parse,sys; print(urllib.parse.quote(sys.argv[1], safe=''))" \
-  "arn:aws:bedrock-agentcore:us-west-2:123456789012:runtime/oboUc2EntraAgent-abc123"
+  "arn:aws:bedrock-agentcore:eu-west-1:123456789012:runtime/oboUc2EntraAgent-abc123"
 ```
 
 ### 13. Run the frontend
@@ -430,7 +430,7 @@ The exact suffixes depend on the AgentCore CLI version. To list every UC2 log gr
 ```bash
 aws logs describe-log-groups \
   --log-group-name-prefix /aws/bedrock-agentcore \
-  --region us-west-2 \
+  --region eu-west-1 \
   --query 'logGroups[?contains(logGroupName, `oboUc2Entra`) || contains(logGroupName, `obo-uc2-entra`)].logGroupName' \
   --output table
 ```
@@ -449,7 +449,7 @@ agentcore logs --since 30m --query "OBO"                  # substring search (ne
 Fallback to raw CloudWatch when a specific log group or query is needed:
 
 ```bash
-aws logs tail /aws/bedrock-agentcore/runtimes/<runtime-id>* --since 10m --follow --region us-west-2
+aws logs tail /aws/bedrock-agentcore/runtimes/<runtime-id>* --since 10m --follow --region eu-west-1
 ```
 
 ### Traces
@@ -474,13 +474,13 @@ These are account-wide, not per-resource. Do them once per account/region:
 1. **Application Signals** — enables the `agentcore traces` command to actually find traces. Console: CloudWatch → Application Signals → "Enable". Or:
 
     ```bash
-    open 'https://us-west-2.console.aws.amazon.com/cloudwatch/home?region=us-west-2#application-signals-services'
+    open 'https://eu-west-1.console.aws.amazon.com/cloudwatch/home?region=eu-west-1#application-signals-services'
     ```
 
 2. **Transaction Search** — enables full-text log content search (required by `agentcore logs --query "..."`). Console: CloudWatch → Logs Insights → Transaction Search → "Enable". Or:
 
     ```bash
-    open 'https://us-west-2.console.aws.amazon.com/cloudwatch/home?region=us-west-2#logsV2:logs-transaction-search'
+    open 'https://eu-west-1.console.aws.amazon.com/cloudwatch/home?region=eu-west-1#logsV2:logs-transaction-search'
     ```
 
 `deploy/05_enable_observability.py` prints these links plus a copy-pasteable reference for the current runtime + gateway.
@@ -498,7 +498,7 @@ agentcore logs --since 5m --query "OBO #1 failed"
 **Did Gateway validate T_gateway?** Gateway logs the JWT claim it received and the discovery-URL issuer it compared against.
 
 ```bash
-aws logs tail "/aws/bedrock-agentcore/gateways/<gateway-id>*" --since 5m --region us-west-2 | grep -i "iss\|jwt\|401"
+aws logs tail "/aws/bedrock-agentcore/gateways/<gateway-id>*" --since 5m --region eu-west-1 | grep -i "iss\|jwt\|401"
 ```
 
 **Which credentials did AgentCore Identity use for OBO #2?** CloudTrail shows the `GetSecretValue` from the Gateway service role.
@@ -506,7 +506,7 @@ aws logs tail "/aws/bedrock-agentcore/gateways/<gateway-id>*" --since 5m --regio
 ```bash
 aws cloudtrail lookup-events \
   --lookup-attributes AttributeKey=EventName,AttributeValue=GetSecretValue \
-  --region us-west-2 --max-results 10 \
+  --region eu-west-1 --max-results 10 \
   --query 'Events[?contains(Resources[0].ResourceName, `bedrock-agentcore-identity`)].[EventTime,Username,Resources[0].ResourceName]' \
   --output table
 ```

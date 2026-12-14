@@ -50,7 +50,7 @@ def send_email(to: str, subject: str, body: str, from_email: str = "noreply@exam
             return "Error: Email body cannot be empty"
 
         # Initialize SES client with region from environment
-        region = os.environ.get("AWS_REGION", "us-west-2")
+        region = os.environ.get("AWS_REGION", "eu-west-1")
         ses_client = boto3.client("ses", region_name=region)
 
         # Send email

@@ -46,7 +46,7 @@ Trigger → Step Functions → Invoke Harness → Exa MCP Search
   `deployment_info.json` and the sample inputs.
 - **AWS CLI v2**, configured for a region where AgentCore Harness is available.
   `deploy.sh` honours `AWS_DEFAULT_REGION`, then `AWS_REGION`, then your
-  configured default, falling back to `us-west-2`.
+  configured default, falling back to `eu-west-1`.
 - **Model access** to `global.anthropic.claude-haiku-4-5-20251001-v1:0` in that
   region.
 

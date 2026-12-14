@@ -35,7 +35,7 @@ aws cloudformation deploy \
   --template-file agentcore-browser-firewall.yaml \
   --stack-name agentcore-browser-firewall \
   --capabilities CAPABILITY_IAM \
-  --region us-west-2
+  --region eu-west-1
 ```
 
 Deployment takes 5–10 minutes (Network Firewall provisioning is the slow step).
@@ -102,7 +102,7 @@ aws cloudformation deploy \
   --template-file agentcore-browser-firewall.yaml \
   --stack-name agentcore-browser-firewall \
   --capabilities CAPABILITY_IAM \
-  --region us-west-2
+  --region eu-west-1
 
 # Wait for stack to complete (5-10 minutes)
 aws cloudformation wait stack-create-complete \

@@ -13,7 +13,7 @@ Usage::
     python scripts/create_memories.py \
         --name my_agent_memory \
         --source-region us-east-1 \
-        --target-region us-west-2
+        --target-region eu-west-1
 
 ``--name`` takes letters, digits and underscores only: CreateMemory constrains the
 name to ``[a-zA-Z][a-zA-Z0-9_]{0,47}``, so a hyphen is rejected by the service.

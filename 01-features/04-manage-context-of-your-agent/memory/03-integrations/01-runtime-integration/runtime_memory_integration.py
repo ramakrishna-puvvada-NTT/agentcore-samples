@@ -63,7 +63,7 @@ from bedrock_agentcore.memory import MemoryClient, MemorySessionManager
 # Configuration
 logging.basicConfig(level=logging.INFO, format="%(asctime)s [%(levelname)s] %(name)s: %(message)s")
 logger = logging.getLogger("runtime-memory-agent")
-REGION = os.getenv("AWS_REGION", "us-west-2")  # AWS region for the agent
+REGION = os.getenv("AWS_REGION", "eu-west-1")  # AWS region for the agent
 memory_client = MemoryClient(region_name=REGION)
 
 

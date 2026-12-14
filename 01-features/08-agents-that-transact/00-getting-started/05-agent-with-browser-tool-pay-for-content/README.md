@@ -35,7 +35,7 @@ itself is the one you provisioned in Tutorial 00.
 > **Testnet only.** Wallets use Base Sepolia (Ethereum) or Solana Devnet with free USDC from
 > [faucet.circle.com](https://faucet.circle.com/). Testnet USDC has no monetary value.
 
-> **Supported regions:** `us-east-1`, `us-west-2`, `eu-central-1`, `ap-southeast-2`. Set `AWS_REGION`
+> **Supported regions:** `us-east-1`, `eu-west-1`, `eu-central-1`, `ap-southeast-2`. Set `AWS_REGION`
 > in the shared `.env` to one of these.
 
 ## Architecture
@@ -219,7 +219,7 @@ instrument-`ACTIVE` assertion — the script will not start a browser session ag
 |---|---|---|
 | `Instrument is <status> — fund and delegate…` | Instrument not `ACTIVE` | Fund the wallet + grant delegated signing in Tutorial 00 or 03 |
 | Playwright Chromium not found | Browser binary not installed | `python -m playwright install chromium` |
-| `BrowserClient` connection timeout | AgentCore Browser unavailable in region | Set `AWS_REGION` to a supported region (`us-east-1`, `us-west-2`, `eu-central-1`, `ap-southeast-2`) |
+| `BrowserClient` connection timeout | AgentCore Browser unavailable in region | Set `AWS_REGION` to a supported region (`us-east-1`, `eu-west-1`, `eu-central-1`, `ap-southeast-2`) |
 | Endpoint returns 200 without payment (`Paid: False`) | Target didn't return HTTP 402 | Expected for the demo discovery endpoint; use an x402 endpoint that returns 402 to exercise the pay path |
 | Payment proof rejected (402 on retry) | Wallet unfunded or delegation not active | Verify USDC balance and delegated signing (Tutorial 00 / 03) |
 | `FileNotFoundError` for `.env` at startup | Tutorial 00 not run / no shared `.env` | Run Tutorial 00 first to create and populate the shared `.env` |

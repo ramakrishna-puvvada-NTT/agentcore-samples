@@ -67,10 +67,10 @@ This gives you full visibility into every API call and parameter, which is the p
 import boto3
 
 # Manage infrastructure
-control = boto3.client('bedrock-agentcore-control', region_name='us-west-2')
+control = boto3.client('bedrock-agentcore-control', region_name='eu-west-1')
 
 # Interact with running agents and services
-data = boto3.client('bedrock-agentcore', region_name='us-west-2')
+data = boto3.client('bedrock-agentcore', region_name='eu-west-1')
 ```
 
 ## Feature Tutorials

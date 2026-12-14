@@ -67,7 +67,7 @@ logging.basicConfig(
 )
 logger = logging.getLogger("culinary-memory")
 
-region = os.getenv("AWS_REGION", "us-west-2")
+region = os.getenv("AWS_REGION", "eu-west-1")
 
 
 # ## Step 2: Creating Memory with Long-Term Strategies

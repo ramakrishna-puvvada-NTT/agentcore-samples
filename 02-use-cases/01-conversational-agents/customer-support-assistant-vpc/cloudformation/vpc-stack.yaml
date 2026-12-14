@@ -25,7 +25,7 @@ Mappings:
       PrefixListId: pl-4ca54025
     us-west-1:
       PrefixListId: pl-6ea54007
-    us-west-2:
+    eu-west-1:
       PrefixListId: pl-00a54069
 
 Parameters:

@@ -148,7 +148,7 @@ async def test_mcp_gateway():
                 print(f"\nFound {len(tools)} available tools:")
                 model = ChatBedrock(
                     model_id="anthropic.claude-3-sonnet-20240229-v1:0",
-                    region_name="us-west-2",
+                    region_name="eu-west-1",
                 )
 
                 agent = create_react_agent(model, tools)

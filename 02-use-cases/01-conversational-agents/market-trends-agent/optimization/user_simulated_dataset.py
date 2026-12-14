@@ -15,7 +15,7 @@ Usage
 
     # Set your deployed agent ARN (created by deploy.py)
     export AGENT_RUNTIME_ARN=$(cat .agent_arn)   # or set manually
-    export AWS_REGION=us-west-2                   # match your deployment region
+    export AWS_REGION=eu-west-1                   # match your deployment region
 
     uv run python optimization/user_simulated_dataset.py
 
@@ -63,7 +63,7 @@ from bedrock_agentcore.evaluation import (
 # Configuration — override via environment variables
 # ---------------------------------------------------------------------------
 
-REGION = os.environ.get("AWS_REGION", "us-west-2")
+REGION = os.environ.get("AWS_REGION", "eu-west-1")
 
 
 # Agent ARN: read from .agent_arn file or AGENT_RUNTIME_ARN env var

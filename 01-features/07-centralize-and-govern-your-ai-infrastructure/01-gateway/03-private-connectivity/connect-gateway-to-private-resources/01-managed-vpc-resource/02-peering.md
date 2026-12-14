@@ -9,9 +9,9 @@ Connect Amazon Bedrock AgentCore Gateway to a **Private API Gateway in a peered 
 ### How it works
 
 1. A **Private API Gateway** with a VPC Endpoint runs in the peered VPC (us-east-1, 10.1.0.0/16)
-2. A **VPC Peering connection** links the two VPCs across regions (us-west-2 <-> us-east-1)
+2. A **VPC Peering connection** links the two VPCs across regions (eu-west-1 <-> us-east-1)
 3. Route table entries in both VPCs direct cross-VPC traffic through the peering connection
-4. AgentCore Gateway creates a **managed Resource Gateway** in the owner VPC (us-west-2, 10.0.0.0/16)
+4. AgentCore Gateway creates a **managed Resource Gateway** in the owner VPC (eu-west-1, 10.0.0.0/16)
 5. The Resource Gateway ENI resolves the API-VPCE DNS to the VPCE's private IPs (10.1.x.x) and routes traffic through the peering connection
 
 The API-VPCE DNS format (`{api-id}-{vpce-id}.execute-api.us-east-1.amazonaws.com`) is **publicly resolvable** — it resolves to the VPCE's private IPs.
@@ -20,7 +20,7 @@ The API-VPCE DNS format (`{api-id}-{vpce-id}.execute-api.us-east-1.amazonaws.com
 
 ## Prerequisites
 
-- Completed [Lab 0](../00-prerequisites/00-vpc-gateway-setup.md) (VPC us-west-2 + AgentCore Gateway deployed)
+- Completed [Lab 0](../00-prerequisites/00-vpc-gateway-setup.md) (VPC eu-west-1 + AgentCore Gateway deployed)
 - **us-east-1 stacks deployed**: In Lab 0, deploy the us-east-1 VPC + API Gateway + VPC peering stacks
 - `GATEWAY_ID` and `GATEWAY_URL` exported (from the [vpcegress setup](../vpcegress/README.md))
 
@@ -72,7 +72,7 @@ echo "API Key: ${API_KEY_VALUE:0:10}..."
 
 ### Step 3: Create security group for the Resource Gateway — from project root
 
-The Resource Gateway ENIs are placed in the us-west-2 VPC and need outbound HTTPS access through the peering connection. New security groups allow all outbound by default.
+The Resource Gateway ENIs are placed in the eu-west-1 VPC and need outbound HTTPS access through the peering connection. New security groups allow all outbound by default.
 
 ```bash
 export VPC_USW2_ID=$(python3 -c "import json; print(json.load(open('vpc-outputs.json'))['VpcegressStack-USWest2']['VpcId'])")
@@ -97,11 +97,11 @@ python3 scripts/create_credential.py \
 
 ### Step 5: Create AgentCore Gateway Target — from `vpcegress/`
 
-The Resource Gateway is placed in the **us-west-2 VPC** (owner VPC), and the target endpoint is the API-VPCE DNS in **us-east-1** (peered VPC).
+The Resource Gateway is placed in the **eu-west-1 VPC** (owner VPC), and the target endpoint is the API-VPCE DNS in **us-east-1** (peered VPC).
 
 Traffic flow:
 ```text
-AgentCore Gateway -> VPC Lattice -> Resource Gateway ENI (us-west-2)
+AgentCore Gateway -> VPC Lattice -> Resource Gateway ENI (eu-west-1)
     -> VPC Peering -> VPCE ENI (us-east-1) -> Private API Gateway
 ```
 
@@ -129,7 +129,7 @@ print(f'arn:aws:bedrock-agentcore:{region}:{account}:token-vault/default/apikeyc
 
 ### Step 6: Invoke the API through AgentCore Gateway
 
-Get an access token and invoke the Private API Gateway in us-east-1 through the gateway. Traffic flows from us-west-2 through the VPC peering connection.
+Get an access token and invoke the Private API Gateway in us-east-1 through the gateway. Traffic flows from eu-west-1 through the VPC peering connection.
 
 ```bash
 export COGNITO_STACK_NAME="agentcore-gateway-lab"

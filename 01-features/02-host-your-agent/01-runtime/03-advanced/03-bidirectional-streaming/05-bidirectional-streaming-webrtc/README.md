@@ -98,7 +98,7 @@ From this directory, using the private subnet and security group from the VPC se
 export ACCOUNT_ID=123456789012
 
 python deploy.py \
-  --region us-west-2 \
+  --region eu-west-1 \
   --subnets subnet-0123456789abcdef0 \
   --security-groups sg-0123456789abcdef0
 ```
@@ -132,7 +132,7 @@ Delete the runtime, then the VPC resources:
 ```bash
 aws bedrock-agentcore-control delete-agent-runtime \
   --agent-runtime-id <runtime-id-from-setup_config.json> \
-  --region us-west-2
+  --region eu-west-1
 ```
 
 Deleting a runtime is asynchronous and does not complete immediately. Wait for it to disappear before deleting the subnets -- a live runtime holds an elastic network interface in the subnet and the deletion will fail while it exists.

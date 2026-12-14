@@ -15,7 +15,7 @@ STACK_NAME="weather-workflow-stack"
 # Honour the standard AWS environment variables first — every other sample in
 # this folder reads them, and `aws configure get region` ignores them, so a
 # caller who only exports AWS_DEFAULT_REGION was silently deployed elsewhere.
-REGION="${AWS_DEFAULT_REGION:-${AWS_REGION:-$(aws configure get region || echo "us-west-2")}}"
+REGION="${AWS_DEFAULT_REGION:-${AWS_REGION:-$(aws configure get region || echo "eu-west-1")}}"
 
 echo "Region: $REGION"
 echo "Stack: $STACK_NAME"

@@ -26,7 +26,7 @@ boto3 only — the AgentCore SDK does not wrap IngestData yet.
 
 Prerequisites:
     pip install --upgrade boto3   # IngestData must be in the bundled model
-    export AWS_REGION=us-west-2
+    export AWS_REGION=eu-west-1
 
 If your boto3 predates the API, botocore rejects the call locally before it is
 ever sent; the script detects that up front and tells you to upgrade rather
@@ -41,7 +41,7 @@ from datetime import datetime, timezone
 
 import boto3
 
-REGION = os.getenv("AWS_REGION", "us-west-2")
+REGION = os.getenv("AWS_REGION", "eu-west-1")
 EXTRACTION_WAIT_SECONDS = 180  # extraction is async and trigger-driven; poll, don't assume
 
 ACTOR_ID = "customer-123"

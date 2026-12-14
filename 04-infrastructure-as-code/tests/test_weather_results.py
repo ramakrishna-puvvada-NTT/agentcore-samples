@@ -50,7 +50,7 @@ class WeatherContracts:
             patch.dict(
                 os.environ,
                 {
-                    "AWS_REGION": "us-west-2",
+                    "AWS_REGION": "eu-west-1",
                     "AWS_EC2_METADATA_DISABLED": "true",
                     "BROWSER_ID": "fixture-browser",
                     "CODE_INTERPRETER_ID": "fixture-interpreter",
@@ -78,7 +78,7 @@ class WeatherContracts:
         )
 
     def test_results_destination_and_failure(self):
-        client = boto3.Session(region_name="us-west-2").client("s3")
+        client = boto3.Session(region_name="eu-west-1").client("s3")
         expected = {
             "Bucket": "fixture-results",
             "Key": "results.md",
@@ -152,7 +152,7 @@ class WeatherContracts:
                     AWS_SECRET_ACCESS_KEY="fixture",
                     AWS_SESSION_TOKEN="temporary-fixture",
                 ):
-                    signer = self.app.BrowserClient("us-west-2")
+                    signer = self.app.BrowserClient("eu-west-1")
                     signer.identifier, signer.session_id = "fixture-browser", "fixture-session"
                     _, signed = signer.generate_ws_headers()
 

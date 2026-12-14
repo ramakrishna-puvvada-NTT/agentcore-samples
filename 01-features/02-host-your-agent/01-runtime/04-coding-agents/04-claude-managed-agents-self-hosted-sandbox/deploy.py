@@ -160,7 +160,7 @@ def create_runtime(control, agent_name: str, ecr_uri: str, role_arn: str) -> dic
 
 def main() -> int:
     env = load_envvars()
-    region = cfg_get(env, "AGENTCORE_REGION", "us-west-2")
+    region = cfg_get(env, "AGENTCORE_REGION", "eu-west-1")
     agent_name = cfg_get(env, "AGENTCORE_AGENT_NAME")
     ecr_repo = cfg_get(env, "AGENTCORE_ECR_REPO")
     ecr_uri = cfg_get(env, "AGENTCORE_ECR_URI")

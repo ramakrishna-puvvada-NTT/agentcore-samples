@@ -107,7 +107,7 @@ writes to.**
 - AWS credentials with **both** AgentCore Memory permissions and Amazon Bedrock model access
 - IAM permissions: `bedrock-agentcore:CreateMemory`, `:DeleteMemory`, `:GetMemory`,
   `:CreateEvent`, `:RetrieveMemoryRecords`
-- Amazon Bedrock model access for **Claude Sonnet 4.6** in your region (`us-west-2` is a
+- Amazon Bedrock model access for **Claude Sonnet 4.6** in your region (`eu-west-1` is a
   safe default)
 - **No IAM execution role required** — built-in strategies use AgentCore-managed models.
 
@@ -116,8 +116,8 @@ writes to.**
 ```bash
 pip install -r requirements.txt
 
-# Optional: override the region (defaults to us-west-2)
-export AWS_REGION=us-west-2
+# Optional: override the region (defaults to eu-west-1)
+export AWS_REGION=eu-west-1
 
 python llamaindex-ltm-built-in-memory-block.py
 ```

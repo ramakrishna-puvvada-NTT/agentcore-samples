@@ -100,7 +100,7 @@ The default model is `claude-haiku-4-5`; override with `ANTHROPIC_AGENT_MODEL=cl
 Create the ECR repository, build the arm64 image, and push it.
 
 ```bash
-./setup.sh us-west-2
+./setup.sh eu-west-1
 ```
 
 Outputs `envvars.config` (region, agent name, ECR URI) used by `deploy.py`.
@@ -122,14 +122,14 @@ The host poller long-polls Anthropic CMA for work items and forwards each one to
 ```bash
 source bootstrap.config
 export AGENTCORE_RUNTIME_ARN=$(python3 -c 'import json; print(json.load(open("runtime_config.json"))["runtime_arn"])')
-export AGENTCORE_REGION=us-west-2
+export AGENTCORE_REGION=eu-west-1
 ./start.sh
 ```
 
 Leave it running. Expected log order on the first turn:
 
 ```
-[start]    polling env=env_... runtime=arn:aws:bedrock-agentcore:us-west-2:...
+[start]    polling env=env_... runtime=arn:aws:bedrock-agentcore:eu-west-1:...
 [poller]   claimed work session=sesn_...
 [on-work]  session=sesn_... -> invoke_agent_runtime
 ... AgentCore microVM logs (CloudWatch):

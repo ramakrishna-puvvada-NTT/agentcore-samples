@@ -26,7 +26,7 @@ End to end:
   6. Tear everything down (``--keep`` leaves it in place).
 
 Usage:
-    python scripts/full_demo.py --source-region us-east-1 --target-region us-west-2
+    python scripts/full_demo.py --source-region us-east-1 --target-region eu-west-1
     python scripts/full_demo.py --keep
     python scripts/full_demo.py --extraction-timeout 600 --stream-poll-timeout 600
 """
@@ -271,7 +271,7 @@ def show_records(recs, label):
 def main():
     p = argparse.ArgumentParser(description=__doc__)
     p.add_argument("--source-region", default="us-east-1")
-    p.add_argument("--target-region", default="us-west-2")
+    p.add_argument("--target-region", default="eu-west-1")
     p.add_argument(
         "--extraction-timeout", type=int, default=420, help="seconds to wait for async source LTM extraction"
     )

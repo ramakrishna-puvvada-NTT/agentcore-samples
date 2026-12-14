@@ -21,7 +21,7 @@ set -euo pipefail
 
 SCRIPT_DIR="$(cd "$(dirname "$0")" && pwd)"
 PROJECT_DIR="$(dirname "$SCRIPT_DIR")"
-REGION="${AWS_REGION:-us-west-2}"
+REGION="${AWS_REGION:-eu-west-1}"
 POLL_INTERVAL=10
 MAX_WAIT=120  # per ticket
 RUN_EVAL=true

@@ -9,8 +9,8 @@ Tests all scenarios per requirements:
 5. Event-driven flow (S3 email upload → EventBridge → Agent)
 
 Usage:
-    python3 scripts/test_e2e.py --region us-west-2
-    python3 scripts/test_e2e.py --region us-west-2 --test 5  # run specific test only
+    python3 scripts/test_e2e.py --region eu-west-1
+    python3 scripts/test_e2e.py --region eu-west-1 --test 5  # run specific test only
     python3 scripts/test_e2e.py --region us-east-1 --verbose  # show full response
 """
 
@@ -436,7 +436,7 @@ def main():
     global VERBOSE
 
     parser = argparse.ArgumentParser(description="E2E Test Suite for Claims Agent")
-    parser.add_argument("--region", default="us-west-2")
+    parser.add_argument("--region", default="eu-west-1")
     parser.add_argument("--test", type=int, default=0, help="Run specific test (1-5), 0=all")
     parser.add_argument("--verbose", "-v", action="store_true", help="Show full agent responses")
     args = parser.parse_args()

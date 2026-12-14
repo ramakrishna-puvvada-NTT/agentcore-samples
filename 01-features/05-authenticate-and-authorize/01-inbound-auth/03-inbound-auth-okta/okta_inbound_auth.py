@@ -74,7 +74,7 @@ RUNTIME_CONFIG_FILE = "runtime_config_okta_inbound.json"
 # ── AWS Setup ──────────────────────────────────────────────────────────────────
 
 session = Session()
-REGION = session.region_name or "us-west-2"
+REGION = session.region_name or "eu-west-1"
 ACCOUNT_ID = session.client("sts").get_caller_identity()["Account"]
 
 print(f"Region:  {REGION}")

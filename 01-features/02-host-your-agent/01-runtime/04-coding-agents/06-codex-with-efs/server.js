@@ -16,7 +16,7 @@ const WORKSPACE_DIR = process.env.WORKSPACE_DIR || "/mnt/efs/workspace";
 // Codex's native skills directory. Anything written here by one session is
 // discovered automatically by every later session that mounts the same EFS.
 const SKILLS_DIR = process.env.SKILLS_DIR || path.join(CODEX_HOME, "skills");
-const BEDROCK_REGION = process.env.BEDROCK_REGION || process.env.AWS_REGION || "us-west-2";
+const BEDROCK_REGION = process.env.BEDROCK_REGION || process.env.AWS_REGION || "eu-west-1";
 const CODEX_MODEL = process.env.CODEX_MODEL || "openai.gpt-5.6-terra";
 const REASONING_EFFORT = process.env.CODEX_REASONING_EFFORT || "medium";
 

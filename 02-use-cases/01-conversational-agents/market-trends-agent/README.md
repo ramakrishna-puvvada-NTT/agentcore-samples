@@ -72,7 +72,7 @@ uv run python deploy.py
 # Custom configuration (optional)
 uv run python deploy.py \
   --agent-name "my_market_agent" \
-  --region "us-west-2" \
+  --region "eu-west-1" \
   --role-name "MyCustomRole"
 ```
 
@@ -207,7 +207,7 @@ From this directory, deploy the skill-enabled runtime:
 
 ```bash
 uv sync
-uv run python deploy_skill_agent.py --region us-west-2
+uv run python deploy_skill_agent.py --region eu-west-1
 ```
 
 The deployment validates the four `SKILL.md` files, packages the native Strands runtime, creates isolated IAM/S3/Runtime resources, enables unified telemetry, waits for `READY`, and writes `skill_agent_config.json`. It does not modify the existing LangGraph runtime.
@@ -347,7 +347,7 @@ Make sure your agent is deployed first (`.agent_arn` must exist in the project r
 
 ```bash
 # Deploy all 5 evaluators and create the online evaluation config
-export AWS_REGION=us-west-2
+export AWS_REGION=eu-west-1
 export AGENT_RUNTIME_ARN=$(cat .agent_arn)   # or set manually
 
 uv run python evaluators/scripts/deploy.py
@@ -464,7 +464,7 @@ To remove all evaluator resources:
 for fn in market-trends-eval-schema-validator market-trends-eval-stock-price-drift \
           market-trends-eval-pii-regex market-trends-eval-pii-comprehend \
           market-trends-eval-workflow-contract; do
-  aws lambda delete-function --function-name $fn --region us-west-2
+  aws lambda delete-function --function-name $fn --region eu-west-1
 done
 
 # Pause and delete the online eval config (evaluatorId from .deploy_output.json)
@@ -583,7 +583,7 @@ Evaluate  →  Recommend  →  Bundle  →  A/B Test  →  Promote
 
 ```bash
 # Step 0: Create and version evaluation datasets (predefined + simulated scenarios)
-export AWS_REGION=us-west-2
+export AWS_REGION=eu-west-1
 uv run python optimization/manage_dataset.py --no-cleanup
 
 # Step 1: Run a simulated dataset evaluation to establish baseline scores
@@ -597,9 +597,9 @@ uv run python optimization/optimize_agent.py
 uv run python optimization/optimize_agent.py --phases 3 4
 
 # Step 4: Run target-based routing canary (requires a second deployed runtime)
-uv run python deploy.py --agent-name market_trends_agent_v2 --region us-west-2
+uv run python deploy.py --agent-name market_trends_agent_v2 --region eu-west-1
 uv run python optimization/optimize_agent.py --phases 7 \
-    --v2-arn arn:aws:bedrock-agentcore:us-west-2:<account>:runtime/<v2-id> \
+    --v2-arn arn:aws:bedrock-agentcore:eu-west-1:<account>:runtime/<v2-id> \
     --state-file optimization/state.json
 
 # Cleanup all optimization resources

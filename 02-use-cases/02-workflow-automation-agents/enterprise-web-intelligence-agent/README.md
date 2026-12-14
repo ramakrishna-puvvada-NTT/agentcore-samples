@@ -70,7 +70,7 @@ enterprise-web-intelligence-agent/
 
 ### Prerequisites
 - AWS Account with Bedrock access
-- Claude 3.7 Sonnet Model access enables in Bedrock (us-west-2 region)
+- Claude 3.7 Sonnet Model access enables in Bedrock (eu-west-1 region)
 - IAM role with appropriate permissions
 - S3 bucket for recordings (Optional - will be created automatically if not specified)
 
@@ -100,7 +100,7 @@ Both implementations share the same configuration. The S3 bucket is optional - i
 
 ```bash
 # Required
-export AWS_REGION="us-west-2"
+export AWS_REGION="eu-west-1"
 export AWS_ACCOUNT_ID="your-account-id"  # Required for automatic bucket creation
 
 # Required - IAM role with BedrockAgentCore permissions

@@ -35,12 +35,12 @@
 # ── AWS ──────────────────────────────────────────────────────────────
 # AgentCore Payments is available in preview in these regions:
 #   us-east-1      — US East (N. Virginia)
-#   us-west-2      — US West (Oregon)
+#   eu-west-1      — US West (Oregon)
 #   eu-central-1   — Europe (Frankfurt)
 #   ap-southeast-2 — Asia Pacific (Sydney)
 # boto3 derives the control-plane and data-plane endpoints from the
 # region, so no endpoint URLs are needed here.
-AWS_REGION=us-west-2
+AWS_REGION=eu-west-1
 # AWS_PROFILE=default            # Uncomment to use a named AWS CLI profile
 
 # ── IAM roles — created by test/integration/setup-roles.sh ───────────

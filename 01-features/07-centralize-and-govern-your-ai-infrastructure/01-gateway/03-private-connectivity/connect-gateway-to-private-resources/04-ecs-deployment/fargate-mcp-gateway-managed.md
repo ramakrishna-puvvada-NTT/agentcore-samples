@@ -21,7 +21,7 @@ The MCP server is reachable via a **private domain** in a Route 53 private hoste
 ### Step 1: Configure domain and certificate — from project root
 
 ```bash
-export CERT_ARN="arn:aws:acm:us-west-2:123456789012:certificate/your-cert-id"
+export CERT_ARN="arn:aws:acm:eu-west-1:123456789012:certificate/your-cert-id"
 export DOMAIN="mcp.internal.yourcompany.com"
 
 echo "Cert ARN: $CERT_ARN"

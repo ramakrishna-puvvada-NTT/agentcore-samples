@@ -143,7 +143,7 @@ logging.basicConfig(level=logging.INFO, format="%(asctime)s - %(levelname)s - %(
 logger = logging.getLogger("claude-sdk-multi-agent")
 
 # Configuration
-REGION = os.getenv("AWS_REGION", "us-west-2")  # AWS region for both Bedrock and Memory
+REGION = os.getenv("AWS_REGION", "eu-west-1")  # AWS region for both Bedrock and Memory
 
 # Model ID for Claude Sonnet 4.6 on Amazon Bedrock.
 # The `global.` prefix selects the global (cross-region) inference endpoint, which is

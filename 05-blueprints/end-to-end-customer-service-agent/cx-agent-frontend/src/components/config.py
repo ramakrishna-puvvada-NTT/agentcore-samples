@@ -33,7 +33,7 @@ def render_agentcore_config():
                 "AWS Region",
                 [
                     "us-east-1",
-                    "us-west-2",
+                    "eu-west-1",
                     "eu-west-1",
                     "eu-central-1",
                     "ap-southeast-1",
@@ -42,7 +42,7 @@ def render_agentcore_config():
                 if st.session_state.get("region", "us-east-1") == "us-east-1"
                 else [
                     "us-east-1",
-                    "us-west-2",
+                    "eu-west-1",
                     "eu-west-1",
                     "eu-central-1",
                     "ap-southeast-1",

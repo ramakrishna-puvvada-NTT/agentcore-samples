@@ -39,7 +39,7 @@ class C:
     RESET = "\033[0m"
 
 
-REGION = os.getenv("AWS_REGION", "us-west-2")
+REGION = os.getenv("AWS_REGION", "eu-west-1")
 
 # ── Step 2: Create Registry with Auth0 CUSTOM_JWT Authorizer ──────────────────
 print(f"\n{C.BOLD}=== Step 2: Create Registry with Auth0 CUSTOM_JWT Authorizer ==={C.RESET}")

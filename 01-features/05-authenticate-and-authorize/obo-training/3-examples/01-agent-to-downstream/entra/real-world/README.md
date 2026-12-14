@@ -337,7 +337,7 @@ Notice: the runtime has no auth, no request-header allowlist, and no environment
         {"name": "WORKLOAD_NAME", "value": "obo-usecase1-entra-realworld"},
         {"name": "ACTOR_PROVIDER_NAME", "value": "obo-uc1-entra-realworld-actor"},
         {"name": "GRAPH_SCOPE", "value": "https://graph.microsoft.com/User.Read"},
-        {"name": "AWS_REGION", "value": "us-west-2"}
+        {"name": "AWS_REGION", "value": "eu-west-1"}
       ]
     }
   ],
@@ -379,7 +379,7 @@ diff /tmp/agentcore-before.json agentcore/agentcore.json
 ```bash
 # Get your account ID from STS. Honor AWS_PROFILE if set.
 ACCOUNT_ID=$(aws sts get-caller-identity --query Account --output text)
-REGION=${AWS_REGION:-us-west-2}
+REGION=${AWS_REGION:-eu-west-1}
 
 cat > agentcore/aws-targets.json <<EOF
 [
@@ -519,22 +519,22 @@ https://bedrock-agentcore.<region>.amazonaws.com/runtimes/<url-encoded-arn>/invo
 
 Worked example, end to end:
 
-- `agentcore status` prints ARN `arn:aws:bedrock-agentcore:us-west-2:123456789012:runtime/oboUc1EntraAgent-abc123`.
-- URL-encode it: `arn%3Aaws%3Abedrock-agentcore%3Aus-west-2%3A123456789012%3Aruntime%2FoboUc1EntraAgent-abc123`.
+- `agentcore status` prints ARN `arn:aws:bedrock-agentcore:eu-west-1:123456789012:runtime/oboUc1EntraAgent-abc123`.
+- URL-encode it: `arn%3Aaws%3Abedrock-agentcore%3Aeu-west-1%3A123456789012%3Aruntime%2FoboUc1EntraAgent-abc123`.
 - Full invoke URL:
   ```
-  https://bedrock-agentcore.us-west-2.amazonaws.com/runtimes/arn%3Aaws%3Abedrock-agentcore%3Aus-west-2%3A123456789012%3Aruntime%2FoboUc1EntraAgent-abc123/invocations?qualifier=DEFAULT
+  https://bedrock-agentcore.eu-west-1.amazonaws.com/runtimes/arn%3Aaws%3Abedrock-agentcore%3Aeu-west-1%3A123456789012%3Aruntime%2FoboUc1EntraAgent-abc123/invocations?qualifier=DEFAULT
   ```
 - Paste into `.env`:
   ```
-  AGENT_RUNTIME_INVOKE_URL=https://bedrock-agentcore.us-west-2.amazonaws.com/runtimes/arn%3Aaws%3Abedrock-agentcore%3Aus-west-2%3A123456789012%3Aruntime%2FoboUc1EntraAgent-abc123/invocations?qualifier=DEFAULT
+  AGENT_RUNTIME_INVOKE_URL=https://bedrock-agentcore.eu-west-1.amazonaws.com/runtimes/arn%3Aaws%3Abedrock-agentcore%3Aeu-west-1%3A123456789012%3Aruntime%2FoboUc1EntraAgent-abc123/invocations?qualifier=DEFAULT
   ```
 
 Quick URL-encoder:
 
 ```bash
 python -c "import urllib.parse,sys; print(urllib.parse.quote(sys.argv[1], safe=''))" \
-  "arn:aws:bedrock-agentcore:us-west-2:123456789012:runtime/oboUc1EntraAgent-abc123"
+  "arn:aws:bedrock-agentcore:eu-west-1:123456789012:runtime/oboUc1EntraAgent-abc123"
 ```
 
 Sanity check: the URL should contain `%3A` (encoded `:`) and `%2F` (encoded `/`), and end with `/invocations?qualifier=DEFAULT`. If either is missing, re-check.

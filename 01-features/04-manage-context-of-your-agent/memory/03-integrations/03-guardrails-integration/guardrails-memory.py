@@ -68,7 +68,7 @@ from bedrock_agentcore.memory.integrations.strands.config import AgentCoreMemory
 # Configuration
 logging.basicConfig(level=logging.INFO, format="%(asctime)s [%(levelname)s] %(name)s: %(message)s")
 logger = logging.getLogger("secure-agent")
-REGION = os.getenv("AWS_REGION", "us-west-2")  # AWS region for the agent
+REGION = os.getenv("AWS_REGION", "eu-west-1")  # AWS region for the agent
 bedrock_client = boto3.client("bedrock", region_name=REGION)
 bedrock_runtime_client = boto3.client("bedrock-runtime", region_name=REGION)
 memory_client = MemoryClient(region_name=REGION)

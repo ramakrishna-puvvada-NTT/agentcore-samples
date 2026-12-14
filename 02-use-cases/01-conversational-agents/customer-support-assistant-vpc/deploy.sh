@@ -21,7 +21,7 @@ STACK_NAME_BASE="customer-support-vpc"
 ENVIRONMENT="dev"
 DB_USERNAME="postgres"
 MODEL_ID="global.anthropic.claude-haiku-4-5-20251001-v1:0"
-REGION="us-west-2"
+REGION="eu-west-1"
 ADMIN_EMAIL=""
 ADMIN_PASSWORD=""
 SCRIPT_DIR="$(cd "$(dirname "${BASH_SOURCE[0]}")" && pwd)"
@@ -284,7 +284,7 @@ OPTIONS:
     -b, --bucket BUCKET_NAME    S3 bucket name for templates (optional, auto-generated if not provided)
     -s, --stack STACK_NAME      CloudFormation stack base name (default: customer-support-vpc)
                                 Note: Environment name will be appended automatically (e.g., customer-support-vpc-dev)
-    -r, --region REGION         AWS region (default: us-west-2)
+    -r, --region REGION         AWS region (default: eu-west-1)
     -e, --env ENVIRONMENT       Environment name (default: dev, appended to stack name)
     -u, --db-user USERNAME      Database master username (default: postgres)
     -m, --model MODEL_ID        Bedrock model ID (default: global.anthropic.claude-haiku-4-5-20251001-v1:0)
@@ -303,7 +303,7 @@ EXAMPLES:
     $0 --env test --email admin@example.com --password 'MyP@ssw0rd123' --model global.anthropic.claude-haiku-4-5-20251001-v1:0
 
     # Deploy to specific region with custom model (creates stack: customer-support-vpc-dev)
-    $0 --region us-west-2 --model global.anthropic.claude-haiku-4-5-20251001-v1:0 --email admin@example.com --password 'MyP@ssw0rd123'
+    $0 --region eu-west-1 --model global.anthropic.claude-haiku-4-5-20251001-v1:0 --email admin@example.com --password 'MyP@ssw0rd123'
 
     # Full customization (creates stack: prod-support-prod)
     $0 --bucket customersupportvpc-prod \\

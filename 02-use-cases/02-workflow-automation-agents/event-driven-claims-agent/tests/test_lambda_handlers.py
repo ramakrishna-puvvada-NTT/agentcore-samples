@@ -18,7 +18,7 @@ import unittest
 from unittest.mock import MagicMock
 
 # boto3.resource() can require a region at creation time; set one before import.
-os.environ.setdefault("AWS_DEFAULT_REGION", "us-west-2")
+os.environ.setdefault("AWS_DEFAULT_REGION", "eu-west-1")
 
 _ROOT = os.path.join(os.path.dirname(__file__), "..")
 

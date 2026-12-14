@@ -16,8 +16,8 @@ console exposes as per-resource "Tracing" and "Identity → Tracing" toggles.
 This script is idempotent — safe to run multiple times.
 
 Usage:
-    python3 scripts/enable_observability.py --region us-west-2
-    python3 scripts/enable_observability.py --region us-west-2 --stack-name AgentCore-ClaimsAgent-dev
+    python3 scripts/enable_observability.py --region eu-west-1
+    python3 scripts/enable_observability.py --region eu-west-1 --stack-name AgentCore-ClaimsAgent-dev
 """
 
 import argparse
@@ -35,7 +35,7 @@ _NAME_MAX = 60
 
 def get_args():
     parser = argparse.ArgumentParser(description="Enable AgentCore observability")
-    parser.add_argument("--region", default="us-west-2", help="AWS region")
+    parser.add_argument("--region", default="eu-west-1", help="AWS region")
     parser.add_argument("--stack-name", default=DEFAULT_STACK_NAME, help="CloudFormation stack name")
     return parser.parse_args()
 

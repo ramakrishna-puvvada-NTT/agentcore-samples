@@ -42,13 +42,13 @@ class TwoTokens(unittest.TestCase):
 
     def test_handler_closes_identity_on_failed_exchange(self):
         client = boto3.client(
-            "bedrock-agentcore", region_name="us-west-2", aws_access_key_id="fixture", aws_secret_access_key="fixture"
+            "bedrock-agentcore", region_name="eu-west-1", aws_access_key_id="fixture", aws_secret_access_key="fixture"
         )
         with (
             patch.dict(
                 "os.environ",
-                AWS_REGION="us-west-2",
-                MCP_RUNTIME_ARN="arn:aws:bedrock-agentcore:us-west-2:111111111111:runtime/demo-0123456789",
+                AWS_REGION="eu-west-1",
+                MCP_RUNTIME_ARN="arn:aws:bedrock-agentcore:eu-west-1:111111111111:runtime/demo-0123456789",
                 CREDENTIAL_PROVIDER_NAME="fixture",
                 ENTRA_MCP_CLIENT_ID="fixture",
             ),
@@ -67,7 +67,7 @@ class TwoTokens(unittest.TestCase):
     def test_endpoint_scope(self):
         arn = "arn:aws:bedrock-agentcore:us-east-1:111111111111:runtime/profile-1234567890"
         self.assertIn("runtime%2Fprofile", agent_obo.destination(arn, "us-east-1"))
-        for bad in ["https://untrusted.invalid/", arn.replace("us-east-1", "us-west-2")]:
+        for bad in ["https://untrusted.invalid/", arn.replace("us-east-1", "eu-west-1")]:
             with self.assertRaises(ValueError):
                 agent_obo.destination(bad, "us-east-1")
 

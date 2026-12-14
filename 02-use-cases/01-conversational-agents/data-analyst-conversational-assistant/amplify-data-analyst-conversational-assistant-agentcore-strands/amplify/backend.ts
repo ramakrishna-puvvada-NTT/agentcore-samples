@@ -104,7 +104,7 @@ authenticatedRole.attachInlinePolicy(
 // regions. The policy must cover all regions the profile may use.
 // Strip the "us." prefix to get the base model ID for foundation-model ARNs.
 const baseModelId = MODEL_ID_FOR_CHART.replace(/^us\./, '');
-const bedrockRegions = ['us-east-1', 'us-east-2', 'us-west-2'];
+const bedrockRegions = ['us-east-1', 'us-east-2', 'eu-west-1'];
 
 const bedrockResources: string[] = [];
 for (const r of bedrockRegions) {

@@ -7,7 +7,7 @@ DISABLE_ADOT_OBSERVABILITY=true bypasses CloudWatch so Dash0 receives the teleme
 
 Required env vars (set via deploy.py → create_agent_runtime environmentVariables):
     DASH0_AUTH_TOKEN        — Auth token from Settings → Auth Tokens
-    DASH0_OTLP_ENDPOINT     — OTLP ingress base URL (default: https://ingress.us-west-2.aws.dash0.com)
+    DASH0_OTLP_ENDPOINT     — OTLP ingress base URL (default: https://ingress.eu-west-1.aws.dash0.com)
     DASH0_DATASET           — Dataset name (default: default)
     OTEL_SERVICE_NAME       — Service name visible in Dash0
     DISABLE_ADOT_OBSERVABILITY — must be "true"
@@ -24,7 +24,7 @@ logger.setLevel(os.getenv("AGENT_RUNTIME_LOG_LEVEL", "INFO").upper())
 # Must be configured BEFORE any other OTel imports.
 
 auth_token = os.environ.get("DASH0_AUTH_TOKEN", "")
-otlp_base = os.environ.get("DASH0_OTLP_ENDPOINT", "https://ingress.us-west-2.aws.dash0.com").rstrip("/")
+otlp_base = os.environ.get("DASH0_OTLP_ENDPOINT", "https://ingress.eu-west-1.aws.dash0.com").rstrip("/")
 dataset = os.environ.get("DASH0_DATASET", "default")
 service_name = os.environ.get("OTEL_SERVICE_NAME", "agentcore-travel-agent")
 

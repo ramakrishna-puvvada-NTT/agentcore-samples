@@ -6,7 +6,7 @@ This **single-user, loopback UI** sends `{"prompt":"..."}` to one existing IAM-a
 # From this directory, with Python 3.13 and uv
 uv sync --frozen
 export AWS_PROFILE=my-sandbox
-export AGENT_RUNTIME_ARN='arn:aws:bedrock-agentcore:us-west-2:123456789012:runtime/replace-with-your-id'
+export AGENT_RUNTIME_ARN='arn:aws:bedrock-agentcore:eu-west-1:123456789012:runtime/replace-with-your-id'
 uv run --frozen streamlit run app.py --server.address 127.0.0.1
 ```
 

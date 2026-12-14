@@ -16,7 +16,7 @@ MODEL_ID = "MODEL_ID_VALUE"
 SYSTEM_PROMPT = """SYSTEM_PROMPT_VALUE"""
 
 # Initialize AWS clients
-region = os.environ.get("AWS_REGION", "us-west-2")
+region = os.environ.get("AWS_REGION", "eu-west-1")
 sqs = boto3.client("sqs", region_name=region)
 dynamodb = boto3.resource("dynamodb", region_name=region)
 config_table = dynamodb.Table("agent-configurations")

@@ -17,7 +17,7 @@ import uuid
 import boto3
 import pytest
 
-REGION = "us-west-2"
+REGION = "eu-west-1"
 STACK = "AgentCore-ReceiptsAgent-dev"
 MAC_ALGORITHM = "HMAC_SHA_256"
 

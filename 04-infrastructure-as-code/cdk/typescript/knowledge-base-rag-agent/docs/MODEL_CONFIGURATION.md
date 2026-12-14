@@ -68,7 +68,7 @@ BEDROCK_MODEL_ID=us.anthropic.claude-3-haiku-20240307-v1:0
 
 | Profile Prefix | Regions Included |
 |---------------|------------------|
-| `us.*` | us-east-1, us-west-2, us-east-2, us-west-1 |
+| `us.*` | us-east-1, eu-west-1, us-east-2, us-west-1 |
 | `eu.*` | eu-west-1, eu-west-2, eu-west-3, eu-central-1 |
 | `ap.*` | ap-southeast-1, ap-southeast-2, ap-northeast-1 |
 
@@ -125,7 +125,7 @@ new iam.PolicyStatement({
 # List available models in your region
 aws bedrock list-foundation-models \
   --by-provider anthropic \
-  --region us-west-2 \
+  --region eu-west-1 \
   --query 'modelSummaries[].{ModelId:modelId,Status:modelLifecycle.status}' \
   --output table
 ```

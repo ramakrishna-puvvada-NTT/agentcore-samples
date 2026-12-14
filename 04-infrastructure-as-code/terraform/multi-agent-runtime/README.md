@@ -137,7 +137,7 @@ Edit `terraform.tfvars` with your preferred values:
 - `orchestrator_name`: Name for the orchestrator agent (default: "OrchestratorAgent")
 - `specialist_name`: Name for the specialist agent (default: "SpecialistAgent")
 - `stack_name`: Stack identifier (default: "agentcore-multi-agent")
-- `aws_region`: AWS region for deployment (default: "us-west-2")
+- `aws_region`: AWS region for deployment (default: "eu-west-1")
 - `network_mode`: PUBLIC or PRIVATE networking
 
 ### 2. Initialize Terraform

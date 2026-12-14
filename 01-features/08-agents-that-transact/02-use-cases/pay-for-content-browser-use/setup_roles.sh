@@ -24,7 +24,7 @@ set -euo pipefail
 
 ACCOUNT_ID=$(aws sts get-caller-identity --query Account --output text)
 CALLER_ARN=$(aws sts get-caller-identity --query Arn --output text)
-REGION=${AWS_REGION:-us-west-2}
+REGION=${AWS_REGION:-eu-west-1}
 
 # Build the principal for user-assumed trust policies.
 # If the caller is an assumed role (SSO, federated, instance profile), include both

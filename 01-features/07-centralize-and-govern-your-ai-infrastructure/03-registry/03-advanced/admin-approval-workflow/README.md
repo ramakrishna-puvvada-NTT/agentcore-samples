@@ -82,7 +82,7 @@ As an Administrator, you can use the **AWS CLI** commands included in the notifi
 - Python 3.9+ with `boto3` installed
 - [uv](https://docs.astral.sh/uv/getting-started/installation/) package manager (for installing python dependencies)
 - A Slack workspace with an [incoming webhook](https://docs.slack.dev/messaging/sending-messages-using-incoming-webhooks/) configured. Note down the webhook URL and channel name.
-- AWS CLI configured with a default region (`us-west-2`)
+- AWS CLI configured with a default region (`eu-west-1`)
 
 ## AWS Resources Created
 

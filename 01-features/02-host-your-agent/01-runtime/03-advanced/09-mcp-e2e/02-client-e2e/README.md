@@ -29,11 +29,11 @@ A finance assistant MCP server that asks the user for input (elicitation) and as
 
 ## Prerequisites
 
-Python 3.12 or later, AWS credentials, a Region where AgentCore Runtime V2 is available (for example `us-west-2`), and access to Claude Haiku 5.5 on Amazon Bedrock for the sampling answers. From the folder above this one:
+Python 3.12 or later, AWS credentials, a Region where AgentCore Runtime V2 is available (for example `eu-west-1`), and access to Claude Haiku 5.5 on Amazon Bedrock for the sampling answers. From the folder above this one:
 
 ```bash
 pip install -r requirements.txt
-export AWS_REGION=us-west-2
+export AWS_REGION=eu-west-1
 ```
 
 ## Usage

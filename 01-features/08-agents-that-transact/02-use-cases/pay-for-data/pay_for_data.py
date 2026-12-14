@@ -41,7 +41,7 @@ from dotenv import load_dotenv
 # ── Configuration ─────────────────────────────────────────────────────────────
 load_dotenv(override=True)
 
-REGION = os.environ.get("AWS_REGION", "us-west-2")
+REGION = os.environ.get("AWS_REGION", "eu-west-1")
 
 CP_ENDPOINT = os.environ.get(
     "CP_ENDPOINT",

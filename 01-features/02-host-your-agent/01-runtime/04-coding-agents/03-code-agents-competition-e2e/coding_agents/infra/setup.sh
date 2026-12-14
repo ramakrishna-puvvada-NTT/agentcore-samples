@@ -3,7 +3,7 @@
 # This is deployed ONCE and reused by all coding agents (claude-code, codex, cursor, etc.)
 set -euo pipefail
 
-REGION="${1:-us-west-2}"
+REGION="${1:-eu-west-1}"
 STACK_NAME="coding-agents-infra"
 ACCOUNT_ID=$(aws sts get-caller-identity --query Account --output text)
 BUCKET_NAME="coding-agents-${ACCOUNT_ID}-${REGION}"

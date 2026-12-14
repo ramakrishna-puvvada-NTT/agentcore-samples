@@ -9,7 +9,7 @@ import sys
 from datetime import datetime, timedelta
 
 
-def cleanup_browsers(region="us-west-2"):
+def cleanup_browsers(region="eu-west-1"):
     """Delete all BedrockAgentCore browsers to stop charges."""
     print("🧹 Cleaning up browsers...")
 
@@ -86,7 +86,7 @@ if __name__ == "__main__":
     print("=" * 50)
 
     # Get config from environment
-    region = os.environ.get("AWS_REGION", "us-west-2")
+    region = os.environ.get("AWS_REGION", "eu-west-1")
     bucket = os.environ.get("S3_RECORDING_BUCKET", "")
 
     # Clean browsers (main cost driver)

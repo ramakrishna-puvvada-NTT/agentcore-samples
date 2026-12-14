@@ -54,7 +54,7 @@ echo "Cert Domain: $CERT_DOMAIN"
 ### Step 2: Configure your public certificate
 
 ```bash
-export CERT_ARN="arn:aws:acm:us-west-2:123456789012:certificate/your-cert-id"
+export CERT_ARN="arn:aws:acm:eu-west-1:123456789012:certificate/your-cert-id"
 export DOMAIN="api.external.yourcompany.com"
 ```
 

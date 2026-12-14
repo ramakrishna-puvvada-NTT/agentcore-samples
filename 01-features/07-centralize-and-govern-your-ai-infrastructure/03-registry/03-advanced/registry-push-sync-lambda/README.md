@@ -225,14 +225,14 @@ aws lambda invoke \
     "source": "aws.bedrock-agentcore",
     "detail": {
       "eventName": "UpdateAgentRuntime",
-      "awsRegion": "us-west-2",
+      "awsRegion": "eu-west-1",
       "responseElements": {
-        "agentRuntimeArn": "arn:aws:bedrock-agentcore:us-west-2:<ACCT_ID>:runtime/<RUNTIME_ID>",
+        "agentRuntimeArn": "arn:aws:bedrock-agentcore:eu-west-1:<ACCT_ID>:runtime/<RUNTIME_ID>",
         "status": "UPDATING"
       }
     }
   }' \
-  --region us-west-2 \
+  --region eu-west-1 \
   /tmp/output.json
 
 cat /tmp/output.json | python3 -m json.tool
@@ -243,7 +243,7 @@ cat /tmp/output.json | python3 -m json.tool
 To view the most recent Lambda execution logs:
 
 ```bash
-aws logs tail /aws/lambda/registry-push-sync-lambda --region us-west-2 --since 10m --format short
+aws logs tail /aws/lambda/registry-push-sync-lambda --region eu-west-1 --since 10m --format short
 ```
 
 ### Build and Deploy
@@ -256,7 +256,7 @@ zip -r handler.zip handler.py models/
 aws lambda update-function-code \
   --function-name registry-push-sync-lambda \
   --zip-file fileb://handler.zip \
-  --region us-west-2
+  --region eu-west-1
 ```
 
 ## Known Limitations

@@ -15,7 +15,7 @@ Usage:
     python connect.py --cmd "ls /mnt/s3files/skills/"
 
 Environment:
-    AWS_REGION                                  (default: us-west-2)
+    AWS_REGION                                  (default: eu-west-1)
 """
 
 import argparse
@@ -32,7 +32,7 @@ from bedrock_agentcore.runtime.shell import ShellChannel, ShellSession
 
 
 SCRIPT_DIR = os.path.dirname(os.path.abspath(__file__))
-REGION = os.environ.get("AWS_REGION", "us-west-2")
+REGION = os.environ.get("AWS_REGION", "eu-west-1")
 
 
 def load_config() -> dict:

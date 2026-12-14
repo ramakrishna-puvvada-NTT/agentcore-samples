@@ -28,13 +28,13 @@ The following four values are required. All other settings have defaults.
 {
   "engine": {
     "account": "111122223333",         // AWS account where the migration runs
-    "region": "us-west-2"
+    "region": "eu-west-1"
   },
   "registries": [
     {
       "id": "registry-1",              // Identifies this pair in reports and staging paths
       "source": { "accountId": "111122223333", "region": "us-east-1", "registryId": "<preview-registry-id>" },
-      "target": { "accountId": "111122223333", "region": "us-west-2", "registryId": "<new-registry-id>" }
+      "target": { "accountId": "111122223333", "region": "eu-west-1", "registryId": "<new-registry-id>" }
     }
   ]
 }

@@ -47,7 +47,7 @@ logger = logging.getLogger(__name__)
 
 app = BedrockAgentCoreApp()
 
-REGION = os.environ.get("AWS_REGION", "us-west-2")
+REGION = os.environ.get("AWS_REGION", "eu-west-1")
 MODEL_ID = os.environ.get("BEDROCK_MODEL_ID", "us.amazon.nova-lite-v1:0")
 
 # AgentCore Memory holds the conversation history across turns (and across

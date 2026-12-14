@@ -33,15 +33,15 @@ uses the `bedrock` model provider — auth is handled by the harness execution r
     || echo "ERROR: these samples need AgentCore CLI 1.x, version 1.3.0 or later. Run: npm install -g @aws/agentcore@^1.3.0"
   agentcore --version          # 1.3.0 or later
   ```
-- **AWS credentials** for a harness preview region: `us-east-1`, `us-west-2`,
+- **AWS credentials** for a harness preview region: `us-east-1`, `eu-west-1`,
   `ap-southeast-2`, or `eu-central-1`.
   ```bash
-  export AWS_REGION=us-west-2 AWS_DEFAULT_REGION=us-west-2   # the CLI reads AWS_REGION first
+  export AWS_REGION=eu-west-1 AWS_DEFAULT_REGION=eu-west-1   # the CLI reads AWS_REGION first
   ```
 - **Bedrock model access** enabled for the OpenAI GPT-OSS models in your account.
   Check what's available:
   ```bash
-  aws bedrock list-foundation-models --by-provider openai --region us-west-2
+  aws bedrock list-foundation-models --by-provider openai --region eu-west-1
   # e.g. openai.gpt-oss-20b-1:0, openai.gpt-oss-120b-1:0
   ```
 
@@ -123,7 +123,7 @@ MODEL_ID=openai.gpt-oss-120b-1:0 ./demo.sh    # larger model
 ## Notes
 
 - Last verified end-to-end on `1.0.0-preview.12`; not yet re-verified on `1.3.0` (deploy + live invoke,
-  `openai.gpt-oss-20b-1:0`, us-west-2).
+  `openai.gpt-oss-20b-1:0`, eu-west-1).
 - Bedrock-hosted models need no API key — the execution role's
   `bedrock:InvokeModel*` permission covers it.
 - Swap `modelId` in `--model` to `openai.gpt-oss-120b-1:0` for the larger model.

@@ -107,10 +107,10 @@ aws iam delete-role --role-name <role_name>
 pip install -r ../requirements.txt
 
 # Run with automatic cleanup
-python web_bot_auth.py --region us-west-2
+python web_bot_auth.py --region eu-west-1
 
 # Keep resources for further inspection
-python web_bot_auth.py --region us-west-2 --skip-cleanup
+python web_bot_auth.py --region eu-west-1 --skip-cleanup
 ```
 
 ## Further Reading

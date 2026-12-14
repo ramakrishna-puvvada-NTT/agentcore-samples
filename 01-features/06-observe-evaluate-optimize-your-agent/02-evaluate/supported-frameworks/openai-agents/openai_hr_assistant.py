@@ -66,7 +66,7 @@ app = BedrockAgentCoreApp()
 # runtime role needs bedrock-mantle:CreateInference and
 # bedrock-mantle:CallWithBearerToken (granted by deploy.py).
 
-REGION = os.environ.get("AWS_REGION", "us-west-2")
+REGION = os.environ.get("AWS_REGION", "eu-west-1")
 MODEL_REGION = os.environ.get("BEDROCK_OPENAI_MODEL_REGION", "us-east-1")
 BASE_URL = os.environ.get("BEDROCK_OPENAI_BASE_URL", f"https://bedrock-mantle.{MODEL_REGION}.api.aws/openai/v1")
 MODEL_ID = os.environ.get("BEDROCK_OPENAI_MODEL_ID", "openai.gpt-5.5")

@@ -156,7 +156,7 @@ logging.basicConfig(level=logging.INFO, format="%(asctime)s - %(levelname)s - %(
 logger = logging.getLogger("claude-sdk-ltm-override")
 
 # Configuration
-REGION = os.getenv("AWS_REGION", "us-west-2")  # AWS region for Bedrock, Memory, and IAM
+REGION = os.getenv("AWS_REGION", "eu-west-1")  # AWS region for Bedrock, Memory, and IAM
 ACTOR_ID = "patient_456"  # Any unique identifier for the end-user / agent
 SESSION_ID = "intake_session_001"  # Unique identifier for the first conversation
 

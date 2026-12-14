@@ -774,7 +774,7 @@ def _run_async_analysis_task(request: str, task_id: str, s3_input_uri: str = Non
 
         # Initialize Secure Code Interpreter with network isolation
         logging.info(f"[BACKGROUND] Task {task_id} - Initializing Secure Code Interpreter")
-        region = os.environ.get("AWS_REGION", "us-west-2")
+        region = os.environ.get("AWS_REGION", "eu-west-1")
 
         # Extract allowed S3 buckets from input URI
         allowed_buckets = []

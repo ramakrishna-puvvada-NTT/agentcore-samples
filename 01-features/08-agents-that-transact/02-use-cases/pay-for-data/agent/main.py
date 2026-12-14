@@ -88,7 +88,7 @@ app = BedrockAgentCoreApp()
 # ---------------------------------------------------------------------------
 # Environment config (lightweight — just reads env vars)
 # ---------------------------------------------------------------------------
-REGION = os.environ.get("AWS_REGION", "us-west-2")
+REGION = os.environ.get("AWS_REGION", "eu-west-1")
 MODEL_ID = os.environ.get("BEDROCK_MODEL_ID", "us.anthropic.claude-sonnet-4-6")
 
 CI_ARTIFACTS_BUCKET = os.environ.get("CI_ARTIFACTS_BUCKET", "")

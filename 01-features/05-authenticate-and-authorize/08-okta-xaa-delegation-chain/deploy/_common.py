@@ -244,7 +244,7 @@ def policy_engine_name() -> str:
 
 
 def region() -> str:
-    return env("AWS_REGION", "us-west-2")
+    return env("AWS_REGION", "eu-west-1")
 
 
 def clients() -> dict:

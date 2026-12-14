@@ -143,7 +143,7 @@ The script leaves the harness running so you can inspect it. Delete it when you'
 
 ```python
 import boto3
-control = boto3.client("bedrock-agentcore-control", region_name="us-west-2")
+control = boto3.client("bedrock-agentcore-control", region_name="eu-west-1")
 control.delete_harness(harnessId="<harness-id>")
 
 # Only if you created the role with utils/iam.py (see below)
@@ -165,7 +165,7 @@ The harness needs an IAM execution role with access to Amazon Bedrock and to the
 python -c "from utils.iam import create_harness_role; print(create_harness_role())"
 ```
 
-Replace the placeholder `EXECUTION_ROLE_ARN` at the top of the script with the printed ARN, or with the ARN of an existing role that has the same permissions. Change `REGION` too if you don't use `us-west-2`. The script uses the default AWS credential chain, so pick a profile with `AWS_PROFILE` if you need one. Then run the script:
+Replace the placeholder `EXECUTION_ROLE_ARN` at the top of the script with the printed ARN, or with the ARN of an existing role that has the same permissions. Change `REGION` too if you don't use `eu-west-1`. The script uses the default AWS credential chain, so pick a profile with `AWS_PROFILE` if you need one. Then run the script:
 
 ```bash
 AWS_PROFILE=<your-profile> python research_coordinator_harness_truncation.py

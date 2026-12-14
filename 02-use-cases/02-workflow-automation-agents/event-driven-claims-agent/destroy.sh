@@ -4,7 +4,7 @@ set -euo pipefail
 # ============================================================================
 # Event-Driven Claims Agent — One-Command Teardown
 # Usage: ./destroy.sh [region]
-# Example: ./destroy.sh us-west-2
+# Example: ./destroy.sh eu-west-1
 #
 # Destroys ALL resources created by deploy.sh:
 # - AgentCore Runtime, Gateway, Memory, PolicyEngine, OnlineEval
@@ -14,7 +14,7 @@ set -euo pipefail
 # so all data is permanently deleted. This is NOT reversible.
 # ============================================================================
 
-REGION="${1:-us-west-2}"
+REGION="${1:-eu-west-1}"
 export AWS_REGION="$REGION"
 export AWS_DEFAULT_REGION="$REGION"
 export CDK_DEFAULT_REGION="$REGION"

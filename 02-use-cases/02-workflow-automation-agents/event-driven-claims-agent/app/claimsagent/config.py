@@ -13,7 +13,7 @@ AGENT_MODEL_ID = os.getenv("AGENT_MODEL_ID", "global.anthropic.claude-sonnet-4-6
 FAST_MODEL_ID = os.getenv("FAST_MODEL_ID", "us.anthropic.claude-haiku-4-5-20251001-v1:0")
 
 # ─── AWS Region ─────────────────────────────────────────────────────────────
-REGION = os.getenv("AWS_REGION", "us-west-2")
+REGION = os.getenv("AWS_REGION", "eu-west-1")
 
 # ─── Gateway ────────────────────────────────────────────────────────────────
 # The L3 construct sets AGENTCORE_GATEWAY_CLAIMSGATEWAY_URL automatically.

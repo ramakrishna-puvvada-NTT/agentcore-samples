@@ -33,7 +33,7 @@ const { values } = parseArgs({
 	args: process.argv.slice(2),
 	options: {
 		"gateway-url": { type: "string" },
-		region: { type: "string", default: process.env.AWS_REGION || "us-west-2" },
+		region: { type: "string", default: process.env.AWS_REGION || "eu-west-1" },
 	},
 });
 

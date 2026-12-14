@@ -5,7 +5,7 @@
 #
 # Usage:
 #   ./setup-frontend.sh
-#   ./setup-frontend.sh --region us-west-2
+#   ./setup-frontend.sh --region eu-west-1
 #   ./setup-frontend.sh --stack-name MyCustomStackName
 
 set -euo pipefail

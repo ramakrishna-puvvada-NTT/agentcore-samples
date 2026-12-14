@@ -32,7 +32,7 @@ from botocore.exceptions import ClientError
 PROJECT = Path(__file__).resolve().parent.parent
 STATE_FILE = PROJECT / "deployment_state.json"
 
-# us-east-2 by default: measured GPU capacity there when us-west-2 had none in
+# us-east-2 by default: measured GPU capacity there when eu-west-1 had none in
 # any Availability Zone for g6.xlarge.
 REGION = os.environ.get("AWS_REGION") or os.environ.get("AWS_DEFAULT_REGION")
 

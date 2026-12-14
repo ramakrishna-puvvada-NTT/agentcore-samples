@@ -69,7 +69,7 @@ from utils import assume_role, idempotent_create, wait_for_status, write_env_upd
 # ── §2. Configure environment ────────────────────────────────────────────────
 load_dotenv(override=True)
 
-AWS_REGION = os.environ.get("AWS_REGION", "us-west-2")
+AWS_REGION = os.environ.get("AWS_REGION", "eu-west-1")
 BEDROCK_MODEL_ID = os.environ.get("BEDROCK_MODEL_ID", "us.anthropic.claude-sonnet-4-5-20250929-v1:0")
 
 CONTROL_PLANE_ROLE_ARN = os.environ.get("CONTROL_PLANE_ROLE_ARN", "")

@@ -91,7 +91,7 @@ python evaluate.py
 Optional flags:
 
 ```bash
-python evaluate.py --region us-west-2
+python evaluate.py --region eu-west-1
 python evaluate.py --config /path/to/agent_config.json
 ```
 

@@ -69,7 +69,7 @@ from strands.hooks import (
 
 import os
 
-region = os.getenv("AWS_REGION", "us-west-2")
+region = os.getenv("AWS_REGION", "eu-west-1")
 MODEL_ID = "global.anthropic.claude-haiku-4-5-20251001-v1:0"
 
 logging.basicConfig(

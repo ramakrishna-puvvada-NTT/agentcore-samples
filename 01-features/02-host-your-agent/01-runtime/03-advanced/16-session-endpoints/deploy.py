@@ -32,7 +32,7 @@ IDLE_SESSION_TIMEOUT = 1800
 MAX_SESSION_LIFETIME = 7200
 
 session = Session()
-REGION = session.region_name or "us-west-2"
+REGION = session.region_name or "eu-west-1"
 S3_PREFIX = f"{AGENT_NAME}/code.zip"
 HERE = os.path.dirname(os.path.abspath(__file__))
 SITE_DIR = "site"  # the website folder to package; --site changes it

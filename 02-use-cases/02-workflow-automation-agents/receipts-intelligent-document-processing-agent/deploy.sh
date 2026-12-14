@@ -4,7 +4,7 @@ set -euo pipefail
 # ============================================================================
 # Receipts IDP Agent — One-Command Deploy
 # Usage: ./deploy.sh [region]
-# Example: ./deploy.sh us-west-2
+# Example: ./deploy.sh eu-west-1
 #
 # PHASE 1 (walking skeleton) deploys:
 #   - Supplementary infra (DynamoDB Users/Expenses/Merchants, S3 inbox, Cognito
@@ -14,7 +14,7 @@ set -euo pipefail
 # event-driven trigger, and Evaluations (see IMPLEMENTATION-PLAN.md).
 # ============================================================================
 
-REGION="${1:-us-west-2}"
+REGION="${1:-eu-west-1}"
 export AWS_REGION="$REGION"
 export AWS_DEFAULT_REGION="$REGION"
 export CDK_DEFAULT_REGION="$REGION"

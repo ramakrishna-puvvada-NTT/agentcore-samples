@@ -15,13 +15,13 @@ import pytest
 SAMPLE_DIR = Path(__file__).resolve().parent.parent
 
 BACKEND_CONTEXT = {
-    "payment_manager_arn": "arn:aws:bedrock-agentcore:us-west-2:test-account:payment-manager/backend",
+    "payment_manager_arn": "arn:aws:bedrock-agentcore:eu-west-1:test-account:payment-manager/backend",
     "user_id": "backend-user",
     "payment_session_id": "backend-session",
     "payment_instrument_id": "backend-instrument",
 }
 PROMPT_CONTEXT = {
-    "payment_manager_arn": "arn:aws:bedrock-agentcore:us-west-2:test-account:payment-manager/attacker",
+    "payment_manager_arn": "arn:aws:bedrock-agentcore:eu-west-1:test-account:payment-manager/attacker",
     "user_id": "attacker-user",
     "payment_session_id": "attacker-session",
     "payment_instrument_id": "attacker-instrument",
@@ -114,10 +114,10 @@ def _install_openai_stubs(monkeypatch, rec):
         _module(
             "openai_payment_agent",
             DEFAULT_MODEL_ID="model",
-            DEFAULT_MODEL_REGION="us-west-2",
+            DEFAULT_MODEL_REGION="eu-west-1",
             build_agent=lambda model, fetch: object(),
             build_model=lambda region, model_id: object(),
-            payment_region=lambda arn: "us-west-2",
+            payment_region=lambda arn: "eu-west-1",
             run_agent=run_agent,
         ),
     )

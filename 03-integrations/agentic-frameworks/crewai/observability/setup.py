@@ -3,7 +3,7 @@ Setup script — creates the CloudWatch log group and log stream for CrewAI obse
 
 Run once before your first agent invocation:
     python setup.py
-    python setup.py --region us-west-2
+    python setup.py --region eu-west-1
 
 The log group name created here must match the value in:
     OTEL_EXPORTER_OTLP_LOGS_HEADERS=x-aws-log-group=<name>,...

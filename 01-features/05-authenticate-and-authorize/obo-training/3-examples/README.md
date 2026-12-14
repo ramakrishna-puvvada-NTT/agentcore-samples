@@ -22,7 +22,7 @@ All examples expect:
 - **AWS credentials** configured locally with access to the target AWS account (env vars, `~/.aws/credentials`, or `AWS_PROFILE`).
 - **Boto3** with AgentCore Identity + Gateway support: `boto3 >= 1.43.2`.
 - **IdP setup** — app registrations, scopes, access policies. Each example folder has its own `IDP_SETUP.md` with the specific steps.
-- **Region** — examples default to `us-west-2` but accept `AWS_REGION` env var.
+- **Region** — examples default to `eu-west-1` but accept `AWS_REGION` env var.
 
 Additional prerequisites for the `real-world/` mode (all use cases with `real-world/`):
 

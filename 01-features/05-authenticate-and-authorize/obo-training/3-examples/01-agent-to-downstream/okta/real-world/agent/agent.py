@@ -37,7 +37,7 @@ DOWNSTREAM_SCOPE = os.environ.get("DOWNSTREAM_SCOPE", "openid profile email")
 OKTA_AUDIENCE = os.environ.get("OKTA_AUDIENCE", "api://default")
 OKTA_DOMAIN = os.environ.get("OKTA_DOMAIN", "")
 OKTA_AUTH_SERVER_ID = os.environ.get("OKTA_AUTH_SERVER_ID", "default")
-AWS_REGION = os.environ.get("AWS_REGION", "us-west-2")
+AWS_REGION = os.environ.get("AWS_REGION", "eu-west-1")
 
 USERINFO_URL = f"https://{OKTA_DOMAIN}/oauth2/{OKTA_AUTH_SERVER_ID}/v1/userinfo" if OKTA_DOMAIN else ""
 

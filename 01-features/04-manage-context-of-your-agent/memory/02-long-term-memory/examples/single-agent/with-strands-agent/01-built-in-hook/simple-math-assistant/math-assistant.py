@@ -86,7 +86,7 @@ logging.basicConfig(level=logging.INFO, format="%(asctime)s - %(levelname)s - %(
 logger = logging.getLogger("memory-tutorial")
 
 # Configuration - replace with your values
-REGION = os.getenv("AWS_REGION", "us-west-2")
+REGION = os.getenv("AWS_REGION", "eu-west-1")
 ACTOR_ID = f"student-{datetime.now().strftime('%Y%m%d%H%M%S')}"
 SESSION_ID = f"math-session-{datetime.now().strftime('%Y%m%d%H%M%S')}"
 

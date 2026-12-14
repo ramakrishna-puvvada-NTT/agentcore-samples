@@ -71,10 +71,10 @@ echo "Account A: $ACCOUNT_A_ID (profile: $ACCOUNT_A_PROFILE)"
 
 CDK bootstrap provisions the resources CDK needs to deploy (S3 bucket for assets, ECR repo for container images, IAM roles). This only needs to be done once per account/region.
 
-Bootstrap **us-west-2** (required for all labs):
+Bootstrap **eu-west-1** (required for all labs):
 
 ```bash
-cdk bootstrap aws://$ACCOUNT_A_ID/us-west-2 --profile $ACCOUNT_A_PROFILE
+cdk bootstrap aws://$ACCOUNT_A_ID/eu-west-1 --profile $ACCOUNT_A_PROFILE
 ```
 
 Bootstrap **us-east-1** (required only for the [VPC Peering lab](../01-managed-vpc-resource/02-peering.md)):
@@ -89,14 +89,14 @@ All VPCs have VPC Flow Logs enabled, sending traffic logs to CloudWatch (1-month
 
 | Stack | Region | Description | Required for |
 |-------|--------|-------------|-------------|
-| VpcegressStack-USWest2 | us-west-2 | VPC (10.0.0.0/16) | All labs |
+| VpcegressStack-USWest2 | eu-west-1 | VPC (10.0.0.0/16) | All labs |
 | VpcegressStack-USEast1 | us-east-1 | VPC (10.1.0.0/16) | [VPC Peering lab](../01-managed-vpc-resource/02-peering.md) |
 | PeeringApigw-USEast1 | us-east-1 | Private API gateway + VPCE | [VPC Peering lab](../01-managed-vpc-resource/02-peering.md) |
-| VpcPeeringStack | us-west-2 | VPC peering + routes | [VPC Peering lab](../01-managed-vpc-resource/02-peering.md) |
+| VpcPeeringStack | eu-west-1 | VPC peering + routes | [VPC Peering lab](../01-managed-vpc-resource/02-peering.md) |
 
 ![acca](./images/account-a.png)
 
-Deploy the primary VPC (us-west-2):
+Deploy the primary VPC (eu-west-1):
 
 ```bash
 cdk deploy VpcegressStack-USWest2 \
@@ -204,7 +204,7 @@ If you have a second AWS account for cross-account testing, follow these steps. 
 
 | Stack | Account | Region | CIDR |
 |-------|---------|--------|------|
-| VpcegressStack-USWest2-AccountB | Account B | us-west-2 | 10.2.0.0/16 |
+| VpcegressStack-USWest2-AccountB | Account B | eu-west-1 | 10.2.0.0/16 |
 
 ![mul](./images/multi-account.png)
 
@@ -224,7 +224,7 @@ echo "Account B: $ACCOUNT_B_ID"
 Bootstrap and deploy:
 
 ```bash
-cdk bootstrap aws://$ACCOUNT_B_ID/us-west-2 --profile $ACCOUNT_B_PROFILE
+cdk bootstrap aws://$ACCOUNT_B_ID/eu-west-1 --profile $ACCOUNT_B_PROFILE
 
 ACCOUNT_B_ID=$ACCOUNT_B_ID cdk deploy VpcegressStack-USWest2-AccountB \
   --profile $ACCOUNT_B_PROFILE \

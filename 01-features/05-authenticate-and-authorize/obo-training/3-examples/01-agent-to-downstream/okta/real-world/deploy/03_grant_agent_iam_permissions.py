@@ -118,7 +118,7 @@ def main() -> None:
     example_root = Path(__file__).resolve().parent.parent
     load_dotenv(example_root / ".env", override=True)
 
-    region = os.environ.get("AWS_REGION", "us-west-2")
+    region = os.environ.get("AWS_REGION", "eu-west-1")
     workload_name = must_env("WORKLOAD_NAME")
     agent_runtime_name = must_env("AGENT_RUNTIME_NAME")
 

@@ -435,7 +435,7 @@ def main() -> None:
     print(f"  ✓ Trust policy pinned to: {portal_arn}")
 
     # portalUrl's scheme is not guaranteed: observed WITH "https://" in
-    # us-west-2, and documented elsewhere as a bare host. Normalize to a bare
+    # eu-west-1, and documented elsewhere as a bare host. Normalize to a bare
     # host, then derive the two URLs with the scheme attached, so nothing
     # downstream has to get this right twice or double up the prefix.
     #

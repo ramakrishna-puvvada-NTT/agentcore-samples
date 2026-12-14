@@ -17,7 +17,7 @@ import uuid
 import boto3
 import pytest
 
-REGION = os.environ.get("AWS_REGION", "us-west-2")
+REGION = os.environ.get("AWS_REGION", "eu-west-1")
 RUNS_TABLE = os.environ.get("RUNS_TABLE", "ReceiptsAgent-ProcessingRuns")
 
 pytestmark = pytest.mark.e2e

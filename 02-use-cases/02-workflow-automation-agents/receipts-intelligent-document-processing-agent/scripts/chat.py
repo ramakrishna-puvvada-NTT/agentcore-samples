@@ -20,7 +20,7 @@ from ask import ask  # reuse the one-shot path (token mint + invoke)
 def main() -> None:
     ap = argparse.ArgumentParser()
     ap.add_argument("--user", required=True, help="the user_id to authenticate AS")
-    ap.add_argument("--region", default="us-west-2")
+    ap.add_argument("--region", default="eu-west-1")
     ap.add_argument("--stack", default="AgentCore-ReceiptsAgent-dev")
     args = ap.parse_args()
 

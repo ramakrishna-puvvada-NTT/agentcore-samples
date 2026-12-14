@@ -8,13 +8,13 @@ variable "region" {
     condition = contains([
       "us-east-1",
       "us-east-2",
-      "us-west-2",
+      "eu-west-1",
       "eu-west-1",
       "ap-southeast-2",
       "ap-northeast-1",
       "us-gov-west-1",
     ], var.region)
-    error_message = "Web Search Tool is only available in us-east-1, us-east-2, us-west-2, eu-west-1, ap-southeast-2, ap-northeast-1, us-gov-west-1."
+    error_message = "Web Search Tool is only available in us-east-1, us-east-2, eu-west-1, eu-west-1, ap-southeast-2, ap-northeast-1, us-gov-west-1."
   }
 }
 

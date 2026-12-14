@@ -39,7 +39,7 @@ def required_env(monkeypatch) -> None:
         "AGENT_CLIENT_SECRET": "agent-secret",
         "AGENT_SCOPE": "api://agent-client-id/access_as_user",
         "GRAPH_SCOPE": "https://graph.microsoft.com/User.Read",
-        "AWS_REGION": "us-west-2",
+        "AWS_REGION": "eu-west-1",
         "WORKLOAD_NAME": "obo-usecase1-entra",
         "CLIENT_PROVIDER_NAME": "obo-uc1-entra-client",
         "ACTOR_PROVIDER_NAME": "obo-uc1-entra-actor",

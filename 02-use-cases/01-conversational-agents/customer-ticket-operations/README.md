@@ -44,7 +44,7 @@ The console compares six stages of the same agent. Each stage adds a layer of co
 - [uv](https://docs.astral.sh/uv/) (it installs Python 3.12+), AWS CLI v2, Terraform 1.10+, Git, make and zip. Node.js 20+ is needed only for `make test`.
 - A named AWS CLI profile with `AdministratorAccess` in a sandbox account. Credentials from environment variables are not used; create a profile with `aws configure sso` or `aws configure --profile my-dev`.
 - The sample deploys to `us-east-1` only.
-- Amazon Bedrock model access for Meta Llama 4 Maverick (the agent) and Anthropic Claude Haiku 4.5 (the evaluation judge). Both run through `us.` inference profiles, which route to `us-east-1`, `us-east-2` and `us-west-2`.
+- Amazon Bedrock model access for Meta Llama 4 Maverick (the agent) and Anthropic Claude Haiku 4.5 (the evaluation judge). Both run through `us.` inference profiles, which route to `us-east-1`, `us-east-2` and `eu-west-1`.
 
 ## Use case setup
 

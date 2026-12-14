@@ -240,7 +240,7 @@ The Cognito User Pool is managed by `scripts/setup_cognito.sh` (creates) and `sc
 `scripts/test_auth.py` exercises all four paths plus negative cases against a deployed stack:
 
 ```bash
-python3 scripts/test_auth.py --region us-west-2
+python3 scripts/test_auth.py --region eu-west-1
 ```
 
 | # | Test | Expected |

@@ -67,7 +67,7 @@ def get_config() -> Dict[str, str]:
         return _config
 
     # First try environment variables
-    region = os.environ.get("COGNITO_REGION") or os.environ.get("AWS_REGION", "us-west-2")
+    region = os.environ.get("COGNITO_REGION") or os.environ.get("AWS_REGION", "eu-west-1")
     user_pool_id = os.environ.get("COGNITO_USER_POOL_ID", "")
     app_client_id = os.environ.get("COGNITO_APP_CLIENT_ID", "")
 

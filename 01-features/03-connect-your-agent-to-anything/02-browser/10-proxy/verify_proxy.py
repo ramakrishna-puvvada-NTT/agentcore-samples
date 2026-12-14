@@ -4,7 +4,7 @@ Reads CloudFormation outputs, builds a proxyConfiguration, starts a browser
 session, and checks that the browser's public IP matches the Squid proxy's IP.
 
 Usage:
-    export AWS_DEFAULT_REGION=us-west-2
+    export AWS_DEFAULT_REGION=eu-west-1
     python verify_proxy.py
 """
 

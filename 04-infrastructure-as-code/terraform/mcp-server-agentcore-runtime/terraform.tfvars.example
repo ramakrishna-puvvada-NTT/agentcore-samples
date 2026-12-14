@@ -17,7 +17,7 @@ ecr_repository_name = "mcp-server"
 image_tag           = "latest"
 
 # AWS Configuration
-aws_region  = "us-west-2"
+aws_region  = "eu-west-1"
 environment = "dev"
 
 # Optional: Environment Variables for MCP Server

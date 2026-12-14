@@ -18,7 +18,7 @@ NC='\033[0m' # No Color
 
 # Default values
 STACK_NAME="customer-support-vpc"
-REGION="us-west-2"
+REGION="eu-west-1"
 DELETE_VPC=false
 DELETE_S3=false
 
@@ -72,7 +72,7 @@ Examples:
   $0 --delete-vpc --delete-s3
 
   # Custom stack name and region
-  $0 --stack-name my-stack --region us-west-2
+  $0 --stack-name my-stack --region eu-west-1
 
 Description:
   This script deletes CloudFormation nested stacks in the correct order:

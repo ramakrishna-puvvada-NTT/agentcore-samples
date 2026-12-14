@@ -88,7 +88,7 @@ If Lambda is a Gateway target type, the execution role should have permission to
             "Sid": "VisualEditor0",
             "Effect": "Allow",
             "Action": "lambda:InvokeFunction",
-            "Resource": "arn:aws:lambda:us-west-2:<account-with-lambda>:function:TestLambda"
+            "Resource": "arn:aws:lambda:eu-west-1:<account-with-lambda>:function:TestLambda"
         }
     ]
 }
@@ -134,7 +134,7 @@ If the Lambda is in another account, configure a resource-based policy (RBP) on 
                 "AWS": "arn:aws:iam::<gateway-account>:role/AgentCoreBetaLambdaExecuteRole"
             },
             "Action": "lambda:InvokeFunction",
-            "Resource": "arn:aws:lambda:us-west-2:<account-with-lambda>:function:TestLambda"
+            "Resource": "arn:aws:lambda:eu-west-1:<account-with-lambda>:function:TestLambda"
         }
     ]
 }
@@ -194,26 +194,26 @@ Create a machine-to-machine user pool:
 ```bash
 # Create user pool
 aws cognito-idp create-user-pool \
-    --region us-west-2 \
+    --region eu-west-1 \
     --pool-name "test-agentcore-user-pool"
 
 # List user pools to get the pool ID
 aws cognito-idp list-user-pools \
-    --region us-west-2 \
+    --region eu-west-1 \
     --max-results 60
 ```
 
 #### Discovery URL Format
 
 ```
-https://cognito-idp.us-west-2.amazonaws.com/<UserPoolId>/.well-known/openid-configuration
+https://cognito-idp.eu-west-1.amazonaws.com/<UserPoolId>/.well-known/openid-configuration
 ```
 
 #### Create Resource Server
 
 ```bash
 aws cognito-idp create-resource-server \
-    --region us-west-2 \
+    --region eu-west-1 \
     --user-pool-id <UserPoolId> \
     --identifier "test-agentcore-server" \
     --name "TestAgentCoreServer" \
@@ -227,7 +227,7 @@ aws cognito-idp create-resource-server \
 ```bash
 # Create user pool domain (required for token endpoint)
 aws cognito-idp create-user-pool-domain \
-    --region us-west-2 \
+    --region eu-west-1 \
     --user-pool-id <UserPoolId> \
     --domain "your-unique-domain-name"
 
@@ -239,7 +239,7 @@ aws cognito-idp create-user-pool-domain \
 
 ```bash
 aws cognito-idp create-user-pool-client \
-    --region us-west-2 \
+    --region eu-west-1 \
     --user-pool-id <UserPoolId> \
     --client-name "test-agentcore-client" \
     --generate-secret \
@@ -253,7 +253,7 @@ aws cognito-idp create-user-pool-client \
 
 ```bash
 # Use your domain name (not UserPoolId) in the URL
-curl --http1.1 -X POST https://<your-domain-name>.auth.us-west-2.amazoncognito.com/oauth2/token \
+curl --http1.1 -X POST https://<your-domain-name>.auth.eu-west-1.amazoncognito.com/oauth2/token \
     -H "Content-Type: application/x-www-form-urlencoded" \
     -d "grant_type=client_credentials&client_id=<ClientId>&client_secret=<ClientSecret>"
 ```
@@ -269,7 +269,7 @@ curl --http1.1 -X POST https://<your-domain-name>.auth.us-west-2.amazoncognito.c
     "token_use": "access",
     "scope": "default-m2m-resource-server-<>/read",
     "auth_time": 1749679004,
-    "iss": "https://cognito-idp.us-west-2.amazonaws.com/us-west-<>",
+    "iss": "https://cognito-idp.eu-west-1.amazonaws.com/us-west-<>",
     "exp": 1749682604,
     "iat": 1749679004,
     "version": 2,
@@ -285,7 +285,7 @@ curl --http1.1 -X POST https://<your-domain-name>.auth.us-west-2.amazoncognito.c
     "authorizerConfiguration": {
         "customJWTAuthorizer": {
             "allowedClients": ["<ClientId>"],
-            "discoveryUrl": "https://cognito-idp.us-west-2.amazonaws.com/<UserPoolId>/.well-known/openid-configuration"
+            "discoveryUrl": "https://cognito-idp.eu-west-1.amazonaws.com/<UserPoolId>/.well-known/openid-configuration"
         }
     }
 }
@@ -385,7 +385,7 @@ After setting up your identity provider, configure these environment variables i
 
 ```bash
 # For Cognito
-COGNITO_DOMAIN=https://your-domain-name.auth.us-west-2.amazoncognito.com
+COGNITO_DOMAIN=https://your-domain-name.auth.eu-west-1.amazoncognito.com
 COGNITO_CLIENT_ID=your-client-id
 COGNITO_CLIENT_SECRET=your-client-secret
 

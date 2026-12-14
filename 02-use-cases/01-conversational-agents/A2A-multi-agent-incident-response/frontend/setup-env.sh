@@ -14,7 +14,7 @@ echo "📋 Using Cognito stack name: $COGNITO_STACK_NAME"
 echo "📍 Detecting AWS region and account..."
 REGION=$(aws configure get region)
 if [ -z "$REGION" ]; then
-    REGION="us-west-2"
+    REGION="eu-west-1"
     echo "⚠️  No region configured, using default: $REGION"
 else
     echo "✅ Region: $REGION"

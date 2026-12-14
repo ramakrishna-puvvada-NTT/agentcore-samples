@@ -70,7 +70,7 @@ logger = logging.getLogger("travel-assistant")
 # Define the region with the appropiate permissions for Amazon Bedrock models and AgentCore
 
 
-region = "us-west-2"  # Replace with your AWS region
+region = "eu-west-1"  # Replace with your AWS region
 MODEL_ID = "global.anthropic.claude-haiku-4-5-20251001-v1:0"
 
 

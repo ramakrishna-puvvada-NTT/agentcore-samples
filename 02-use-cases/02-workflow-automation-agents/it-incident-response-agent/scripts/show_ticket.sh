@@ -4,8 +4,8 @@
 set -euo pipefail
 
 TICKET_ID="${1:?Usage: show_ticket.sh <ticket_id>}"
-# Stack is deployed to us-west-2; override AWS_REGION if it points elsewhere
-REGION="${DEPLOY_REGION:-us-west-2}"
+# Stack is deployed to eu-west-1; override AWS_REGION if it points elsewhere
+REGION="${DEPLOY_REGION:-eu-west-1}"
 STACK="${STACK_NAME:-AgentCore-ITIncidentAgent-dev}"
 
 TABLE=$(aws cloudformation describe-stacks \

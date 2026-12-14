@@ -26,13 +26,13 @@ def database_query(sql: str, database: str = "default") -> str:
         Requires AWS RDS Data API to be configured. Set these environment variables:
         - RDS_RESOURCE_ARN: ARN of your RDS cluster
         - RDS_SECRET_ARN: ARN of your Secrets Manager secret
-        - AWS_REGION: AWS region (optional, defaults to us-west-2)
+        - AWS_REGION: AWS region (optional, defaults to eu-west-1)
     """
     try:
         # Get configuration from environment variables
         resource_arn = os.environ.get("RDS_RESOURCE_ARN")
         secret_arn = os.environ.get("RDS_SECRET_ARN")
-        region = os.environ.get("AWS_REGION", "us-west-2")
+        region = os.environ.get("AWS_REGION", "eu-west-1")
 
         # Validate configuration
         if not resource_arn or not secret_arn:
@@ -40,7 +40,7 @@ def database_query(sql: str, database: str = "default") -> str:
                 "Error: Database not configured. Please set the following environment variables:\n"
                 "- RDS_RESOURCE_ARN: ARN of your RDS cluster (e.g., arn:aws:rds:region:account:cluster:name)\n"
                 "- RDS_SECRET_ARN: ARN of your Secrets Manager secret (e.g., arn:aws:secretsmanager:region:account:secret:name)\n"
-                "- AWS_REGION: AWS region (optional, defaults to us-west-2)"
+                "- AWS_REGION: AWS region (optional, defaults to eu-west-1)"
             )
 
         # Initialize RDS Data API client

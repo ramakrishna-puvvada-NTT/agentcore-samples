@@ -39,7 +39,7 @@ class Consent(unittest.TestCase):
 
     def test_cli_client_lifecycle(self):
         client = boto3.client(
-            "bedrock-agentcore", region_name="us-west-2", aws_access_key_id="fixture", aws_secret_access_key="fixture"
+            "bedrock-agentcore", region_name="eu-west-1", aws_access_key_id="fixture", aws_secret_access_key="fixture"
         )
         sts = Mock()
         sts.get_caller_identity.return_value = {"Account": "fixture"}
@@ -54,7 +54,7 @@ class Consent(unittest.TestCase):
                     "--provider",
                     "provider",
                     "--region",
-                    "us-west-2",
+                    "eu-west-1",
                     "--account",
                     "fixture",
                 ],

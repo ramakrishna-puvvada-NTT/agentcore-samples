@@ -39,7 +39,7 @@ def check(label: str, condition: bool, detail: str = "") -> None:
 def main() -> int:
     load_dotenv()
 
-    region = os.environ.get("AWS_REGION", "us-west-2")
+    region = os.environ.get("AWS_REGION", "eu-west-1")
     agent_client_id = os.environ.get("AGENT_CLIENT_ID", "")
     tenant_id = os.environ.get("TENANT_ID", "")
     workload_name = os.environ.get("WORKLOAD_NAME", "")

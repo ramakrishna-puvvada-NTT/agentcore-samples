@@ -13,7 +13,7 @@ the "*-bedrock-agentcore-*" / kind-prefixed delivery source naming convention,
 so it works even after the CloudFormation stack is deleted.
 
 Usage:
-    python3 scripts/disable_observability.py --region us-west-2
+    python3 scripts/disable_observability.py --region eu-west-1
 """
 
 import argparse
@@ -29,7 +29,7 @@ _KIND_PREFIXES = ("gateway-", "gateway-identity-", "memory-", "runtime-identity-
 
 def get_args():
     parser = argparse.ArgumentParser(description="Remove AgentCore observability deliveries")
-    parser.add_argument("--region", default="us-west-2", help="AWS region")
+    parser.add_argument("--region", default="eu-west-1", help="AWS region")
     parser.add_argument("--stack-name", default=DEFAULT_STACK_NAME, help="(unused; kept for symmetry)")
     return parser.parse_args()
 

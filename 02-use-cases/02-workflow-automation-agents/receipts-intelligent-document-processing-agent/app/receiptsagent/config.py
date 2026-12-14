@@ -14,7 +14,7 @@ both the auto-generated and the explicit names for robustness.
 import os
 
 # ─── Region ───────────────────────────────────────────────────────────────
-REGION = os.getenv("AWS_REGION", "us-west-2")
+REGION = os.getenv("AWS_REGION", "eu-west-1")
 
 # ─── Model / degradation ladder (spec §6) ──────────────────────────────────
 # The model id is NOT a hardcoded constant. In a deployed stack it is resolved

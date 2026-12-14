@@ -167,7 +167,7 @@ def setup_payment_roles(region=None):
     Tutorial 00's Clean Up to remove them when no longer needed.
 
     Args:
-        region: AWS region. Defaults to AWS_REGION env var or us-west-2.
+        region: AWS region. Defaults to AWS_REGION env var or eu-west-1.
 
     Returns:
         Dict mapping short names to role ARNs:
@@ -178,7 +178,7 @@ def setup_payment_roles(region=None):
             "resource_retrieval": "arn:aws:iam::...:role/AgentCorePaymentsResourceRetrievalRole",
         }
     """
-    region = region or os.environ.get("AWS_REGION", "us-west-2")
+    region = region or os.environ.get("AWS_REGION", "eu-west-1")
     session = boto3.Session(region_name=region)
     sts = session.client("sts")
     iam = session.client("iam")
@@ -572,7 +572,7 @@ def load_tutorial_env(env_path=None):
         "instrument_id": os.environ.get("INSTRUMENT_ID"),
         "wallet_address": os.environ.get("WALLET_ADDRESS"),
         "session_id": os.environ.get("SESSION_ID"),
-        "region": os.environ.get("AWS_REGION", "us-west-2"),
+        "region": os.environ.get("AWS_REGION", "eu-west-1"),
         "provider_type": provider_type,
         "active_provider": None,
     }
@@ -648,7 +648,7 @@ def client_token():
 # ═════════════════════════════════════════════════════════════════
 
 
-def enable_observability(resource_arn, resource_id, account_id, region="us-west-2", enable_xray_spans=False):
+def enable_observability(resource_arn, resource_id, account_id, region="eu-west-1", enable_xray_spans=False):
     """Enable CloudWatch vended logs and X-Ray traces for an AgentCore payments resource.
 
     Creates delivery sources, destinations, and deliveries for both APPLICATION_LOGS

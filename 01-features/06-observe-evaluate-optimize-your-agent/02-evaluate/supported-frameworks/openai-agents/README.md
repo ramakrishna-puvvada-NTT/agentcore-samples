@@ -67,7 +67,7 @@ This trace was captured from the deployed sample and sanitized for publication. 
 ## Deploy the agent
 
 ```bash
-uv run --frozen --with-requirements requirements.txt python deploy.py --region us-west-2
+uv run --frozen --with-requirements requirements.txt python deploy.py --region eu-west-1
 ```
 
 This builds an ARM64 deployment package, creates an AgentCore Memory resource (conversation history store, injected as `AGENTCORE_MEMORY_ID`), creates the AgentCore Runtime, and writes `agent_config.json` in this directory (read by `evaluate.py`).
@@ -77,7 +77,7 @@ The runtime's IAM role is granted `bedrock-mantle:CreateInference` and `bedrock-
 ## Run the evaluation
 
 ```bash
-uv run --frozen --with-requirements requirements.txt python evaluate.py --region us-west-2
+uv run --frozen --with-requirements requirements.txt python evaluate.py --region eu-west-1
 ```
 
 The script:
@@ -132,7 +132,7 @@ RUNTIME_ID=$(jq -r '.agent_arn | split("/") | last' agent_config.json)
 agentcore eval ondemand evaluate \
   --agent "$RUNTIME_ID" \
   --evaluators Builtin.Helpfulness Builtin.Correctness \
-  --region us-west-2 \
+  --region eu-west-1 \
   --session-ids <session-id-from-evaluate-py-output> \
   --lookback-days 1
 ```

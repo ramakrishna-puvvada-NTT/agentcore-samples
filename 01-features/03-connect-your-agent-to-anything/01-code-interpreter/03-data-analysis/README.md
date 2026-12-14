@@ -117,7 +117,7 @@ Both queries run in the same session, so pandas and the loaded DataFrame are ava
 pip install -r ../requirements.txt
 ```
 
-Requires access to Claude Haiku 4.5 in `us-west-2` (or the region set in `AWS_DEFAULT_REGION`).
+Requires access to Claude Haiku 4.5 in `eu-west-1` (or the region set in `AWS_DEFAULT_REGION`).
 
 The file `samples/data.csv` must exist. It is approximately 10MB and contains 299,130 rows.
 

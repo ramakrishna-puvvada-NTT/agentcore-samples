@@ -127,7 +127,7 @@ def parse_args():
         default=os.getenv("NOVA_ACT_API_KEY"),
         help="Nova Act API key (env: NOVA_ACT_API_KEY)",
     )
-    parser.add_argument("--region", default=Session().region_name or "us-west-2")
+    parser.add_argument("--region", default=Session().region_name or "eu-west-1")
     parser.add_argument(
         "--captcha",
         action="store_true",

@@ -19,7 +19,7 @@ def resolve(value):
     """Resolve just the pseudo-parameters/intrinsics used by this sample's policy."""
     parameters = {
         "AWS::Partition": "aws",
-        "AWS::Region": "us-west-2",
+        "AWS::Region": "eu-west-1",
         "AWS::AccountId": "111122223333",
         "AWS::URLSuffix": "amazonaws.com",
     }

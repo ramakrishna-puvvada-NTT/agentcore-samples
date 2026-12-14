@@ -5,7 +5,7 @@ Reads the Runtime ARN from the CloudFormation stack outputs and invokes it with
 a sample {s3_uri, user_id} payload. In Phase 1 the agent is a stub, so a healthy
 response is the stub echo confirming the config seam resolved.
 
-Usage: python3 scripts/test_invoke.py --region us-west-2
+Usage: python3 scripts/test_invoke.py --region eu-west-1
 """
 
 import argparse
@@ -26,7 +26,7 @@ def get_runtime_arn(region: str, stack: str) -> str:
 
 def main() -> None:
     parser = argparse.ArgumentParser()
-    parser.add_argument("--region", default="us-west-2")
+    parser.add_argument("--region", default="eu-west-1")
     parser.add_argument("--stack", default="AgentCore-ReceiptsAgent-dev")
     parser.add_argument("--s3-uri", default="s3://receipts-inbox-EXAMPLE/receipts/coffee.jpg")
     parser.add_argument("--user-id", default="user-001")

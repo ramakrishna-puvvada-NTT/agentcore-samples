@@ -643,7 +643,7 @@ if _run_eval:
 
     # Agent invocation and EvaluationClient use AGENT_REGION (from agent_config.json).
     # DatasetClient uses REGION (passed via --region or default session region).
-    # These can differ — e.g. dataset service in us-west-2, agent in us-east-1.
+    # These can differ — e.g. dataset service in eu-west-1, agent in us-east-1.
     agentcore_client = boto3.client("bedrock-agentcore", region_name=AGENT_REGION)
 
     # ── Step 17: Load examples from published version 1 ──────────────────────

@@ -5,7 +5,7 @@ Sends a broker profile and two market questions in one session and prints the re
 
 Usage:
     uv run python test_agent.py                      # uses .agent_arn and your profile's region
-    uv run python test_agent.py --region us-west-2
+    uv run python test_agent.py --region eu-west-1
     uv run python test_agent.py --agent-arn <runtime ARN>
 """
 

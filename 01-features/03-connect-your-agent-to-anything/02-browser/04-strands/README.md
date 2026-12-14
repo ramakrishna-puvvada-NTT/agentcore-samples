@@ -30,7 +30,7 @@ from strands import Agent
 from strands.models import BedrockModel
 from strands_tools.browser import AgentCoreBrowser
 
-agent_core_browser = AgentCoreBrowser(region="us-west-2")
+agent_core_browser = AgentCoreBrowser(region="eu-west-1")
 
 agent = Agent(
     model=BedrockModel(model_id="global.anthropic.claude-haiku-4-5-20251001-v1:0"),
@@ -119,7 +119,7 @@ result = analyze_website("https://www.marketwatch.com/investing/stock/aapl", "Wh
 pip install -r ../requirements.txt
 ```
 
-Requires access to Claude Haiku 4.5 in your AWS region. Set `AWS_DEFAULT_REGION=us-west-2` or configure via the AWS CLI.
+Requires access to Claude Haiku 4.5 in your AWS region. Set `AWS_DEFAULT_REGION=eu-west-1` or configure via the AWS CLI.
 
 ## Usage
 

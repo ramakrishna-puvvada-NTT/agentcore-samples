@@ -65,7 +65,7 @@ from strands.hooks import (  # noqa: E402
 from bedrock_agentcore.memory import MemoryClient  # noqa: E402
 
 # Configuration
-REGION = os.getenv("AWS_REGION", "us-west-2")  # AWS region for the agent
+REGION = os.getenv("AWS_REGION", "eu-west-1")  # AWS region for the agent
 ACTOR_ID = "user_123"  # It can be any unique identifier (AgentID, User ID, etc.)
 SESSION_ID = "personal_session_001"  # Unique session identifier
 

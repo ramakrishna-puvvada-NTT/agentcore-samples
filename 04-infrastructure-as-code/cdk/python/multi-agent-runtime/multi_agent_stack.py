@@ -519,7 +519,7 @@ def invoke_agent2(query: str) -> str:
     import uuid
     try:
         # Get region from environment or use default
-        region = os.getenv('AWS_REGION', 'us-west-2')
+        region = os.getenv('AWS_REGION', 'eu-west-1')
         agentcore_client = boto3.client('bedrock-agentcore', region_name=region)
 
         # Invoke agent2 runtime (using AWS sample format)

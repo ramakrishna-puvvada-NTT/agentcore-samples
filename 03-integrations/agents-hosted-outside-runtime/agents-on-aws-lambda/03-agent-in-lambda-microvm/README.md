@@ -61,7 +61,7 @@ credential chain — no static access keys anywhere.
 - Python 3.10+ with **`boto3 >= 1.43.72`** (the version that ships the `lambda-microvms` client)
 - AWS CLI configured (`aws sts get-caller-identity`)
 - Amazon Bedrock Claude Haiku enabled in your region
-- A region where Lambda MicroVMs are available: `us-east-1`, `us-east-2`, `us-west-2`, `eu-west-1`, `ap-northeast-1`
+- A region where Lambda MicroVMs are available: `us-east-1`, `us-east-2`, `eu-west-1`, `eu-west-1`, `ap-northeast-1`
 
 Docker is **not** required on your developer machine — Lambda builds the container image on
 its own infrastructure.
@@ -81,7 +81,7 @@ python cleanup.py    # tears everything down
 Override defaults with env vars:
 
 ```bash
-export AWS_REGION=us-west-2
+export AWS_REGION=eu-west-1
 export MICROVM_DEMO_PREFIX=my-microvm-demo
 export AGENT_MODEL_ID=us.anthropic.claude-haiku-4-5-20251001-v1:0
 ```

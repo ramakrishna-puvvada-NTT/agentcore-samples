@@ -88,15 +88,15 @@ where it left off.
 - AWS credentials with **both** AgentCore Memory permissions and Amazon Bedrock
   model-invocation permissions (resolved from the standard AWS chain).
 - **Amazon Bedrock model access for Claude Haiku 4.5** in your region (request it in the
-  Bedrock console under *Model access*; `us-west-2` is a safe default).
+  Bedrock console under *Model access*; `eu-west-1` is a safe default).
 
 ## How to run
 
 ```bash
 pip install -r requirements.txt
 
-# Optional: override the region (defaults to us-west-2)
-export AWS_REGION=us-west-2
+# Optional: override the region (defaults to eu-west-1)
+export AWS_REGION=eu-west-1
 
 python math-agent-with-checkpointing.py
 python personal-fitness-coach.py

@@ -43,7 +43,7 @@ export API_KEY_ID=$(python3 -c "import json; print(json.load(open('apigw-outputs
 export VPCE_ID=$(python3 -c "import json; print(json.load(open('apigw-outputs.json'))['PrivateApigw']['VpceId'])")
 export VPCE_SG_ID=$(python3 -c "import json; print(json.load(open('apigw-outputs.json'))['PrivateApigw']['VpceSgId'])")
 
-export API_VPCE_DNS="${API_ID}-${VPCE_ID}.execute-api.us-west-2.amazonaws.com"
+export API_VPCE_DNS="${API_ID}-${VPCE_ID}.execute-api.eu-west-1.amazonaws.com"
 export TARGET_ENDPOINT="https://${API_VPCE_DNS}/prod"
 
 echo "API-VPCE DNS: $API_VPCE_DNS"

@@ -13,7 +13,7 @@ env = cdk.Environment(
     account=os.environ.get("CDK_DEFAULT_ACCOUNT"),
     region=os.environ.get(
         "CDK_DEFAULT_REGION",
-        os.environ.get("AWS_REGION", "us-west-2"),
+        os.environ.get("AWS_REGION", "eu-west-1"),
     ),
 )
 

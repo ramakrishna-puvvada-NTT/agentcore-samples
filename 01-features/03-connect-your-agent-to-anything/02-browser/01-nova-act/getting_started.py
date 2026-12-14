@@ -41,7 +41,7 @@ def browser_with_nova_act(
     prompt: str,
     starting_page: str,
     nova_act_key: str,
-    region: str = "us-west-2",
+    region: str = "eu-west-1",
 ):
     """Run a Nova Act prompt in an AgentCore Browser session."""
     result = None
@@ -70,7 +70,7 @@ def parse_args():
         default=os.getenv("NOVA_ACT_API_KEY"),
         help="Nova Act API key (env: NOVA_ACT_API_KEY)",
     )
-    parser.add_argument("--region", default=Session().region_name or "us-west-2")
+    parser.add_argument("--region", default=Session().region_name or "eu-west-1")
     return parser.parse_args()
 
 

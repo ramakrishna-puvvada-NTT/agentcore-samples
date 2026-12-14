@@ -13,7 +13,7 @@ Usage:
 
 Environment Variables:
     ACCOUNT_ID    AWS Account ID (required if not provided via --account-id)
-    AWS_REGION    AWS Region (default: us-west-2)
+    AWS_REGION    AWS Region (default: eu-west-1)
 """
 
 import argparse
@@ -279,7 +279,7 @@ agent can reach the KVS TURN servers. See README.md for VPC setup.
         """,
     )
     parser.add_argument("--account-id", help="AWS Account ID (or set ACCOUNT_ID env var)")
-    parser.add_argument("--region", help="AWS Region (default: us-west-2 or AWS_REGION env var)")
+    parser.add_argument("--region", help="AWS Region (default: eu-west-1 or AWS_REGION env var)")
     parser.add_argument(
         "--subnets",
         required=True,
@@ -296,9 +296,9 @@ agent can reach the KVS TURN servers. See README.md for VPC setup.
     )
     args = parser.parse_args()
 
-    # This sample defaults to us-west-2, matching the region its agent code, client and
+    # This sample defaults to eu-west-1, matching the region its agent code, client and
     # IAM policy files already use. Pass --region to deploy elsewhere.
-    region = args.region or os.getenv("AWS_REGION", "us-west-2")
+    region = args.region or os.getenv("AWS_REGION", "eu-west-1")
 
     account_id = args.account_id or os.getenv("ACCOUNT_ID")
     if not account_id:

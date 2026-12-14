@@ -12,7 +12,7 @@ One command deploys everything — the AgentCore resources (Runtime, Gateway, Po
 ## Deploy
 
 ```bash
-./deploy.sh us-west-2
+./deploy.sh eu-west-1
 ```
 
 This runs `agentcore deploy`: CDK synth + deploy of the combined stack `AgentCore-ReceiptsAgent-dev`, then seeds a sample user. It also enables CloudWatch **Transaction Search** best-effort (needed once per account for span search; takes ~10 min to become active). The slowest stage is the container build (a few minutes).
@@ -20,14 +20,14 @@ This runs `agentcore deploy`: CDK synth + deploy of the combined stack `AgentCor
 Confirm:
 
 ```bash
-python3 scripts/test_invoke.py --region us-west-2 \
-    --s3-uri s3://receipts-inbox-<account>-us-west-2/receipts/sample-receipt.png
+python3 scripts/test_invoke.py --region eu-west-1 \
+    --s3-uri s3://receipts-inbox-<account>-eu-west-1/receipts/sample-receipt.png
 ```
 
 ## Tear down
 
 ```bash
-./destroy.sh us-west-2     # aws cloudformation delete-stack, with DELETE_FAILED recovery; leaves nothing billable
+./destroy.sh eu-west-1     # aws cloudformation delete-stack, with DELETE_FAILED recovery; leaves nothing billable
 ```
 
 > The CLI (`0.19.0-preview`) has no `destroy` command, so `destroy.sh` uses `aws cloudformation delete-stack`. A failed policy **create** can leave a `ROLLBACK_COMPLETE` stack that blocks the next deploy — delete it manually first (`aws cloudformation delete-stack`).
@@ -44,15 +44,15 @@ Delete a retained resource with the matching control-plane call, for example:
 
 ```bash
 # The physical id printed by destroy.sh is the resource's ARN/id.
-aws bedrock-agentcore-control delete-gateway        --gateway-identifier <id>       --region us-west-2
-aws bedrock-agentcore-control delete-gateway-target --gateway-identifier <gw> --target-id <id> --region us-west-2
-aws bedrock-agentcore-control delete-agent-runtime  --agent-runtime-id <id>         --region us-west-2
+aws bedrock-agentcore-control delete-gateway        --gateway-identifier <id>       --region eu-west-1
+aws bedrock-agentcore-control delete-gateway-target --gateway-identifier <gw> --target-id <id> --region eu-west-1
+aws bedrock-agentcore-control delete-agent-runtime  --agent-runtime-id <id>         --region eu-west-1
 ```
 
 If teardown still can't complete automatically, inspect the failure reasons and remove what's left:
 
 ```bash
-aws cloudformation describe-stack-events --stack-name AgentCore-ReceiptsAgent-dev --region us-west-2 \
+aws cloudformation describe-stack-events --stack-name AgentCore-ReceiptsAgent-dev --region eu-west-1 \
   --query "StackEvents[?ResourceStatus=='DELETE_FAILED'].[LogicalResourceId,ResourceStatusReason]" --output table
 ```
 

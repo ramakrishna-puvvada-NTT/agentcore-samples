@@ -49,7 +49,7 @@ class DualRegionEventWriter:
     source_memory_id, target_memory_id:
         Memory resource IDs in each region.
     source_region, target_region:
-        AWS regions, e.g. ``us-east-1`` / ``us-west-2``.
+        AWS regions, e.g. ``us-east-1`` / ``eu-west-1``.
     session:
         Optional pre-configured ``boto3.Session``.
     """

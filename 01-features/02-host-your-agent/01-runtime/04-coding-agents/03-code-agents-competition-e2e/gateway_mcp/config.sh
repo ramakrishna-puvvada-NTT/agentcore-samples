@@ -2,7 +2,7 @@
 # Shared configuration for AgentCore Gateway MCP deployment
 
 # AWS — derived from CLI; region can be overridden via env or --region flag
-export AWS_REGION="${AWS_REGION:-$(aws configure get region 2>/dev/null || echo "us-west-2")}"
+export AWS_REGION="${AWS_REGION:-$(aws configure get region 2>/dev/null || echo "eu-west-1")}"
 export AWS_ACCOUNT_ID="${AWS_ACCOUNT_ID:-$(aws sts get-caller-identity --query Account --output text)}"
 
 # Naming

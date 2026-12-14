@@ -134,7 +134,7 @@ export AGENT_RUNTIME_ARN=$(aws ssm get-parameter \
 # Verify it's set
 echo $AGENT_RUNTIME_ARN
 
-export AWS_REGION="us-west-2"
+export AWS_REGION="eu-west-1"
 ```
 
 ### Step 2: Run Integration Tests

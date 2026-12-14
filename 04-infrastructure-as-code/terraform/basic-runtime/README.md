@@ -165,8 +165,8 @@ terraform output
 Example output:
 ```
 agent_runtime_id = "AGENT1234567890"
-agent_runtime_arn = "arn:aws:bedrock-agentcore:<us-west-2>:123456789012:agent-runtime/AGENT1234567890"
-ecr_repository_url = "123456789012.dkr.ecr.us-west-2.amazonaws.com/agentcore-basic-basic-agent"
+agent_runtime_arn = "arn:aws:bedrock-agentcore:<eu-west-1>:123456789012:agent-runtime/AGENT1234567890"
+ecr_repository_url = "123456789012.dkr.ecr.eu-west-1.amazonaws.com/agentcore-basic-basic-agent"
 ```
 
 ## Testing the Agent
@@ -306,7 +306,7 @@ If the Docker build fails:
    ```bash
    aws codebuild batch-get-builds \
      --ids $(terraform output -raw codebuild_project_name) \
-     --region us-west-2
+     --region eu-west-1
    ```
 
 2. Common issues:
@@ -322,7 +322,7 @@ If the runtime creation fails:
    ```bash
    aws ecr describe-images \
      --repository-name $(terraform output -raw ecr_repository_url | cut -d'/' -f2) \
-     --region us-west-2
+     --region eu-west-1
    ```
 
 2. Check IAM role permissions
@@ -362,10 +362,10 @@ Confirm all resources are deleted:
 
 ```bash
 # Check ECR repositories
-aws ecr describe-repositories --region us-west-2 | grep agentcore-basic
+aws ecr describe-repositories --region eu-west-1 | grep agentcore-basic
 
 # Check AgentCore runtimes
-aws bedrock-agentcore list-agent-runtimes --region us-west-2
+aws bedrock-agentcore list-agent-runtimes --region eu-west-1
 ```
 
 ## Pricing

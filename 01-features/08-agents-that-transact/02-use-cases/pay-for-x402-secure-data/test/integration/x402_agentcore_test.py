@@ -20,7 +20,7 @@ def require_env(key: str) -> str:
 
 
 def boto3_session() -> boto3.Session:
-    kwargs = {"region_name": os.environ.get("AWS_REGION") or os.environ.get("AWS_DEFAULT_REGION") or "us-west-2"}
+    kwargs = {"region_name": os.environ.get("AWS_REGION") or os.environ.get("AWS_DEFAULT_REGION") or "eu-west-1"}
     profile = os.environ.get("AWS_PROFILE", "").strip()
     if profile:
         kwargs["profile_name"] = profile

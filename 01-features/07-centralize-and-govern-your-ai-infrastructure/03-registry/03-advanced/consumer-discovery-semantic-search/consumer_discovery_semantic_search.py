@@ -12,7 +12,7 @@ Prerequisites:
     - boto3 >= 1.42.87
     - AWS credentials configured (IAM user or role with registry permissions)
     - registry-records.json in the same directory
-    - AWS_DEFAULT_REGION set (default: us-west-2)
+    - AWS_DEFAULT_REGION set (default: eu-west-1)
 
 API coverage:
     CreateRegistry, GetRegistry, CreateRegistryRecord,
@@ -28,7 +28,7 @@ from datetime import datetime, timezone
 import boto3
 
 # ── Configuration ─────────────────────────────────────────────────────────────
-AWS_REGION = os.environ.get("AWS_DEFAULT_REGION", "us-west-2")
+AWS_REGION = os.environ.get("AWS_DEFAULT_REGION", "eu-west-1")
 
 session = boto3.Session(region_name=AWS_REGION)
 

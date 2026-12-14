@@ -399,12 +399,12 @@ agentcore --version
 ```
 
 The following commands require AgentCore CLI 1.3.0 or a later 1.x release. These
-examples put global options before the command group, as in `agentcore --region us-west-2 --json eval ...`.
+examples put global options before the command group, as in `agentcore --region eu-west-1 --json eval ...`.
 
 Set the common values:
 
 ```bash
-export AWS_REGION=us-west-2
+export AWS_REGION=eu-west-1
 export AWS_PROFILE=default
 export RUNTIME_NAME=HRAssistContinuous
 ```

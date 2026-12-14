@@ -105,7 +105,7 @@ didn't match the write target, so retrieval returned nothing). **Read from where
 
 ```bash
 pip install -r requirements.txt
-export AWS_REGION=us-west-2   # optional; defaults to us-west-2
+export AWS_REGION=eu-west-1   # optional; defaults to eu-west-1
 python llamaindex-ltm-custom-memory-block.py
 ```
 

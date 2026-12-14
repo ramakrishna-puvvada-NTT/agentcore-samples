@@ -13,7 +13,7 @@ extracted knowledge intact.
 ## How it works
 
 ```
- Source Region (us-east-1)                      Target Region (us-west-2)
+ Source Region (us-east-1)                      Target Region (eu-west-1)
 ┌────────────────────────────────┐            ┌──────────────────────────────┐
 │ Memory (primary)               │            │ Memory (replica)             │
 │                                │            │                              │
@@ -83,7 +83,7 @@ pip install -r requirements.txt
 
 python scripts/full_demo.py \
   --source-region us-east-1 \
-  --target-region us-west-2
+  --target-region eu-west-1
 
 # leave the memories/stream/role in place to inspect:
 python scripts/full_demo.py --keep
@@ -100,7 +100,7 @@ python scripts/full_demo.py --extraction-timeout 600 --stream-poll-timeout 600
 python scripts/create_memories.py \
   --name my_agent_memory \
   --source-region us-east-1 \
-  --target-region us-west-2
+  --target-region eu-west-1
 # writes memories.json with both IDs
 ```
 
@@ -119,7 +119,7 @@ writer = DualRegionEventWriter(
     source_memory_id="mem-aaaaaaaaaa",
     target_memory_id="mem-bbbbbbbbbb",
     source_region="us-east-1",
-    target_region="us-west-2",
+    target_region="eu-west-1",
 )
 writer.record_turn(actor_id="user-1", session_id="sess-1",
                    role="USER", text="I'm vegetarian")
@@ -132,7 +132,7 @@ scripts/deploy_streaming.sh \
   --source-memory-id mem-aaaaaaaaaa \
   --target-memory-id mem-bbbbbbbbbb \
   --source-region us-east-1 \
-  --target-region us-west-2
+  --target-region eu-west-1
 ```
 
 This creates the Kinesis stream + consumer Lambda (`infra/streaming-stack.yaml`)

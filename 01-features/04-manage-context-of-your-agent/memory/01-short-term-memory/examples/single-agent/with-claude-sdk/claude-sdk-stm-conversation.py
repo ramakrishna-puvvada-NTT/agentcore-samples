@@ -89,7 +89,7 @@ logging.basicConfig(level=logging.INFO, format="%(asctime)s - %(levelname)s - %(
 logger = logging.getLogger("claude-sdk-stm")
 
 # Configuration
-REGION = os.getenv("AWS_REGION", "us-west-2")  # AWS region for both Bedrock and Memory
+REGION = os.getenv("AWS_REGION", "eu-west-1")  # AWS region for both Bedrock and Memory
 ACTOR_ID = "user_123"  # Any unique identifier for the end-user / agent
 SESSION_ID = "personal_session_001"  # Unique identifier for this conversation
 

@@ -485,16 +485,16 @@ class RegistryAuthorizerIsProjectedOntoTheTargetShape(unittest.TestCase):
 
     def test_an_audience_naming_the_preview_registry_is_reported(self):
         """The value cannot be corrected here -- the target registry id does not exist yet."""
-        stale = "https://bedrock-agentcore.us-west-2.amazonaws.com/registry/7UTnSjchy17rHV0u/mcp"
+        stale = "https://bedrock-agentcore.eu-west-1.amazonaws.com/registry/7UTnSjchy17rHV0u/mcp"
         warnings: list[str] = []
         result = transform_registry_configuration(
-            self._preview(allowedAudience=[stale, "https://bedrock-agentcore.us-west-2.amazonaws.com"]),
+            self._preview(allowedAudience=[stale, "https://bedrock-agentcore.eu-west-1.amazonaws.com"]),
             warnings=warnings,
         )
         # Reported, not rewritten: an audience guessed wrong is an authorization bug.
         self.assertEqual(
             self._jwt(result)["allowedAudience"],
-            [stale, "https://bedrock-agentcore.us-west-2.amazonaws.com"],
+            [stale, "https://bedrock-agentcore.eu-west-1.amazonaws.com"],
         )
         self.assertEqual(len(warnings), 1)
         self.assertIn("7UTnSjchy17rHV0u", warnings[0])
@@ -504,7 +504,7 @@ class RegistryAuthorizerIsProjectedOntoTheTargetShape(unittest.TestCase):
     def test_an_audience_that_does_not_name_the_registry_is_not_reported(self):
         warnings: list[str] = []
         transform_registry_configuration(
-            self._preview(allowedAudience=["https://bedrock-agentcore.us-west-2.amazonaws.com"]),
+            self._preview(allowedAudience=["https://bedrock-agentcore.eu-west-1.amazonaws.com"]),
             warnings=warnings,
         )
         self.assertEqual(warnings, [])

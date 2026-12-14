@@ -111,7 +111,7 @@
       "authorizerType": "CUSTOM_JWT",
       "authorizerConfiguration": {
         "customJwtAuthorizer": {
-          "discoveryUrl": "https://cognito-idp.us-west-2.amazonaws.com/PLACEHOLDER_USER_POOL_ID/.well-known/openid-configuration",
+          "discoveryUrl": "https://cognito-idp.eu-west-1.amazonaws.com/PLACEHOLDER_USER_POOL_ID/.well-known/openid-configuration",
           "allowedClients": ["PLACEHOLDER_CLIENT_ID"]
         }
       },

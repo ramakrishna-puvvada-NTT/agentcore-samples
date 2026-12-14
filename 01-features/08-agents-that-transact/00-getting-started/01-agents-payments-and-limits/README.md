@@ -41,7 +41,7 @@ Devnet) — the only thing that changes is the instrument ID from Tutorial 00.
 > **Testnet only.** Use Base Sepolia (network `ETHEREUM`) or Solana Devnet (network `SOLANA`) with
 > free USDC from [faucet.circle.com](https://faucet.circle.com/). Testnet USDC has no monetary value.
 
-> **Supported regions:** `us-east-1`, `us-west-2`, `eu-central-1`, `ap-southeast-2`.
+> **Supported regions:** `us-east-1`, `eu-west-1`, `eu-central-1`, `ap-southeast-2`.
 
 ## Architecture
 

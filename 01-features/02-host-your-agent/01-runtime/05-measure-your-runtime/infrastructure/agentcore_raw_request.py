@@ -31,9 +31,9 @@ regional control-plane endpoint on its own, same as every other AWS API call
 in this project already does.
 
 Usage:
-    python3 agentcore_raw_request.py create --region us-west-2 \
+    python3 agentcore_raw_request.py create --region eu-west-1 \
         --body-file /tmp/body.json
-    python3 agentcore_raw_request.py update --region us-west-2 \
+    python3 agentcore_raw_request.py update --region eu-west-1 \
         --agent-runtime-id ac_zip_x_lambda_bench_agent-abc123 \
         --body-file /tmp/body.json
 

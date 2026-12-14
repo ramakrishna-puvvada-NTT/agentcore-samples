@@ -30,7 +30,7 @@ AgentCore memory stores long-term knowledge for AI agents — user preferences, 
 
 - AWS CLI v2 configured with appropriate permissions
 - Python 3.10+
-- Access to Amazon Bedrock AgentCore in `us-east-1` and `us-west-2`
+- Access to Amazon Bedrock AgentCore in `us-east-1` and `eu-west-1`
 - Permissions for: CloudFormation, Kinesis, Lambda, IAM, SQS, DynamoDB, S3
 
 ## Quick Start
@@ -44,7 +44,7 @@ jupyter notebook 06-memory-cross-region-replication.py
 Or deploy the infrastructure directly without the notebook:
 
 ```bash
-bash scripts/deploy.sh us-east-1 us-west-2
+bash scripts/deploy.sh us-east-1 eu-west-1
 ```
 
 ## Project Structure
@@ -96,12 +96,12 @@ bash scripts/deploy.sh us-east-1 us-west-2
 ```bash
 # Failover: primary → secondary
 # Enable secondary FIRST to avoid any replication gap
-bash scripts/toggle-streaming.sh enable us-west-2
+bash scripts/toggle-streaming.sh enable eu-west-1
 bash scripts/toggle-streaming.sh disable us-east-1
 
 # Failback: secondary → primary
 bash scripts/toggle-streaming.sh enable us-east-1
-bash scripts/toggle-streaming.sh disable us-west-2
+bash scripts/toggle-streaming.sh disable eu-west-1
 ```
 
 The order matters — always enable the new path before disabling the old one. If both regions briefly have streaming on, the loop prevention handles it safely.

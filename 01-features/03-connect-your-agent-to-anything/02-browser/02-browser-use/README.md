@@ -21,7 +21,7 @@ from browser_use import Agent, Browser, BrowserProfile
 from browser_use.llm import ChatAnthropicBedrock
 from bedrock_agentcore.tools.browser_client import BrowserClient
 
-client = BrowserClient("us-west-2")
+client = BrowserClient("eu-west-1")
 client.start()
 ws_url, headers = client.generate_ws_headers()
 
@@ -46,7 +46,7 @@ Once the browser is connected, `Agent` handles the full LLM-driven automation lo
 ```python
 llm = ChatAnthropicBedrock(
     model="global.anthropic.claude-haiku-4-5-20251001-v1:0",
-    aws_region="us-west-2",
+    aws_region="eu-west-1",
 )
 
 agent = Agent(

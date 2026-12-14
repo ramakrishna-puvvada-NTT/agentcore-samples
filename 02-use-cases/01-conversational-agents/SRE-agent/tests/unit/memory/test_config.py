@@ -23,7 +23,7 @@ class TestMemoryConfig:
         config = MemoryConfig(
             enabled=False,
             memory_name="custom-memory",
-            region="us-west-2",
+            region="eu-west-1",
             preferences_retention_days=30,
             infrastructure_retention_days=15,
             investigation_retention_days=45,
@@ -34,7 +34,7 @@ class TestMemoryConfig:
 
         assert config.enabled is False
         assert config.memory_name == "custom-memory"
-        assert config.region == "us-west-2"
+        assert config.region == "eu-west-1"
         assert config.preferences_retention_days == 30
         assert config.infrastructure_retention_days == 15
         assert config.investigation_retention_days == 45

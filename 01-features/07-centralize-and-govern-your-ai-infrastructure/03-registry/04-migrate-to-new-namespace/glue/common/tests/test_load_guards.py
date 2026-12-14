@@ -257,7 +257,7 @@ class MappingDriftGuard(unittest.TestCase):
             ("source", "accountId", "999988887777"),
             ("source", "region", "eu-west-1"),
             ("target", "registryId", "reg-other"),
-            ("target", "region", "us-west-2"),
+            ("target", "region", "eu-west-1"),
             ("target", "roleArn", "arn:aws:iam::111122223333:role/Other"),
             ("target", "externalId", "changed"),
         ):

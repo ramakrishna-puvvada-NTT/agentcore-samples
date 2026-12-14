@@ -44,7 +44,7 @@ LADDER_ALARM = os.environ.get("LADDER_ALARM", "")
 # Anti-flap: ignore a state change if a deployment started within this window.
 COOLDOWN_SECONDS = int(os.environ.get("LADDER_COOLDOWN_SECONDS", "120"))
 
-REGION = os.environ.get("AWS_REGION", "us-west-2")
+REGION = os.environ.get("AWS_REGION", "eu-west-1")
 
 
 def decide_next_rung(current: str, alarm_state: str) -> str | None:

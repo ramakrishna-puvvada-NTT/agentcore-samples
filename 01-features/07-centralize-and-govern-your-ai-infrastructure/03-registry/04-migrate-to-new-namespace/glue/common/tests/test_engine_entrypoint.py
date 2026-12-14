@@ -191,7 +191,7 @@ class OverridesAreValidatedLikeTheFileIs(unittest.TestCase):
         self.path.write_text(
             json.dumps(
                 {
-                    "engine": {"account": "111122223333", "region": "us-west-2"},
+                    "engine": {"account": "111122223333", "region": "eu-west-1"},
                     "registries": [
                         {
                             "id": "map-a",
@@ -202,7 +202,7 @@ class OverridesAreValidatedLikeTheFileIs(unittest.TestCase):
                             },
                             "target": {
                                 "accountId": "111122223333",
-                                "region": "us-west-2",
+                                "region": "eu-west-1",
                                 "registryId": "tgt",
                             },
                         }
@@ -464,7 +464,7 @@ class ClearingAStrandedChangesetShell(unittest.TestCase):
         try:
             buffer = io.StringIO()
             with redirect_stdout(buffer):
-                code = engine.clear_pending_stack({"STACK_NAME": "AStack", "REGION": "us-west-2"})
+                code = engine.clear_pending_stack({"STACK_NAME": "AStack", "REGION": "eu-west-1"})
             return code, json.loads(buffer.getvalue().strip() or "{}"), calls
         finally:
             boto3.session.Session = original  # type: ignore[assignment]

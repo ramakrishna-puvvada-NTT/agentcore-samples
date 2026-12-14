@@ -4,7 +4,7 @@ set -euo pipefail
 # ============================================================================
 # Event-Driven Claims Agent — One-Command Deploy
 # Usage: ./deploy.sh [region]
-# Example: ./deploy.sh us-west-2
+# Example: ./deploy.sh eu-west-1
 #
 # Deploys:
 # - Cognito User Pool (interactive — creates if needed, or uses existing)
@@ -19,7 +19,7 @@ set -euo pipefail
 # ============================================================================
 
 SCRIPT_DIR="$(cd "$(dirname "$0")" && pwd)"
-REGION="${1:-us-west-2}"
+REGION="${1:-eu-west-1}"
 export AWS_REGION="$REGION"
 export AWS_DEFAULT_REGION="$REGION"
 export CDK_DEFAULT_REGION="$REGION"

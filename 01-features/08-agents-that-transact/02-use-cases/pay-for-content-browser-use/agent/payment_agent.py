@@ -39,7 +39,7 @@ from strands_tools.browser import AgentCoreBrowser
 
 app = BedrockAgentCoreApp()
 
-REGION = os.environ.get("AWS_REGION", "us-west-2")
+REGION = os.environ.get("AWS_REGION", "eu-west-1")
 MODEL_ID = os.environ.get("MODEL_ID", "us.anthropic.claude-sonnet-4-6")
 # Identifier reported in the AgentCore Payments observability dashboard's
 # "Agents using Payments" counter and on each payment span's

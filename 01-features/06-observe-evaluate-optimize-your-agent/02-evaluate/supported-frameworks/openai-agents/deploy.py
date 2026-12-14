@@ -70,7 +70,7 @@ parser = argparse.ArgumentParser(description="Deploy the OpenAI Agents HR Assist
 parser.add_argument("--region", default=None, help="AWS region (default: boto3 session region)")
 args = parser.parse_args()
 
-REGION = args.region or Session().region_name or "us-west-2"
+REGION = args.region or Session().region_name or "eu-west-1"
 print(f"Region: {REGION}")
 
 _sts = boto3.client("sts", region_name=REGION)

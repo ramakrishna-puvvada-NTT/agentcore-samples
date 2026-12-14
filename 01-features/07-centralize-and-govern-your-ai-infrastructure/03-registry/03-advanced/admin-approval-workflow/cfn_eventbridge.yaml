@@ -99,7 +99,7 @@ Resources:
           import boto3
           from datetime import datetime, timezone
 
-          REGION = os.environ.get("AWS_REGION", "us-west-2")
+          REGION = os.environ.get("AWS_REGION", "eu-west-1")
           print(f"Boto3 version: {boto3.__version__}")
 
           # boto3 clients for the two AgentCore Registry planes
@@ -378,13 +378,13 @@ Resources:
                 Action:
                   - agent-registry:CreateRegistry
                 Resource:
-                  - !Sub arn:aws:agent-registry:us-west-2:${AWS::AccountId}:*
+                  - !Sub arn:aws:agent-registry:eu-west-1:${AWS::AccountId}:*
               - Sid: AllowListingAllRegistries
                 Effect: Allow
                 Action:
                   - agent-registry:ListRegistries
                 Resource:
-                  - !Sub arn:aws:agent-registry:us-west-2:${AWS::AccountId}:*
+                  - !Sub arn:aws:agent-registry:eu-west-1:${AWS::AccountId}:*
               - Sid: AllowGetUpdateDeleteRegistry
                 Effect: Allow
                 Action:
@@ -392,37 +392,37 @@ Resources:
                   - agent-registry:UpdateRegistry
                   - agent-registry:DeleteRegistry
                 Resource:
-                  - !Sub arn:aws:agent-registry:us-west-2:${AWS::AccountId}:registry/*
+                  - !Sub arn:aws:agent-registry:eu-west-1:${AWS::AccountId}:registry/*
               - Sid: AllowCreatingRegistryRecords
                 Effect: Allow
                 Action:
                   - agent-registry:CreateRegistryRecord
                 Resource:
-                  - !Sub arn:aws:agent-registry:us-west-2:${AWS::AccountId}:registry/*
+                  - !Sub arn:aws:agent-registry:eu-west-1:${AWS::AccountId}:registry/*
               - Sid: AllowListingRecordsInRegistry
                 Effect: Allow
                 Action:
                   - agent-registry:ListRegistryRecords
                 Resource:
-                  - !Sub arn:aws:agent-registry:us-west-2:${AWS::AccountId}:registry/*
+                  - !Sub arn:aws:agent-registry:eu-west-1:${AWS::AccountId}:registry/*
               - Sid: AllowGettingRecordsInRegistry
                 Effect: Allow
                 Action:
                   - agent-registry:GetRegistryRecord
                 Resource:
-                  - !Sub arn:aws:agent-registry:us-west-2:${AWS::AccountId}:registry/*/record/*
+                  - !Sub arn:aws:agent-registry:eu-west-1:${AWS::AccountId}:registry/*/record/*
               - Sid: AllowApproveRejectDeprecateRecords
                 Effect: Allow
                 Action:
                   - agent-registry:UpdateRegistryRecord
                 Resource:
-                  - !Sub arn:aws:agent-registry:us-west-2:${AWS::AccountId}:registry/*/record/*
+                  - !Sub arn:aws:agent-registry:eu-west-1:${AWS::AccountId}:registry/*/record/*
               - Sid: SearchRegistryRecords
                 Effect: Allow
                 Action:
                   - agent-registry:SearchDiscoverableRegistryRecords
                 Resource:
-                  - !Sub arn:aws:agent-registry:us-west-2:${AWS::AccountId}:registry/*
+                  - !Sub arn:aws:agent-registry:eu-west-1:${AWS::AccountId}:registry/*
         - PolicyName: S3ScanReportsAccess
           PolicyDocument:
             Version: '2012-10-17'

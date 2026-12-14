@@ -49,7 +49,7 @@ def get_bearer_token(account_id=None):
     if not workload_name:
         raise ValueError("WORKLOAD_IDENTITY_NAME env var not set")
 
-    region = os.environ.get("AWS_REGION", "us-west-2")
+    region = os.environ.get("AWS_REGION", "eu-west-1")
     client = boto3.client("bedrock-agentcore", region_name=region)
 
     # Step 1: Get workload access token (identifies this Lambda as a trusted workload)
@@ -163,7 +163,7 @@ def _extract_mcp_url(event):
     arn_parts = runtime_arn.split(":")
     account_id = arn_parts[4] if len(arn_parts) > 4 else None
 
-    region = detail.get("awsRegion", "us-west-2")
+    region = detail.get("awsRegion", "eu-west-1")
     encoded_arn = runtime_arn.replace(":", "%3A").replace("/", "%2F")
     mcp_url = f"https://bedrock-agentcore.{region}.amazonaws.com/runtimes/{encoded_arn}/invocations?qualifier=DEFAULT"
     return mcp_url, account_id
@@ -242,7 +242,7 @@ def _find_record_by_mcp_url(client, registry_id, mcp_url):
 
 def _get_registry_client():
     """Create a boto3 client for the AWS Agent Registry control plane."""
-    region = os.environ.get("AWS_REGION", "us-west-2")
+    region = os.environ.get("AWS_REGION", "eu-west-1")
     return boto3.client("agent-registry-control", region_name=region)
 
 

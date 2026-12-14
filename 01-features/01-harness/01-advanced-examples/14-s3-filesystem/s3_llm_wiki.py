@@ -39,7 +39,7 @@ subnet(s) and security group(s) that can reach the access point's mount target).
 Usage:
     # Full demo: bootstrap schema, ingest two sources, query, lint
     python s3_llm_wiki.py \\
-        --access-point-arn arn:aws:s3files:us-west-2:111122223333:file-system/fs-abc/access-point/fsap-def \\
+        --access-point-arn arn:aws:s3files:eu-west-1:111122223333:file-system/fs-abc/access-point/fsap-def \\
         --subnet-ids subnet-0abc1234 --security-group-ids sg-0def5678
 
     # Run a single operation against an existing wiki harness/mount

@@ -29,11 +29,11 @@ What MCP 2026-07-28 means for the clients and servers you already run. Three run
 
 ## Prerequisites
 
-Python 3.12 or later, AWS credentials, and a Region where AgentCore Runtime V2 is available (for example `us-west-2`). From the folder above this one:
+Python 3.12 or later, AWS credentials, and a Region where AgentCore Runtime V2 is available (for example `eu-west-1`). From the folder above this one:
 
 ```bash
 pip install -r requirements.txt
-export AWS_REGION=us-west-2
+export AWS_REGION=eu-west-1
 ```
 
 ## Usage

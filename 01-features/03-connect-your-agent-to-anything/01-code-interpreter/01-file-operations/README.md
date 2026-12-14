@@ -32,7 +32,7 @@ The sandbox enables agents to safely process queries by creating an isolated env
 ```python
 from bedrock_agentcore.tools.code_interpreter_client import CodeInterpreter
 
-code_client = CodeInterpreter("us-west-2")
+code_client = CodeInterpreter("eu-west-1")
 code_client.start()          # Allocates a sandbox session
 # ... do work ...
 code_client.stop()           # Releases the session
@@ -41,7 +41,7 @@ code_client.stop()           # Releases the session
 Use a `try/finally` block to guarantee cleanup:
 
 ```python
-code_client = CodeInterpreter("us-west-2")
+code_client = CodeInterpreter("eu-west-1")
 code_client.start()
 try:
     # work here

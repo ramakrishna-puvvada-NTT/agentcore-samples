@@ -50,7 +50,7 @@ if [ -f "${USE_CASE_ROOT}/.env" ]; then
     set +a
 fi
 
-REGION="${AWS_REGION:-us-west-2}"
+REGION="${AWS_REGION:-eu-west-1}"
 
 if [ -z "${MANAGER_ARN:-}" ] || [ -z "${PAYMENT_CONNECTOR_ID:-}" ]; then
     echo "⚠️  MANAGER_ARN / PAYMENT_CONNECTOR_ID are not set in .env." >&2

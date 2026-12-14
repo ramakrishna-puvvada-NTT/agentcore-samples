@@ -72,7 +72,7 @@ def main():
     if len(sys.argv) != 4:
         print("Usage: python test_mcp_server.py <agent_arn> <bearer_token> <region>")
         print("\nExample:")
-        print("  python test_mcp_server.py arn:aws:bedrock-agentcore:... eyJraWQiOiJ... us-west-2")
+        print("  python test_mcp_server.py arn:aws:bedrock-agentcore:... eyJraWQiOiJ... eu-west-1")
         sys.exit(1)
 
     agent_arn = sys.argv[1]

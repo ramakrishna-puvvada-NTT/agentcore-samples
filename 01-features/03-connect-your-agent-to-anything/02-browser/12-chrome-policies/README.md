@@ -139,13 +139,13 @@ pip install -r ../requirements.txt
 playwright install chromium
 
 # Full demo (Part 1 + Part 2)
-python chrome_policies.py --region us-west-2
+python chrome_policies.py --region eu-west-1
 
 # Part 1 only (skip root CA)
-python chrome_policies.py --region us-west-2 --skip-root-ca
+python chrome_policies.py --region eu-west-1 --skip-root-ca
 
 # Keep resources after demo for console inspection
-python chrome_policies.py --region us-west-2 --skip-cleanup
+python chrome_policies.py --region eu-west-1 --skip-cleanup
 ```
 
 ## Troubleshooting
@@ -166,7 +166,7 @@ python chrome_policies.py --region us-west-2 --skip-cleanup
 
 ```bash
 # Automatic (default):
-python chrome_policies.py --region us-west-2
+python chrome_policies.py --region eu-west-1
 
 # Manual if --skip-cleanup was used:
 aws bedrock-agentcore-control delete-browser --browser-id <id>

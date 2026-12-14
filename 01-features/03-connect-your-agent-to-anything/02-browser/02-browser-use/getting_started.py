@@ -69,7 +69,7 @@ async def run_browser_task(browser_session: Browser, llm: ChatAnthropicBedrock, 
 
 async def main_async(task: str, region: str) -> None:
     boto_session = Session()
-    region = region or boto_session.region_name or "us-west-2"
+    region = region or boto_session.region_name or "eu-west-1"
 
     console.print("=" * 60)
     console.print("AgentCore Browser Tool — Browser-Use Getting Started")
@@ -133,7 +133,7 @@ def parse_args():
     )
     parser.add_argument(
         "--region",
-        default=Session().region_name or "us-west-2",
+        default=Session().region_name or "eu-west-1",
         help="AWS region",
     )
     return parser.parse_args()

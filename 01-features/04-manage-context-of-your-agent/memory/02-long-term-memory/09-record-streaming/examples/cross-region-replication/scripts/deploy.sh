@@ -4,7 +4,7 @@ set -euo pipefail
 SCRIPT_DIR="$(cd "$(dirname "$0")" && pwd)"
 
 PRIMARY_REGION="${1:-us-east-1}"
-SECONDARY_REGION="${2:-us-west-2}"
+SECONDARY_REGION="${2:-eu-west-1}"
 ACCOUNT_ID="${3:-$(aws sts get-caller-identity --query Account --output text)}"
 STACK_PREFIX="agentcore-replication"
 STREAM_NAME="agentcore-memory-stream"

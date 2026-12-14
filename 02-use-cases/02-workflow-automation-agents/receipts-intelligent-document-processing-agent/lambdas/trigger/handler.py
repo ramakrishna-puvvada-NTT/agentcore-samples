@@ -23,7 +23,7 @@ import uuid
 import boto3
 
 RUNTIME_ARN = os.environ.get("AGENTCORE_RUNTIME_ARN", "")
-REGION = os.environ.get("AWS_REGION", "us-west-2")
+REGION = os.environ.get("AWS_REGION", "eu-west-1")
 DEFAULT_USER_ID = os.environ.get("DEFAULT_USER_ID", "user-001")
 
 _agentcore = boto3.client("bedrock-agentcore", region_name=REGION)

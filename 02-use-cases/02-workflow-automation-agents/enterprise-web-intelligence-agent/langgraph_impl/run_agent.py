@@ -265,7 +265,7 @@ async def main():
     if not config.validate():
         console.print("[red]❌ Configuration validation failed[/red]")
         console.print("Please set the following environment variables:")
-        console.print("  - AWS_REGION (or use default us-west-2)")
+        console.print("  - AWS_REGION (or use default eu-west-1)")
         console.print("  - RECORDING_ROLE_ARN (or set AWS_ACCOUNT_ID for default)")
         console.print("  - S3_RECORDING_BUCKET (optional)")
         console.print("  - S3_RECORDING_PREFIX (optional)")

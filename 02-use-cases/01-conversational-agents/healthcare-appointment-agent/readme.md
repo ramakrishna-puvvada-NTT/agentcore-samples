@@ -28,7 +28,7 @@ An AI agent for immunization related healthcare appointments built with **Amazon
 - **Multi-Framework Support**: Works with both Strands and LangGraph agents
 
 ## Prerequisites
-**Note: These steps are designed to work in us-east-1 and us-west-2 regions.**
+**Note: These steps are designed to work in us-east-1 and eu-west-1 regions.**
 
 ### Required IAM Policies
 Please ensure the required IAM permissions. Ignore if running this sample from Admin role.
@@ -119,7 +119,7 @@ aws cloudformation create-stack \
   --stack-name healthcare-cfn-stack \
   --template-body file://cloudformation/healthcare-cfn.yaml \
   --capabilities CAPABILITY_NAMED_IAM \
-  --region <us-east-1 or us-west-2> \
+  --region <us-east-1 or eu-west-1> \
   --parameters ParameterKey=LambdaS3Bucket,ParameterValue="<bucket name here>" \
                ParameterKey=LambdaS3Key,ParameterValue="lambda_code/fhir-openapi-searchpatient.zip"
 ```
@@ -146,7 +146,7 @@ Initialize the environment by running below command. This will create an **.env*
 python init_env.py \
 --cfn_name healthcare-cfn-stack \
 --openapi_spec_file ./fhir-openapi-spec.yaml \
---region <us-east-1 or us-west-2>
+--region <us-east-1 or eu-west-1>
 ```
 
 if you need to use a named credential profile then same can be achieved with below.
@@ -154,7 +154,7 @@ if you need to use a named credential profile then same can be achieved with bel
 ```
 python init_env.py \
 --cfn_name healthcare-cfn-stack \
---region <us-east-1 or us-west-2> \
+--region <us-east-1 or eu-west-1> \
 --openapi_spec_file ./fhir-openapi-spec.yaml \
 --profile <profile-name here>>
 ```
@@ -170,7 +170,7 @@ aws lambda invoke \
 response.json \
 --payload '{ "RequestType": "Create" }' \
 --cli-binary-format raw-in-base64-out \
---region <us-east-1 or us-west-2>
+--region <us-east-1 or eu-west-1>
 ```
 
 ### Create some test data in AWS Healthlake
@@ -251,7 +251,7 @@ aws lambda invoke \
 response.json \
 --payload '{ "RequestType": "Delete" }' \
 --cli-binary-format raw-in-base64-out \
---region <us-east-1 or us-west-2>
+--region <us-east-1 or eu-west-1>
 ```
 
 Delete the gateway and gateway target. If you created multiple gateways then repeat this step for all gateways.
@@ -265,5 +265,5 @@ Delete the cloudformation stack.
 ```
 aws cloudformation delete-stack \
   --stack-name healthcare-cfn-stack \
-  --region <us-east-1 or us-west-2>
+  --region <us-east-1 or eu-west-1>
 ```

@@ -18,7 +18,7 @@ So this creates:
 * a target registry with **no** auto-approval rules, so reproducing APPROVED requires both
   ``SubmitRegistryRecordForApproval`` and ``UpdateRegistryRecordStatus``.
 
-Usage: python3 tools/seed_live_parity_fixture.py [--preview-region us-east-1] [--target-region us-west-2]
+Usage: python3 tools/seed_live_parity_fixture.py [--preview-region us-east-1] [--target-region eu-west-1]
 """
 
 from __future__ import annotations
@@ -127,7 +127,7 @@ def wait_for_record(client, registry_id: str, record_id: str, *, attempts: int =
 def main() -> int:
     parser = argparse.ArgumentParser()
     parser.add_argument("--preview-region", default="us-east-1")
-    parser.add_argument("--target-region", default="us-west-2")
+    parser.add_argument("--target-region", default="eu-west-1")
     parser.add_argument(
         "--preview-registry-id",
         help="reuse an already-seeded Preview fixture instead of creating another one",

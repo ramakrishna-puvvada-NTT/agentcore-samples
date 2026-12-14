@@ -2,8 +2,8 @@
 """Invoke the Claims Agent runtime with SigV4 auth and display clean streamed output.
 
 Usage:
-    python3 scripts/test_invoke.py --region us-west-2
-    python3 scripts/test_invoke.py --region us-west-2 --prompt 'Your claim text here'
+    python3 scripts/test_invoke.py --region eu-west-1
+    python3 scripts/test_invoke.py --region eu-west-1 --prompt 'Your claim text here'
 """
 
 import argparse
@@ -97,7 +97,7 @@ def invoke_and_stream(runtime_arn: str, region: str, prompt: str):
 
 def main():
     parser = argparse.ArgumentParser(description="Invoke Claims Agent with SigV4")
-    parser.add_argument("--region", default="us-west-2")
+    parser.add_argument("--region", default="eu-west-1")
     parser.add_argument(
         "--prompt",
         default="I need to file a claim. My policy is POL-12345. Fender bender yesterday, $2000 damage.",

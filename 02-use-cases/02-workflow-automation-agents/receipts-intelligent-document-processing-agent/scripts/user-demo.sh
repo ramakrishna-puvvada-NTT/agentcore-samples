@@ -21,7 +21,7 @@ set -uo pipefail   # NOT -e: we assert per-scene and tally failures explicitly.
 # Prereqs: stack AgentCore-ReceiptsAgent-dev deployed; AWS creds; python3 + boto3.
 # ============================================================================
 
-REGION="${1:-us-west-2}"
+REGION="${1:-eu-west-1}"
 export AWS_REGION="$REGION"
 STACK="AgentCore-ReceiptsAgent-dev"
 HERE="$(cd "$(dirname "$0")/.." && pwd)"

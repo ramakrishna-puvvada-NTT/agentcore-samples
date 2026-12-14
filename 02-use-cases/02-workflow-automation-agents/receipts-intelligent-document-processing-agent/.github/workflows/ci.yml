@@ -50,7 +50,7 @@ jobs:
       run:
         working-directory: sample
     env:
-      AWS_REGION: us-west-2
+      AWS_REGION: eu-west-1
     steps:
       - uses: actions/checkout@v4
       - uses: actions/setup-python@v5
@@ -63,7 +63,7 @@ jobs:
       - uses: aws-actions/configure-aws-credentials@v4
         with:
           role-to-assume: ${{ secrets.AWS_DEPLOY_ROLE_ARN }}
-          aws-region: us-west-2
+          aws-region: eu-west-1
       - run: pip install pytest boto3 uv
       - run: npm install -g @aws/agentcore@0.30.0
       # Docker is preinstalled on ubuntu runners; the deploy auto-selects it.

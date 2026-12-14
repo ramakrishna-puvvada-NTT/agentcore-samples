@@ -28,7 +28,7 @@ s3 = boto3.client("s3")
 
 # Environment variables (set by CDK)
 RUNTIME_ARN = os.environ.get("AGENTCORE_RUNTIME_ARN", "")
-REGION = os.environ.get("AWS_REGION", "us-west-2")
+REGION = os.environ.get("AWS_REGION", "eu-west-1")
 
 
 def invoke_runtime_async(payload_dict):

@@ -135,7 +135,7 @@ logging.basicConfig(level=logging.INFO, format="%(asctime)s - %(levelname)s - %(
 logger = logging.getLogger("llamaindex-multi-agent")
 
 # ---- Configuration --------------------------------------------------------------
-REGION = os.getenv("AWS_REGION", "us-west-2")
+REGION = os.getenv("AWS_REGION", "eu-west-1")
 
 # Claude Sonnet 4.6 on Amazon Bedrock. `global.` selects the cross-region inference
 # endpoint; swap the prefix to pin to one region.

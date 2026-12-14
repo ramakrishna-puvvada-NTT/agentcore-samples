@@ -4,7 +4,7 @@
 # Prod only: every AgentCore call goes to the public regional endpoint.
 #
 # Override any value via environment variables, e.g.:
-#   AWS_REGION=us-west-2 ECR_REPOSITORY=my-agent ./build-and-push.sh
+#   AWS_REGION=eu-west-1 ECR_REPOSITORY=my-agent ./build-and-push.sh
 set -euo pipefail
 
 # ---- Configuration (override via environment) ----
@@ -74,7 +74,7 @@ agentcore_python() {
   fi
 }
 
-# Full ECR registry host, e.g. 123456789012.dkr.ecr.us-west-2.amazonaws.com
+# Full ECR registry host, e.g. 123456789012.dkr.ecr.eu-west-1.amazonaws.com
 ecr_registry() {
   echo "$(account_id).dkr.ecr.${AWS_REGION}.amazonaws.com"
 }

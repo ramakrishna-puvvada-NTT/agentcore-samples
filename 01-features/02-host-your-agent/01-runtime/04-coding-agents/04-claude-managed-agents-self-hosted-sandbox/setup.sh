@@ -12,7 +12,7 @@
 set -euo pipefail
 cd "$(dirname "$0")"
 
-REGION="${1:-us-west-2}"
+REGION="${1:-eu-west-1}"
 ACCOUNT_ID="$(aws sts get-caller-identity --query Account --output text)"
 AGENT_NAME="cma_self_hosted_$(date +%s | tail -c 6)"
 ECR_REPO="cma-self-hosted-sandbox"

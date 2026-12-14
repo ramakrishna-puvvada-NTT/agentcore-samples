@@ -27,7 +27,7 @@ Usage:
     session, region, account_id = get_aws_session(profile_name='myprofile')
 
     # Specify region
-    session, region, account_id = get_aws_session(region_name='us-west-2')
+    session, region, account_id = get_aws_session(region_name='eu-west-1')
 """
 
 import boto3

@@ -49,7 +49,7 @@ ADAPTER = {
 }
 
 SOURCE = {"accountId": "111122223333", "region": "us-east-1", "registryId": "src-1"}
-TARGET = {"accountId": "111122223333", "region": "us-west-2", "registryId": "tgt-1"}
+TARGET = {"accountId": "111122223333", "region": "eu-west-1", "registryId": "tgt-1"}
 
 
 class ParameterNotFound(Exception):
@@ -245,7 +245,7 @@ REGISTRIES_DOCUMENT = """\
 # One mapping per line.
 #   <mappingId> = source=<accountId>/<region>/<registryId>, target=...
 
-map-a = source=111122223333/us-east-1/src-1, target=111122223333/us-west-2/tgt-1
+map-a = source=111122223333/us-east-1/src-1, target=111122223333/eu-west-1/tgt-1
 map-b = source=111122223333/eu-west-1/src-2, target=444455556666/eu-west-1/tgt-2, target.roleArn=arn:aws:iam::444455556666:role/Writer, target.externalId=ext-42
 """
 
@@ -275,7 +275,7 @@ class KeyValueDocumentLayout(unittest.TestCase):
             {
                 "id": "map-a",
                 "source": {"accountId": "111122223333", "region": "us-east-1", "registryId": "src-1"},
-                "target": {"accountId": "111122223333", "region": "us-west-2", "registryId": "tgt-1"},
+                "target": {"accountId": "111122223333", "region": "eu-west-1", "registryId": "tgt-1"},
             },
         )
 
@@ -678,7 +678,7 @@ class FileBackedConfiguration(unittest.TestCase):
         user already maintains for the stack.
         """
         document = {
-            "engine": {"account": "111122223333", "region": "us-west-2"},
+            "engine": {"account": "111122223333", "region": "eu-west-1"},
             "runtime": {
                 "load": {"loadMode": "FULL", "dryRun": True, "recordsPerObject": 100},
                 "transform": {"namePrefix": "from-file"},
@@ -700,7 +700,7 @@ class FileBackedConfiguration(unittest.TestCase):
         nothing reported -- so this pins the translation.
         """
         document = {
-            "engine": {"account": "111122223333", "region": "us-west-2"},
+            "engine": {"account": "111122223333", "region": "eu-west-1"},
             "runtime": {"load": {"mode": "INCREMENTAL", "changedAfter": "2026-08-01T00:00:00Z"}},
             "registries": [{"id": "map-a", "source": SOURCE, "target": TARGET}],
         }

@@ -38,7 +38,7 @@ import zipfile
 import boto3
 
 # ── Edit these values ──────────────────────────────────────────────────────────
-AWS_REGION = os.environ.get("AWS_DEFAULT_REGION", "us-west-2")
+AWS_REGION = os.environ.get("AWS_DEFAULT_REGION", "eu-west-1")
 LAMBDA_NAME = "registry-push-sync-lambda"
 
 REGISTRY_NAME = os.environ.get("REGISTRY_NAME", "<your-registry-name>")

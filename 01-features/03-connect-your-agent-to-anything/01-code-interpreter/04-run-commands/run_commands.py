@@ -47,7 +47,7 @@ from bedrock_agentcore._utils import endpoints
 # ── Configuration ──────────────────────────────────────────────────────────────
 
 boto_session = Session()
-REGION = boto_session.region_name or "us-west-2"
+REGION = boto_session.region_name or "eu-west-1"
 ACCOUNT_ID = boto3.client("sts", region_name=REGION).get_caller_identity()["Account"]
 SAMPLES_DIR = os.path.join(os.path.dirname(__file__), "samples")
 LOCAL_FILE = os.path.join(SAMPLES_DIR, "stats.py")

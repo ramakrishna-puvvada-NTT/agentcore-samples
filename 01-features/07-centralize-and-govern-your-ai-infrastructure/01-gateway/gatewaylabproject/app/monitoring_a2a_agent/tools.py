@@ -11,7 +11,7 @@ from typing import Optional
 import boto3
 from strands import tool
 
-_REGION = os.getenv("AWS_REGION", "us-west-2")
+_REGION = os.getenv("AWS_REGION", "eu-west-1")
 _logs = boto3.client("logs", region_name=_REGION)
 _cw = boto3.client("cloudwatch", region_name=_REGION)
 

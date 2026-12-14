@@ -26,7 +26,7 @@ platformVersion="V2"
 
 **It must be set explicitly** — omitting it does not give you New Runtime, and the create response does not tell you which platform version you got. `deploy.py` calls `get_agent_runtime` afterwards to confirm.
 
-The trade-off: **create and update take minutes rather than seconds**, because the snapshot is prepared during the call. Measured on this sample in `us-west-2`, `create_agent_runtime` reached `READY` in roughly 2–3.5 minutes and the endpoint in another 1–3. Raise any client or CI timeout accordingly.
+The trade-off: **create and update take minutes rather than seconds**, because the snapshot is prepared during the call. Measured on this sample in `eu-west-1`, `create_agent_runtime` reached `READY` in roughly 2–3.5 minutes and the endpoint in another 1–3. Raise any client or CI timeout accordingly.
 
 > For the full walkthrough of `platformVersion` — accepted values, which operations carry it, the error behaviour, the complete parameter reference, and the rules for writing snapshot-safe agent code — see [`../01-strands-bedrock/README.md`](../01-strands-bedrock/README.md). This README covers what is specific to LangGraph.
 

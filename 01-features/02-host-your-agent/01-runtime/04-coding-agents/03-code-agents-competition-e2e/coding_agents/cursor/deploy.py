@@ -42,7 +42,7 @@ if not infra:
     print("Error: infra.config not found. Run ../infra/setup.sh first.")
     sys.exit(1)
 
-REGION = os.environ.get("AWS_REGION", infra.get("INFRA_REGION", "us-west-2"))
+REGION = os.environ.get("AWS_REGION", infra.get("INFRA_REGION", "eu-west-1"))
 ACCOUNT_ID = infra["INFRA_ACCOUNT_ID"]
 SUBNET_1 = infra["INFRA_SUBNET_1"]
 SUBNET_2 = infra["INFRA_SUBNET_2"]

@@ -62,7 +62,7 @@ echo "NLB DNS:      $NLB_DNS"
 Provide an ACM public certificate ARN for a domain you own. This can be any domain — it does not need to match the backend's domain.
 
 ```bash
-export CERT_ARN="arn:aws:acm:us-west-2:123456789012:certificate/your-cert-id"
+export CERT_ARN="arn:aws:acm:eu-west-1:123456789012:certificate/your-cert-id"
 export DOMAIN="api.external.yourcompany.com"
 ```
 

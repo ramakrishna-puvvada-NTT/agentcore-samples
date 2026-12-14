@@ -54,7 +54,7 @@ uv pip install boto3 awscli --force-reinstall --no-cache-dir
 Run the setup script to deploy the CloudFormation stack (VPC, subnets, NAT gateway, Security Group, EFS), build the arm64 Docker image, and push it to ECR.
 
 ```bash
-./setup.sh us-west-2
+./setup.sh eu-west-1
 ```
 
 All outputs are saved to `envvars.config` and used automatically by the next steps.

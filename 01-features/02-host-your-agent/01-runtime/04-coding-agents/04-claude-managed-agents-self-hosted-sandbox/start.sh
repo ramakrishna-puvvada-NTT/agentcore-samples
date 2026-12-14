@@ -16,7 +16,7 @@
 #   ANTHROPIC_ENVIRONMENT_ID    self-hosted environment id (env_...)
 #   ANTHROPIC_ENVIRONMENT_KEY   environment key (sk-ant-oat...)
 #   AGENTCORE_RUNTIME_ARN       runtime ARN from deploy.py
-#   AGENTCORE_REGION            optional, default us-west-2
+#   AGENTCORE_REGION            optional, default eu-west-1
 set -euo pipefail
 cd "$(dirname "$0")"
 
@@ -24,7 +24,7 @@ cd "$(dirname "$0")"
 : "${ANTHROPIC_ENVIRONMENT_KEY:?set ANTHROPIC_ENVIRONMENT_KEY (sk-ant-oat...)}"
 : "${AGENTCORE_RUNTIME_ARN:?set AGENTCORE_RUNTIME_ARN (run deploy.py first)}"
 export ANTHROPIC_BASE_URL="${ANTHROPIC_BASE_URL:-https://api.anthropic.com}"
-export AGENTCORE_REGION="${AGENTCORE_REGION:-us-west-2}"
+export AGENTCORE_REGION="${AGENTCORE_REGION:-eu-west-1}"
 
 command -v ant >/dev/null || {
   echo "ant not found on PATH. Install the pinned build (see README.md)." >&2

@@ -106,7 +106,7 @@ _cfg = json.loads(_config_path.read_text())
 AGENT_ID = _cfg["agent_id"]
 AGENT_ARN = _cfg["agent_arn"]
 CW_LOG_GROUP = _cfg["cw_log_group"]
-REGION = args.region or _cfg.get("region") or Session().region_name or "us-west-2"
+REGION = args.region or _cfg.get("region") or Session().region_name or "eu-west-1"
 
 ACCOUNT_ID = boto3.client("sts", region_name=REGION).get_caller_identity()["Account"]
 

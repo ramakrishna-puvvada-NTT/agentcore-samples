@@ -88,7 +88,7 @@ This creates 9 issues in your repo — one for each intentional bug. You can vie
 cd gateway_mcp
 
 # (Optional) Override region — defaults to your AWS CLI configured region
-export AWS_REGION="us-west-2"
+export AWS_REGION="eu-west-1"
 
 # Deploy everything
 ./deploy-all.sh

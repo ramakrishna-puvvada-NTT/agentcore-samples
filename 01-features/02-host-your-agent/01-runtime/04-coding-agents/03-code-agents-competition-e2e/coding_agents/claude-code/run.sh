@@ -32,7 +32,7 @@ if [ -z "${AWS_REGION:-}" ] && [ -r /proc/1/environ ]; then
   export AWS_REGION
 fi
 
-export AWS_DEFAULT_REGION="${AWS_DEFAULT_REGION:-${AWS_REGION:-us-west-2}}"
+export AWS_DEFAULT_REGION="${AWS_DEFAULT_REGION:-${AWS_REGION:-eu-west-1}}"
 export AWS_REGION="${AWS_REGION:-$AWS_DEFAULT_REGION}"
 export CLAUDE_CODE_USE_BEDROCK=1
 export HOME="/home/agent"

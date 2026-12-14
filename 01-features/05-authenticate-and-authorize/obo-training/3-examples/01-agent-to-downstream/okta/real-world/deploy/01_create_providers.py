@@ -143,7 +143,7 @@ def ensure_okta_actor_provider(
 
 def main() -> None:
     load_dotenv(Path(__file__).resolve().parent.parent / ".env")
-    region = os.environ.get("AWS_REGION", "us-west-2")
+    region = os.environ.get("AWS_REGION", "eu-west-1")
 
     domain = must_env("OKTA_DOMAIN")
     auth_server_id = must_env("OKTA_AUTH_SERVER_ID")

@@ -183,7 +183,7 @@ def parse_args(argv: list[str] | None = None) -> argparse.Namespace:
     parser.add_argument("--preset", choices=SUPPORTED_PRESETS, default="quick")
     parser.add_argument("--scenario", default="all")
     parser.add_argument("--sessions", type=int)
-    parser.add_argument("--region", default=os.environ.get("AWS_REGION", "us-west-2"))
+    parser.add_argument("--region", default=os.environ.get("AWS_REGION", "eu-west-1"))
     parser.add_argument("--profile")
     parser.add_argument("--concurrency", type=int, default=4)
     parser.add_argument("--output", type=Path)
@@ -204,7 +204,7 @@ def run_generation(
     preset: str,
     scenario: str = "all",
     sessions: int | None = None,
-    region: str = "us-west-2",
+    region: str = "eu-west-1",
     profile: str | None = None,
     concurrency: int = 4,
     output: Path | None = None,

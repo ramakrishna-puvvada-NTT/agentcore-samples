@@ -90,7 +90,7 @@ def test_guardrail_owner_postcondition_precedes_pointer_publication():
     for provider_arn in (
         expected_arn,
         "arn:" + "aws:bedrock:us-east-1:foreign-account:guardrail/fixture",
-        "arn:" + "aws:bedrock:us-west-2:target-account:guardrail/fixture",
+        "arn:" + "aws:bedrock:eu-west-1:target-account:guardrail/fixture",
         "arn:" + "aws:bedrock:us-east-1:target-account:guardrail/other",
     ):
         expected = provider_arn == expected_arn

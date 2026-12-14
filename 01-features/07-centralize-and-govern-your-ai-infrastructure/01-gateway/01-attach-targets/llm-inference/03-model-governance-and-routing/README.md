@@ -234,7 +234,7 @@ Short-term Bedrock API keys expire within 12 hours, so a static value is fine fo
 from aws_bedrock_token_generator import provide_token
 import requests
 
-url = "https://bedrock-runtime.us-west-2.amazonaws.com/model/us.anthropic.claude-sonnet-4-6/converse"
+url = "https://bedrock-runtime.eu-west-1.amazonaws.com/model/us.anthropic.claude-sonnet-4-6/converse"
 payload = {"messages": [{"role": "user", "content": [{"text": "Hello"}]}]}
 
 # Call provide_token() before each request; it handles caching and refresh.

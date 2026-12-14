@@ -41,7 +41,7 @@ def cfg(key, default=None):
 
 # ── Configuration ────────────────────────────────────────────────────────────
 
-REGION = cfg("AGENTCORE_REGION", "us-west-2")
+REGION = cfg("AGENTCORE_REGION", "eu-west-1")
 
 
 def load_config() -> dict:

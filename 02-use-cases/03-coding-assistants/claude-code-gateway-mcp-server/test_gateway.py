@@ -222,7 +222,7 @@ class GatewayTests(unittest.TestCase):
             self.session.client("bedrock-agentcore-control").create_gateway_target(**params)
             self.stub.assert_no_pending_responses()
             with self.assertRaises(ValueError):
-                gateway.target_config("dynatrace", "us-west-2", ACCOUNT)
+                gateway.target_config("dynatrace", "eu-west-1", ACCOUNT)
             with self.assertRaises(ValueError):
                 gateway.target_config("dynatrace", REGION, "222233334444")
             for invalid in ("https://other.invalid", "foo.bar", "a/b", "foo@other"):

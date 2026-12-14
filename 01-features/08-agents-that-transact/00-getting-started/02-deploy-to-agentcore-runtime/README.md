@@ -27,7 +27,7 @@ The deployed agent runs under its own execution role. Its `AgentCorePaymentsPlug
 
 > **Testnet only.** The agent pays x402 endpoints on Base Sepolia (network `ETHEREUM`) with free testnet USDC from [faucet.circle.com](https://faucet.circle.com/). Testnet USDC has no monetary value.
 
-> **Supported regions:** `us-east-1`, `us-west-2`, `eu-central-1`, `ap-southeast-2`. Set `AWS_REGION` in the shared `.env` to one of these.
+> **Supported regions:** `us-east-1`, `eu-west-1`, `eu-central-1`, `ap-southeast-2`. Set `AWS_REGION` in the shared `.env` to one of these.
 
 ## Architecture
 

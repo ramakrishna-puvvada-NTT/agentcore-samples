@@ -13,7 +13,7 @@ from pathlib import Path
 import pytest
 
 SAMPLE_DIR = Path(__file__).resolve().parent.parent
-MANAGER_ARN = "arn:aws:bedrock-agentcore:us-west-2:test-account:payment-manager/backend"
+MANAGER_ARN = "arn:aws:bedrock-agentcore:eu-west-1:test-account:payment-manager/backend"
 
 BACKEND_CONTEXT = {
     "user_id": "backend-user",

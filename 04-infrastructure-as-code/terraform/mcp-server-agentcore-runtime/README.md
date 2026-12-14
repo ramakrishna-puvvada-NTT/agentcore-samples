@@ -207,12 +207,12 @@ terraform output
 Example output:
 ```
 agent_runtime_id = "AGENT1234567890"
-agent_runtime_arn = "arn:aws:bedrock-agentcore:us-west-2:123456789012:agent-runtime/AGENT1234567890"
-cognito_user_pool_id = "us-west-2_AbCdEfGhI"
+agent_runtime_arn = "arn:aws:bedrock-agentcore:eu-west-1:123456789012:agent-runtime/AGENT1234567890"
+cognito_user_pool_id = "eu-west-1_AbCdEfGhI"
 cognito_user_pool_client_id = "1234567890abcdefghijklmno"
-cognito_discovery_url = "https://cognito-idp.us-west-2.amazonaws.com/us-west-2_AbCdEfGhI/.well-known/openid-configuration"
+cognito_discovery_url = "https://cognito-idp.eu-west-1.amazonaws.com/eu-west-1_AbCdEfGhI/.well-known/openid-configuration"
 test_username = "testuser"
-get_token_command = "python get_token.py 1234567890abcdefghijklmno testuser MyPassword123! us-west-2"
+get_token_command = "python get_token.py 1234567890abcdefghijklmno testuser MyPassword123! eu-west-1"
 ```
 
 ## Authentication Model

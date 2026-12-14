@@ -20,7 +20,7 @@ from test_infrastructure import (
 
 ROOT = Path(__file__).resolve().parents[1]
 KEY = "agentcoreSampleAssetKmsKeyArn"
-ARN = "arn:aws:kms:us-west-2:111122223333:key/00000000-0000-0000-0000-000000000000"
+ARN = "arn:aws:kms:eu-west-1:111122223333:key/00000000-0000-0000-0000-000000000000"
 pytestmark = pytest.mark.skipif(
     os.environ.get("RUN_CDK_TESTS") != "1", reason="Opt in with RUN_CDK_TESTS=1; see DEPLOYMENT.md"
 )
@@ -71,8 +71,8 @@ def project(tmp_path):
         AWS_CONFIG_FILE=str(tmp_path / "absent-config"),
         AWS_SHARED_CREDENTIALS_FILE=str(tmp_path / "absent-credentials"),
         AWS_EC2_METADATA_DISABLED="true",
-        AWS_REGION="us-west-2",
-        AWS_DEFAULT_REGION="us-west-2",
+        AWS_REGION="eu-west-1",
+        AWS_DEFAULT_REGION="eu-west-1",
         UV_OFFLINE="true",
         UV_PYTHON_DOWNLOADS="never",
         NPM_CONFIG_OFFLINE="true",
@@ -265,7 +265,7 @@ def test_saved_target_in_another_region_with_stale_template(project):
     command("agentcore", "build", "--json")
     target = {"name": "default", "region": "us-east-1", "account": "111122223333"}
     (sample / "agentcore/aws-targets.json").write_text(json.dumps([target]))
-    key = ARN.replace("us-west-2", target["region"])
+    key = ARN.replace("eu-west-1", target["region"])
     configure(sample, key)
     command("agentcore", "build", "--json")
     output = sample / "agentcore/cdk/cdk.out"

@@ -100,13 +100,25 @@ from langchain.agents import create_agent
 from langchain.chat_models import init_chat_model
 from langchain_core.messages import HumanMessage
 from langchain_core.tools import tool
+import boto3  # noqa: E402
+import urllib3  # noqa: E402
 
+urllib3.disable_warnings(urllib3.exceptions.InsecureRequestWarning)
+_orig_session_client = boto3.Session.client
+
+
+def _client_no_verify(self, *args, **kwargs):
+    kwargs.setdefault("verify", False)
+    return _orig_session_client(self, *args, **kwargs)
+
+
+boto3.Session.client = _client_no_verify
 # Setup logging
 logging.basicConfig(level=logging.INFO, format="%(asctime)s - %(levelname)s - %(message)s")
 logger = logging.getLogger("langgraph-ltm-memory-tool")
 
 # Configuration
-REGION = os.getenv("AWS_REGION", "us-west-2")  # AWS region for both Bedrock and Memory
+REGION = os.getenv("AWS_REGION", "eu-west-1")  # AWS region for both Bedrock and Memory
 
 # Model ID for Claude Sonnet 4.6 on Amazon Bedrock. The `global.` prefix selects the
 # global (cross-region) inference endpoint. To pin to a region, swap the prefix

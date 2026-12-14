@@ -231,7 +231,7 @@ def main():
     parser.add_argument(
         "--container-uri",
         required=True,
-        help="Container URI (e.g., account-id.dkr.ecr.us-west-2.amazonaws.com/my-agent:latest)",
+        help="Container URI (e.g., account-id.dkr.ecr.eu-west-1.amazonaws.com/my-agent:latest)",
     )
     parser.add_argument(
         "--role-arn", required=True, help="IAM role ARN for the agent runtime"

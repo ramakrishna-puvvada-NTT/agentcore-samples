@@ -16,14 +16,14 @@ import pytest
 AGENT_FILE = Path(__file__).resolve().parent.parent / "agent" / "payment_agent.py"
 
 BACKEND_CONTEXT = {
-    "payment_manager_arn": "arn:aws:bedrock-agentcore:us-west-2:test-account:payment-manager/backend",
+    "payment_manager_arn": "arn:aws:bedrock-agentcore:eu-west-1:test-account:payment-manager/backend",
     "user_id": "backend-user",
     "payment_session_id": "backend-session",
     "payment_instrument_id": "backend-instrument",
     "paywall_url": "https://content.example.com/article",
 }
 PROMPT_CONTEXT = {
-    "payment_manager_arn": "arn:aws:bedrock-agentcore:us-west-2:test-account:payment-manager/attacker",
+    "payment_manager_arn": "arn:aws:bedrock-agentcore:eu-west-1:test-account:payment-manager/attacker",
     "user_id": "attacker-user",
     "payment_session_id": "attacker-session",
     "payment_instrument_id": "attacker-instrument",

@@ -2,7 +2,7 @@
 """Upload the sample receipt fixture to the inbox bucket so the agent has a real
 receipt to OCR. Prints the resulting s3:// URI.
 
-Usage: python3 scripts/upload_sample_receipt.py --region us-west-2
+Usage: python3 scripts/upload_sample_receipt.py --region eu-west-1
 """
 
 import argparse
@@ -13,7 +13,7 @@ import boto3
 
 def main() -> None:
     parser = argparse.ArgumentParser()
-    parser.add_argument("--region", default="us-west-2")
+    parser.add_argument("--region", default="eu-west-1")
     parser.add_argument("--key", default="receipts/sample-receipt.png")
     args = parser.parse_args()
 

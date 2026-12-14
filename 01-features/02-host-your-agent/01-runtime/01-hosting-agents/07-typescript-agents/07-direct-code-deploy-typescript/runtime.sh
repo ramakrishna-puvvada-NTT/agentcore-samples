@@ -1,7 +1,7 @@
 #!/usr/bin/env bash
 set -euo pipefail
 
-REGION="${AWS_REGION:-us-west-2}"
+REGION="${AWS_REGION:-eu-west-1}"
 ACCOUNT_ID=$(aws sts get-caller-identity --query Account --output text)
 BUCKET="${BUCKET:-bedrock-agentcore-code-${ACCOUNT_ID}-${REGION}}"
 PREFIX="typescript_deploy/deployment_package.zip"

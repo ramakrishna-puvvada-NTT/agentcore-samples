@@ -25,7 +25,7 @@ sys.path.insert(0, str(ROOT))
 from utils import agentcore_runtime as rt
 
 ACCOUNT = "111122223333"
-REGION = "us-west-2"
+REGION = "eu-west-1"
 ROLE_ID = "AROAEXAMPLE0123456789"
 NOW = datetime.datetime(2026, 1, 1, tzinfo=datetime.timezone.utc)  # noqa: UP017 (datetime.UTC needs Python 3.11)
 
@@ -114,7 +114,7 @@ def runtime_response(**override):
         "networkConfiguration": {"networkMode": "PUBLIC"},
         "status": "READY",
         "lifecycleConfiguration": {},
-        "workloadIdentityDetails": {"workloadIdentityArn": "arn:aws:bedrock-agentcore:us-west-2:111122223333:x"},
+        "workloadIdentityDetails": {"workloadIdentityArn": "arn:aws:bedrock-agentcore:eu-west-1:111122223333:x"},
     }
     response.update(override)
     return response
@@ -308,7 +308,7 @@ def test_runtime_request_shape_and_receipt(tmp_path, monkeypatch):
             "agentRuntimeVersion": "1",
             "createdAt": NOW,
             "status": "CREATING",
-            "workloadIdentityDetails": {"workloadIdentityArn": "arn:aws:bedrock-agentcore:us-west-2:111122223333:x"},
+            "workloadIdentityDetails": {"workloadIdentityArn": "arn:aws:bedrock-agentcore:eu-west-1:111122223333:x"},
         },
         expected,
     )
@@ -321,7 +321,7 @@ def test_runtime_request_shape_and_receipt(tmp_path, monkeypatch):
                 {
                     "name": "DEFAULT",
                     "id": "e1",
-                    "agentRuntimeEndpointArn": "arn:aws:bedrock-agentcore:us-west-2:111122223333:e",
+                    "agentRuntimeEndpointArn": "arn:aws:bedrock-agentcore:eu-west-1:111122223333:e",
                     "agentRuntimeArn": FULL["runtime_arn"],
                     "status": "READY",
                     "createdAt": NOW,
@@ -357,7 +357,7 @@ def stub_runtime_ready(control):
                 {
                     "name": "DEFAULT",
                     "id": "e1",
-                    "agentRuntimeEndpointArn": "arn:aws:bedrock-agentcore:us-west-2:111122223333:e",
+                    "agentRuntimeEndpointArn": "arn:aws:bedrock-agentcore:eu-west-1:111122223333:e",
                     "agentRuntimeArn": FULL["runtime_arn"],
                     "status": "READY",
                     "createdAt": NOW,
@@ -407,7 +407,7 @@ def test_runtime_create_is_retried_while_the_role_propagates(tmp_path, monkeypat
             "agentRuntimeVersion": "1",
             "createdAt": NOW,
             "status": "CREATING",
-            "workloadIdentityDetails": {"workloadIdentityArn": "arn:aws:bedrock-agentcore:us-west-2:111122223333:x"},
+            "workloadIdentityDetails": {"workloadIdentityArn": "arn:aws:bedrock-agentcore:eu-west-1:111122223333:x"},
         },
     )
     stub_runtime_ready(control)
@@ -989,7 +989,7 @@ def stub_deploy_calls(module, session, ssm, iam, s3, control, *, runtime_id_para
             "agentRuntimeVersion": "1",
             "createdAt": NOW,
             "status": "CREATING",
-            "workloadIdentityDetails": {"workloadIdentityArn": "arn:aws:bedrock-agentcore:us-west-2:111122223333:x"},
+            "workloadIdentityDetails": {"workloadIdentityArn": "arn:aws:bedrock-agentcore:eu-west-1:111122223333:x"},
         },
         create_params,
     )

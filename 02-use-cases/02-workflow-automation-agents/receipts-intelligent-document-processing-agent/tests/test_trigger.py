@@ -35,9 +35,9 @@ def test_user_id_from_empty_or_bare_key_is_default():
 
 
 def test_build_payload_shape():
-    p = trigger.build_payload("receipts-inbox-123-us-west-2", "receipts/alice/r.png")
+    p = trigger.build_payload("receipts-inbox-123-eu-west-1", "receipts/alice/r.png")
     assert p == {
-        "s3_uri": "s3://receipts-inbox-123-us-west-2/receipts/alice/r.png",
+        "s3_uri": "s3://receipts-inbox-123-eu-west-1/receipts/alice/r.png",
         "user_id": "alice",
     }
 

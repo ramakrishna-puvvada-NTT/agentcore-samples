@@ -20,7 +20,7 @@ Runtime invocation contract:
         "instrumentId":    "payment-instrument-…",
         "sessionId":       "payment-session-…",
         "paymentUserId":   "<CDP UUID | Privy DID>",
-        "region":          "us-west-2"          # optional, defaults to AWS_REGION
+        "region":          "eu-west-1"          # optional, defaults to AWS_REGION
     }
 
 Health endpoint:
@@ -79,7 +79,7 @@ logging.basicConfig(
 )
 logger = logging.getLogger("pay-for-api-agent")
 
-AWS_REGION = os.environ.get("AWS_REGION", "us-west-2")
+AWS_REGION = os.environ.get("AWS_REGION", "eu-west-1")
 # Claude Sonnet 4.5 cross-region inference profile (US).
 MODEL_ID = os.environ.get(
     "MODEL_ID",

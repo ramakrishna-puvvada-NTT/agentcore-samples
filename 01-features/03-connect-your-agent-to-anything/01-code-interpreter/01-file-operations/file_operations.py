@@ -37,7 +37,7 @@ from bedrock_agentcore.tools.code_interpreter_client import CodeInterpreter
 
 # ── Configuration ──────────────────────────────────────────────────────────────
 
-REGION = os.getenv("AWS_DEFAULT_REGION", "us-west-2")
+REGION = os.getenv("AWS_DEFAULT_REGION", "eu-west-1")
 SAMPLES_DIR = os.path.join(os.path.dirname(__file__), "samples")
 
 

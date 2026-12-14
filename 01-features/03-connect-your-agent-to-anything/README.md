@@ -35,7 +35,7 @@ The samples use two integration patterns:
 ```python
 from bedrock_agentcore.tools.code_interpreter_client import code_session
 
-with code_session("us-west-2") as client:
+with code_session("eu-west-1") as client:
     result = client.invoke(
         "executeCode",
         {
@@ -55,7 +55,7 @@ with code_session("us-west-2") as client:
 ```python
 from bedrock_agentcore.tools.browser_client import browser_session
 
-with browser_session("us-west-2") as client:
+with browser_session("eu-west-1") as client:
     ws_url, headers = client.generate_ws_headers()
     # Pass ws_url and headers to Nova Act, Browser-Use, Playwright, or Strands.
 ```

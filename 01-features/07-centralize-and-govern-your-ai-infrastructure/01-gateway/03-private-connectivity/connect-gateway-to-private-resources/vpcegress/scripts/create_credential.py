@@ -5,7 +5,7 @@ Usage:
     python scripts/create_credential.py \
       --name my-oauth-credential \
       --type oauth \
-      --discovery-url https://cognito-idp.us-west-2.amazonaws.com/us-west-2_xxx/.well-known/openid-configuration \
+      --discovery-url https://cognito-idp.eu-west-1.amazonaws.com/eu-west-1_xxx/.well-known/openid-configuration \
       --client-id xxx \
       --client-secret xxx
 

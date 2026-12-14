@@ -62,7 +62,7 @@ in CloudWatch (one-time, per account) to view agent traces in X-Ray.
 
 ```python
 import boto3
-xray = boto3.client("xray", region_name="us-west-2")
+xray = boto3.client("xray", region_name="eu-west-1")
 rules = xray.get_indexing_rules()
 sampling = rules["IndexingRules"][0]["Rule"]["Probabilistic"]["DesiredSamplingPercentage"]
 print(f"Transaction Search sampling: {sampling}%")

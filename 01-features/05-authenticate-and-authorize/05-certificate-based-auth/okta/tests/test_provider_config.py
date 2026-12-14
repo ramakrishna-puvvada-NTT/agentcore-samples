@@ -43,7 +43,7 @@ class M2MProviderConfigTests(unittest.TestCase):
         cls.config = cls.mod.build_provider_config(
             discovery_url="https://example.okta.com/oauth2/default/.well-known/openid-configuration",
             client_id="0oatest-client",
-            kms_key_arn="arn:aws:kms:us-west-2:111122223333:key/abc-123",
+            kms_key_arn="arn:aws:kms:eu-west-1:111122223333:key/abc-123",
             kid="testkid1234567890",
         )
         cls.inner = cls.config["customOauth2ProviderConfig"]
@@ -61,7 +61,7 @@ class M2MProviderConfigTests(unittest.TestCase):
         pk = self.inner["privateKeyJwtConfig"]
         self.assertEqual(
             pk["privateKeySource"]["kmsKeySource"]["kmsKeyArn"],
-            "arn:aws:kms:us-west-2:111122223333:key/abc-123",
+            "arn:aws:kms:eu-west-1:111122223333:key/abc-123",
         )
         self.assertEqual(pk["signingAlgorithm"], "RS256")
 
@@ -82,7 +82,7 @@ class OBOProviderConfigTests(unittest.TestCase):
         cls.config = cls.mod.build_provider_config(
             discovery_url="https://example.okta.com/oauth2/default/.well-known/openid-configuration",
             client_id="0oatest-client",
-            kms_key_arn="arn:aws:kms:us-west-2:111122223333:key/abc-123",
+            kms_key_arn="arn:aws:kms:eu-west-1:111122223333:key/abc-123",
             kid="testkid1234567890",
         )
         cls.inner = cls.config["customOauth2ProviderConfig"]

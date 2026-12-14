@@ -57,7 +57,7 @@ Prerequisites
 Usage:
     # Mount an existing S3 Files access point at /mnt/data and run the demo
     python s3_filesystem.py \\
-        --access-point-arn arn:aws:s3files:us-west-2:111122223333:file-system/fs-abc/access-point/fsap-def \\
+        --access-point-arn arn:aws:s3files:eu-west-1:111122223333:file-system/fs-abc/access-point/fsap-def \\
         --subnet-ids subnet-0abc1234 \\
         --security-group-ids sg-0def5678
 

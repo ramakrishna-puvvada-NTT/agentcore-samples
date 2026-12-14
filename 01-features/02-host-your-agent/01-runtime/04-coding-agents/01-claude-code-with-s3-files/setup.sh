@@ -1,7 +1,7 @@
 #!/usr/bin/env bash
 set -euo pipefail
 
-REGION="${1:-us-west-2}"
+REGION="${1:-eu-west-1}"
 STACK_NAME="agentcore-claude-code-demo"
 
 ACCOUNT_ID=$(aws sts get-caller-identity --query Account --output text)

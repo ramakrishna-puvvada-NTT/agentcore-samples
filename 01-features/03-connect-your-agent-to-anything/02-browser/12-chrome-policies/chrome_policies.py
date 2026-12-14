@@ -469,7 +469,7 @@ def cleanup(
 
 def parse_args():
     parser = argparse.ArgumentParser(description="AgentCore Browser Chrome enterprise policies and custom root CA demo")
-    parser.add_argument("--region", default=boto3.Session().region_name or "us-west-2")
+    parser.add_argument("--region", default=boto3.Session().region_name or "eu-west-1")
     parser.add_argument("--skip-cleanup", action="store_true")
     parser.add_argument("--skip-root-ca", action="store_true", help="Skip Part 2 (root CA demo)")
     return parser.parse_args()

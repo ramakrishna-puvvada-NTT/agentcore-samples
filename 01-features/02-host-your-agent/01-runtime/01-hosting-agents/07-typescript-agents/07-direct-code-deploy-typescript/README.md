@@ -17,7 +17,7 @@ aws configure
 # Or set environment variables:
 # export AWS_ACCESS_KEY_ID=<your-key>
 # export AWS_SECRET_ACCESS_KEY=<your-secret>
-# export AWS_DEFAULT_REGION=us-west-2
+# export AWS_DEFAULT_REGION=eu-west-1
 ```
 
 Verify your credentials:
@@ -106,7 +106,7 @@ Example output:
 
 ```json
 {
-  "agentRuntimeArn": "arn:aws:bedrock-agentcore:us-west-2:123456789012:runtime/my_typescript_agent-XXXXXXX",
+  "agentRuntimeArn": "arn:aws:bedrock-agentcore:eu-west-1:123456789012:runtime/my_typescript_agent-XXXXXXX",
   "agentRuntimeId": "my_typescript_agent-XXXXXXX",
   "status": "CREATING"
 }
@@ -115,7 +115,7 @@ Example output:
 Export your agent ARN to be referenced in next examples:
 
 ```bash
-export AGENT_ARN="arn:aws:bedrock-agentcore:us-west-2:123456789012:runtime/my_typescript_agent-XXXXXXX"
+export AGENT_ARN="arn:aws:bedrock-agentcore:eu-west-1:123456789012:runtime/my_typescript_agent-XXXXXXX"
 export AGENT_ID="my_typescript_agent-XXXXXXX"
 ```
 

@@ -7,7 +7,7 @@ AgentCore resources are declared in `agentcore/agentcore.json`; supplementary AW
 | Parameter | How to set | Default | Notes |
 |-----------|------------|---------|-------|
 | `SENDER_EMAIL` | `export SENDER_EMAIL=...` before deploy | `noreply@example.com` | SES verified sender for notifications. `infra-construct.ts` reads `process.env.SENDER_EMAIL` at synth. Must be SES-verified or emails are logged as drafts, not sent. |
-| Region | `./deploy.sh <region>` | `us-west-2` | Sets `AWS_REGION`/`CDK_DEFAULT_REGION`. |
+| Region | `./deploy.sh <region>` | `eu-west-1` | Sets `AWS_REGION`/`CDK_DEFAULT_REGION`. |
 | Model | `AGENT_MODEL_ID` runtime env | `global.anthropic.claude-sonnet-4-6` | Primary model for Claims Processor (Phase 1) and Executor (Phase 3). |
 | Fast model | `FAST_MODEL_ID` runtime env | `us.anthropic.claude-haiku-4-5-20251001-v1:0` | Fast/cheap model for the Validation Agent (Phase 2). Classification task — no tool use needed. |
 | Auto-approve threshold | `AUTO_APPROVE_THRESHOLD` runtime env | `80` | Confidence score (0-100) at or above which claims are auto-approved. |
@@ -29,7 +29,7 @@ Injected into the Container runtime by CDK. All are set automatically on deploy.
 
 | Variable | Source | Example Value |
 |----------|--------|---------------|
-| `AGENTCORE_GATEWAY_URL` | CDK `gateway.gateway_url` | `https://xxx.gateway.bedrock-agentcore.us-west-2.amazonaws.com/mcp` |
+| `AGENTCORE_GATEWAY_URL` | CDK `gateway.gateway_url` | `https://xxx.gateway.bedrock-agentcore.eu-west-1.amazonaws.com/mcp` |
 | `AGENTCORE_GATEWAY_CREDENTIAL_PROVIDER` | CDK hardcoded | `cognito-gateway-m2m` |
 | `AGENTCORE_GATEWAY_OAUTH_SCOPES` | CDK hardcoded | `agentcore/invoke` |
 | `AGENT_MODEL_ID` | `agentcore.json` envVars | `global.anthropic.claude-sonnet-4-6` |
@@ -238,7 +238,7 @@ The notification Lambda uses SES to send emails. SES is in sandbox mode by defau
 In sandbox mode, SES can only send to verified email addresses. To verify an address:
 
 ```bash
-aws ses verify-email-identity --email-address your@email.com --region us-west-2
+aws ses verify-email-identity --email-address your@email.com --region eu-west-1
 ```
 
 Click the verification link in the email. Then redeploy with the verified sender:
@@ -330,7 +330,7 @@ This is a cross-region inference profile that automatically routes to the neares
 2. Enable **Claude Sonnet** (Anthropic)
 3. Click **Save changes**
 
-Available in: us-east-1, us-west-2, eu-west-1, ap-northeast-1 (check console for current list).
+Available in: us-east-1, eu-west-1, eu-west-1, ap-northeast-1 (check console for current list).
 
 ### IAM Permissions
 

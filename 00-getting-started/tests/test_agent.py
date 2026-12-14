@@ -104,10 +104,10 @@ def test_explicit_region_and_only_read_only_tools(monkeypatch):
         options.append(kwargs)
         return ScriptedModel()
 
-    monkeypatch.setenv("AWS_REGION", "us-west-2")
+    monkeypatch.setenv("AWS_REGION", "eu-west-1")
     monkeypatch.setattr(main, "BedrockModel", build)
     agent = main.create_agent()
-    assert options[0]["region_name"] == "us-west-2"
+    assert options[0]["region_name"] == "eu-west-1"
     assert set(agent.tool_names) == {"get_product_info", "get_return_policy"}
 
 

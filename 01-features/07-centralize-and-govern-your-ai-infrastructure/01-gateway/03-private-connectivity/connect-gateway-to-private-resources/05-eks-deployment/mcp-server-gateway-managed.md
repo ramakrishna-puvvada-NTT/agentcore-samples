@@ -21,7 +21,7 @@ The MCP servers are reachable via a **private domain** in a Route 53 private hos
 ### Step 1: Configure domain and certificate — from project root
 
 ```bash
-export CERT_ARN="arn:aws:acm:us-west-2:123456789012:certificate/your-cert-id"
+export CERT_ARN="arn:aws:acm:eu-west-1:123456789012:certificate/your-cert-id"
 export DOMAIN="mcp.eks.yourcompany.com"
 export ACCOUNT_A_ID=$(aws sts get-caller-identity --query Account --output text)
 ```

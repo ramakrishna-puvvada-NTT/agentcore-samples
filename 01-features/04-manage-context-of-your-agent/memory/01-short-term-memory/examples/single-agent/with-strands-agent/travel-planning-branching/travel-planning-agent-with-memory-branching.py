@@ -73,7 +73,7 @@ from strands.hooks import (
 
 import os
 
-region = os.getenv("AWS_REGION", "us-west-2")
+region = os.getenv("AWS_REGION", "eu-west-1")
 MODEL_ID = "global.anthropic.claude-haiku-4-5-20251001-v1:0"
 
 logging.basicConfig(
@@ -172,7 +172,7 @@ from bedrock_agentcore.memory import MemorySessionManager  # noqa: E402
 
 
 class ShortTermMemoryHook(HookProvider):
-    def __init__(self, memory_id: str, region_name: str = "us-west-2", branch_name: str = "main"):
+    def __init__(self, memory_id: str, region_name: str = "eu-west-1", branch_name: str = "main"):
         """Initialize the hook with a MemorySessionManager.
 
         Args:

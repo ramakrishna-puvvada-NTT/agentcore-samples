@@ -207,7 +207,7 @@ def upsert_env_value(env_path: Path, key: str, value: str) -> None:
 def main() -> None:
     real_world_root = Path(__file__).resolve().parent.parent
     load_dotenv(real_world_root / ".env")
-    region = os.environ.get("AWS_REGION", "us-west-2")
+    region = os.environ.get("AWS_REGION", "eu-west-1")
 
     tenant_id = must_env("TENANT_ID")
     gateway_client_id = must_env("GATEWAY_CLIENT_ID")

@@ -122,7 +122,7 @@ logging.basicConfig(level=logging.INFO, format="%(asctime)s - %(levelname)s - %(
 logger = logging.getLogger("llamaindex-custom-memory-block")
 
 # ---- Configuration --------------------------------------------------------------
-REGION = os.getenv("AWS_REGION", "us-west-2")
+REGION = os.getenv("AWS_REGION", "eu-west-1")
 MODEL_ID = "global.anthropic.claude-sonnet-4-6"
 
 MEMORY_NAME = "LlamaIndexCustomMemoryBlock"
@@ -215,7 +215,7 @@ class SelfManagedMemoryBlock(BaseMemoryBlock[str]):
     actor_id: str = Field(description="WHO the profile belongs to.")
     session_id: str = Field(description="Session events are grouped under.")
     namespace: str = Field(description="Fully-resolved namespace for BOTH read and write.")
-    region: str = Field(default="us-west-2", description="AWS region for AgentCore.")
+    region: str = Field(default="eu-west-1", description="AWS region for AgentCore.")
     retrieval_top_k: int = Field(default=8, description="Candidates to fetch before score-filtering.")
     min_score: float = Field(default=0.3, description="Drop retrieved records below this relevance score.")
 

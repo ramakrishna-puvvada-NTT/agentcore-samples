@@ -97,7 +97,7 @@ agent-infra/endpoint.py          boto3: list, create, update, and delete runtime
 ## Quick start
 
 ```bash
-export AWS_REGION=us-west-2
+export AWS_REGION=eu-west-1
 ./deploy.sh up          # sample agent, then pool, then fill
 ./deploy.sh status
 ./deploy.sh test        # --mode suite: pool, cold, mixed, side by side
@@ -149,7 +149,7 @@ agents` lists every registered pool.
 Skip `agent` entirely and register any existing V2 runtime(s) instead:
 
 ```bash
-./deploy.sh register --arn arn:aws:bedrock-agentcore:us-west-2:123456789012:runtime/my-agent-XXXX \
+./deploy.sh register --arn arn:aws:bedrock-agentcore:eu-west-1:123456789012:runtime/my-agent-XXXX \
   --endpoint DEFAULT --min-pool-size 10
 ```
 

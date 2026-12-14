@@ -607,7 +607,7 @@ Resources:
 
 
                   BROWSER_ID = os.getenv('BROWSER_ID', None)
-                  AWS_REGION = os.getenv('AWS_REGION','us-west-2')
+                  AWS_REGION = os.getenv('AWS_REGION','eu-west-1')
                   boto_session = Session(region_name=AWS_REGION)
                   region = boto_session.region_name
                   app = BedrockAgentCoreApp()

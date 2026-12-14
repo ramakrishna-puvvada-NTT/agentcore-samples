@@ -31,7 +31,7 @@ CONFIG_FILE = "runtime_config.json"
 session = boto3.Session()
 REGION = session.region_name
 if not REGION:
-    sys.exit("Set AWS_REGION (for example, export AWS_REGION=us-west-2). AgentCore Runtime is regional.")
+    sys.exit("Set AWS_REGION (for example, export AWS_REGION=eu-west-1). AgentCore Runtime is regional.")
 ACCOUNT = session.client("sts").get_caller_identity()["Account"]
 BUCKET = f"agentcore-code-{ACCOUNT}-{REGION}"
 control = session.client("bedrock-agentcore-control")

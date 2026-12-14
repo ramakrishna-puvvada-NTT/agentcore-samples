@@ -32,7 +32,7 @@ import time
 import boto3
 import pytest
 
-REGION = os.environ.get("AWS_REGION", "us-west-2")
+REGION = os.environ.get("AWS_REGION", "eu-west-1")
 STACK = os.environ.get("RECEIPTS_STACK", "AgentCore-ReceiptsAgent-dev")
 ALARM = "ReceiptsAgent-LadderStepDowns"
 CONTROLLER_FN = "ReceiptsAgent-Controller"

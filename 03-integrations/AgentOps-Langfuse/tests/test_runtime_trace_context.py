@@ -26,7 +26,7 @@ class TraceContextTests(unittest.TestCase):
         env = {
             "AWS_ACCESS_KEY_ID": "offline",
             "AWS_SECRET_ACCESS_KEY": "offline",
-            "AWS_DEFAULT_REGION": "us-west-2",
+            "AWS_DEFAULT_REGION": "eu-west-1",
             "AWS_EC2_METADATA_DISABLED": "true",
             "AWS_SHARED_CREDENTIALS_FILE": "/dev/null",
             "AWS_CONFIG_FILE": "/dev/null",

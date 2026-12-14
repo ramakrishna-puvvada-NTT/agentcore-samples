@@ -36,7 +36,7 @@ def required_env(monkeypatch) -> None:
         "SERVICE_APP_CLIENT_SECRET": "service-secret",
         "UPSTREAM_SCOPE": "openid",
         "DOWNSTREAM_SCOPE": "oboe2e.apiC.read",
-        "AWS_REGION": "us-west-2",
+        "AWS_REGION": "eu-west-1",
         "WORKLOAD_NAME": "obo-usecase1-okta",
         "CLIENT_PROVIDER_NAME": "obo-uc1-okta-client",
         "ACTOR_PROVIDER_NAME": "obo-uc1-okta-actor",

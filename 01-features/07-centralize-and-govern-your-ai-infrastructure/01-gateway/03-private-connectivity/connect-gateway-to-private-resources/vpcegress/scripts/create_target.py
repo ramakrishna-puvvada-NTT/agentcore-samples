@@ -16,7 +16,7 @@ Usage:
     python scripts/create_target.py \
       --name my-mcp-target \
       --endpoint https://my-internal-service.private.example.com/mcp \
-      --resource-gateway-arn arn:aws:vpc-lattice:us-west-2:123456789012:resourcegateway/rgw-xxx
+      --resource-gateway-arn arn:aws:vpc-lattice:eu-west-1:123456789012:resourcegateway/rgw-xxx
 
     # With credential provider (OAuth outbound auth)
     python scripts/create_target.py \
@@ -30,7 +30,7 @@ Usage:
     # Lambda target with VPC egress
     python scripts/create_target.py \
       --name my-lambda-target \
-      --lambda-arn arn:aws:lambda:us-west-2:123456789012:function:my-func \
+      --lambda-arn arn:aws:lambda:eu-west-1:123456789012:function:my-func \
       --tool-schema-file tool-schemas/my-tools.json \
       --vpc-id vpc-xxx \
       --subnet-ids subnet-aaa,subnet-bbb \

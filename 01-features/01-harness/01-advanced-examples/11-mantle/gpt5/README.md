@@ -61,7 +61,7 @@ The harness is auto-instrumented exactly like any other — no ADOT setup, no `O
 
 - **AgentCore CLI 1.3.0 or later (1.x):** `npm install -g @aws/agentcore@^1.3.0`
 - **AWS CLI v2** with credentials for a harness preview region
-  (`us-east-1`, `us-west-2`, `ap-southeast-2`, `eu-central-1`).
+  (`us-east-1`, `eu-west-1`, `ap-southeast-2`, `eu-central-1`).
 - Amazon Bedrock access to `openai.gpt-5.4` in that region (enable it under Bedrock model access).
 - **CloudWatch Transaction Search enabled once per account** (the script checks and prints the
   enable commands if missing). See

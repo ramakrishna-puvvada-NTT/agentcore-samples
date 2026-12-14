@@ -128,7 +128,7 @@ def main() -> None:
 
     real_world_root = Path(__file__).resolve().parent.parent
     load_dotenv(real_world_root / ".env")
-    region = os.environ.get("AWS_REGION", "us-west-2")
+    region = os.environ.get("AWS_REGION", "eu-west-1")
     workload_name = must_env("AGENT_WORKLOAD_NAME")
     agent_provider = must_env("AGENT_OBO_PROVIDER_NAME")
     gateway_provider = must_env("GATEWAY_OBO_PROVIDER_NAME")

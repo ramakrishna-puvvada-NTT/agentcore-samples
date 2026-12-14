@@ -10,7 +10,7 @@ class AgentConfig:
     """Configuration settings for the agent."""
 
     # AWS Configuration
-    region: str = os.environ.get("AWS_REGION", "us-west-2")
+    region: str = os.environ.get("AWS_REGION", "eu-west-1")
 
     llm_model_id: str = "global.anthropic.claude-haiku-4-5-20251001-v1:0"
 

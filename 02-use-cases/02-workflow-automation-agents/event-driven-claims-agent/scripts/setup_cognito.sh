@@ -16,7 +16,7 @@ set -euo pipefail
 
 SCRIPT_DIR="$(cd "$(dirname "$0")" && pwd)"
 PROJECT_DIR="$(dirname "$SCRIPT_DIR")"
-REGION="${1:-${AWS_REGION:-us-west-2}}"
+REGION="${1:-${AWS_REGION:-eu-west-1}}"
 STATE_FILE="$PROJECT_DIR/.cognito-state.json"
 
 ACCOUNT_ID=$(aws sts get-caller-identity --query Account --output text --region "$REGION")

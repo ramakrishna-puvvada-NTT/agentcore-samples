@@ -20,7 +20,7 @@ This is the standard enterprise pattern for cross-account connectivity: the reso
 
 ## Prerequisites
 
-- Completed [Lab 0](../00-prerequisites/00-vpc-gateway-setup.md) (VPC us-west-2 + AgentCore Gateway deployed)
+- Completed [Lab 0](../00-prerequisites/00-vpc-gateway-setup.md) (VPC eu-west-1 + AgentCore Gateway deployed)
 - **Account B configured**: In Lab 0, complete Step 8 (Account B credentials, bootstrap, VPC deployment)
 - `GATEWAY_ID` and `GATEWAY_URL` exported (from the [vpcegress setup](../vpcegress/README.md))
 - `ACCOUNT_B_PROFILE` and `ACCOUNT_B_ID` exported
@@ -47,7 +47,7 @@ export CROSS_VPCE_ID=$(python3 -c "import json; print(json.load(open('cross-acco
 export CROSS_VPCE_SG_ID=$(python3 -c "import json; print(json.load(open('cross-account-outputs.json'))['CrossAccountApigw']['VpceSgId'])")
 export CROSS_API_KEY_ID=$(python3 -c "import json; print(json.load(open('cross-account-outputs.json'))['CrossAccountApigw']['ApiKeyId'])")
 
-export CROSS_API_VPCE_DNS="${CROSS_API_ID}-${CROSS_VPCE_ID}.execute-api.us-west-2.amazonaws.com"
+export CROSS_API_VPCE_DNS="${CROSS_API_ID}-${CROSS_VPCE_ID}.execute-api.eu-west-1.amazonaws.com"
 export API_KEY_VALUE=$(aws apigateway get-api-key --api-key $CROSS_API_KEY_ID --include-value --profile $ACCOUNT_B_PROFILE --query 'value' --output text)
 
 echo "API-VPCE DNS: $CROSS_API_VPCE_DNS"

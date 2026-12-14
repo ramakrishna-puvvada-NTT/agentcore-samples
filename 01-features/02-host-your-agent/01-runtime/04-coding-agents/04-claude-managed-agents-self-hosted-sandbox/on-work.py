@@ -38,7 +38,7 @@ def main() -> int:
         return 2
 
     runtime_arn = os.environ["AGENTCORE_RUNTIME_ARN"]
-    region = os.environ.get("AGENTCORE_REGION", "us-west-2")
+    region = os.environ.get("AGENTCORE_REGION", "eu-west-1")
 
     payload = {
         "session_id": os.environ["ANTHROPIC_SESSION_ID"],

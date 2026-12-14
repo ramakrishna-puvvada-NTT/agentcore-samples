@@ -17,7 +17,7 @@ Prerequisites:
     - boto3 >= 1.42.87
     - requests library (pip install requests)
     - AWS credentials configured with agent-registry permissions
-    - AWS_DEFAULT_REGION set (default: us-west-2)
+    - AWS_DEFAULT_REGION set (default: eu-west-1)
 """
 
 import json
@@ -30,7 +30,7 @@ from boto3.session import Session
 
 # ── Configuration ─────────────────────────────────────────────────────────────
 boto_session = Session()
-AWS_REGION = os.environ.get("AWS_DEFAULT_REGION", boto_session.region_name or "us-west-2")
+AWS_REGION = os.environ.get("AWS_DEFAULT_REGION", boto_session.region_name or "eu-west-1")
 
 registry_client = boto_session.client("agent-registry-control", region_name=AWS_REGION)
 

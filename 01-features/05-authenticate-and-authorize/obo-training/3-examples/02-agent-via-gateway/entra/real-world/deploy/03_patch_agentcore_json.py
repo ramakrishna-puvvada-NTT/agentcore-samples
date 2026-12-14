@@ -45,7 +45,7 @@ def main() -> None:
     real_world_root = deploy_dir.parent
     load_dotenv(real_world_root / ".env")
 
-    region = os.environ.get("AWS_REGION", "us-west-2")
+    region = os.environ.get("AWS_REGION", "eu-west-1")
     tenant_id = must_env("TENANT_ID")
     agent_client_id = must_env("AGENT_CLIENT_ID")
     agent_runtime_name = must_env("AGENT_RUNTIME_NAME")

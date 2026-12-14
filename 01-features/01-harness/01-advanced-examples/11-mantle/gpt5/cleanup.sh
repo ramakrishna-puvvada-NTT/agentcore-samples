@@ -13,7 +13,7 @@
 #
 # Usage:
 #   ./cleanup.sh
-#   AWS_REGION=us-west-2 ./cleanup.sh
+#   AWS_REGION=eu-west-1 ./cleanup.sh
 
 set -euo pipefail
 

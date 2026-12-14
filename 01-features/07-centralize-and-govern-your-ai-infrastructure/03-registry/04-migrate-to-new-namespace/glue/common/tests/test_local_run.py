@@ -29,7 +29,7 @@ from test_jobs_end_to_end import FakePreviewClient, FakeTargetClient, preview_re
 
 RUN_ID = "run-local-0001"
 SOURCE = {"accountId": "111122223333", "region": "us-east-1", "registryId": "reg-preview"}
-TARGET = {"accountId": "111122223333", "region": "us-west-2", "registryId": "reg-new"}
+TARGET = {"accountId": "111122223333", "region": "eu-west-1", "registryId": "reg-new"}
 
 
 class _NoAws:
@@ -75,7 +75,7 @@ class LocalRunNeedsNoAwsInfrastructure(unittest.TestCase):
     def _config_file(self, *, dry_run: bool) -> str:
         """Write the deployment-shaped config a user already keeps, with no adapter section."""
         document = {
-            "engine": {"account": "111122223333", "region": "us-west-2"},
+            "engine": {"account": "111122223333", "region": "eu-west-1"},
             "runtime": {
                 "load": {
                     "loadMode": "FULL",

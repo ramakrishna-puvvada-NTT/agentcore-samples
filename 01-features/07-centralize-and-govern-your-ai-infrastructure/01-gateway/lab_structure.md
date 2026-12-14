@@ -275,7 +275,7 @@ Each tutorial must work independently of every other tutorial:
 
 #### Prerequisites and infrastructure
 
-1. Use CloudFormation to deploy prerequisites (Lambda functions, API Gateway APIs, etc.). Templates live in `gatewaylabproject/cloudformation/<tutorial>/` with Launch Stack banners (us-east-1, us-west-2) in each README. If CDK or Terraform already exists for a resource, use that instead.
+1. Use CloudFormation to deploy prerequisites (Lambda functions, API Gateway APIs, etc.). Templates live in `gatewaylabproject/cloudformation/<tutorial>/` with Launch Stack banners (us-east-1, eu-west-1) in each README. If CDK or Terraform already exists for a resource, use that instead.
 2. Amazon Cognito is deployed once from [00-optional-setup/](00-optional-setup/) and shared across all tutorials. `00-optional-setup/README.md` must include a cleanup section.
 
 #### Code blocks

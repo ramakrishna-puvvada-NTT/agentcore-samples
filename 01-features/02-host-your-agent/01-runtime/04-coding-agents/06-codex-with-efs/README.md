@@ -74,7 +74,7 @@ uv pip install boto3 awscli --force-reinstall --no-cache-dir
 Run the setup script to deploy the CloudFormation stack (VPC, subnets, NAT Gateway, Security Group, EFS), build the arm64 Docker image, and push it to ECR.
 
 ```bash
-./setup.sh us-west-2
+./setup.sh eu-west-1
 ```
 
 All outputs are saved to `envvars.config` and used automatically by the next steps.
@@ -207,7 +207,7 @@ Four details matter:
 
 Because the `amazon-bedrock` provider only reaches the `bedrock-mantle` endpoint, `CODEX_MODEL` must be a **GPT-5.6** model. Other Bedrock model IDs — including `openai.gpt-oss-120b-1:0`, which does appear in `bedrock:ListFoundationModels` — are served by `bedrock-runtime` and return `404 ... does not exist` through Codex.
 
-| `CODEX_MODEL` | `us-east-2` | `us-west-2` |
+| `CODEX_MODEL` | `us-east-2` | `eu-west-1` |
 | --- | --- | --- |
 | `openai.gpt-5.6-terra` (default) | yes | yes |
 | `openai.gpt-5.6-luna` | yes | yes |

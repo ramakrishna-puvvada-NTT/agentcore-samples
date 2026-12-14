@@ -3,7 +3,7 @@
   "provider": {
     "amazon-bedrock": {
       "options": {
-        "region": "us-west-2"
+        "region": "eu-west-1"
       }
     }
   },

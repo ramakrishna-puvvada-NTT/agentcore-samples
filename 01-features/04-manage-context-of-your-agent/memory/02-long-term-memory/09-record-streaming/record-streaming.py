@@ -15,7 +15,7 @@ memory is kept so you can inspect it; the script prints the memoryId.
 
 Prerequisites:
     pip install boto3 bedrock-agentcore
-    export AWS_REGION=us-west-2   # use any AgentCore-supported region
+    export AWS_REGION=eu-west-1   # use any AgentCore-supported region
 """
 
 import base64
@@ -25,7 +25,7 @@ import sys
 import time
 import uuid
 
-REGION = os.getenv("AWS_REGION", "us-west-2")
+REGION = os.getenv("AWS_REGION", "eu-west-1")
 ACTOR_ID = "demo-user"
 
 

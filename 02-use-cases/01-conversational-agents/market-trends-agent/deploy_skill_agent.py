@@ -1,7 +1,7 @@
 """Deploy the native AgentSkills Market Trends runtime.
 
 Usage:
-    uv run python deploy_skill_agent.py --region us-west-2
+    uv run python deploy_skill_agent.py --region eu-west-1
 """
 
 from __future__ import annotations

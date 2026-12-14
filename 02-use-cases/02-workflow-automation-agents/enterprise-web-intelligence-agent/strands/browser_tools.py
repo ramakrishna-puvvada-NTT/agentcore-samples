@@ -594,7 +594,7 @@ class BrowserTools:
 
             bedrock_client = boto3.client(
                 "bedrock-runtime",
-                region_name=self.llm._client.meta.region_name if hasattr(self.llm, "_client") else "us-west-2",
+                region_name=self.llm._client.meta.region_name if hasattr(self.llm, "_client") else "eu-west-1",
             )
 
             extraction_prompt = f"""
@@ -677,7 +677,7 @@ class BrowserTools:
 
             bedrock_client = boto3.client(
                 "bedrock-runtime",
-                region_name=self.llm._client.meta.region_name if hasattr(self.llm, "_client") else "us-west-2",
+                region_name=self.llm._client.meta.region_name if hasattr(self.llm, "_client") else "eu-west-1",
             )
 
             extraction_prompt = f"""

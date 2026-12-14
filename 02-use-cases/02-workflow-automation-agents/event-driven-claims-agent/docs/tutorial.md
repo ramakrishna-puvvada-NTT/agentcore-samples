@@ -11,7 +11,7 @@ This guide walks you through modifying the Claims Agent sample step by step. Eac
 Before changing anything, trace how a single claim moves through the system. Run this command and watch the output:
 
 ```bash
-python3 scripts/test_invoke.py --region us-west-2 \
+python3 scripts/test_invoke.py --region eu-west-1 \
   --prompt 'I need to file a claim under policy POL-12345. Storm damage to my vehicle. $7,500 in repairs.'
 ```
 
@@ -57,7 +57,7 @@ The simplest modification — change when claims are auto-approved vs. sent to h
 
 4. Test — with the stricter threshold, borderline claims route to human review:
    ```bash
-   python3 scripts/test_invoke.py --region us-west-2 \
+   python3 scripts/test_invoke.py --region eu-west-1 \
      --prompt 'Policy POL-12345. Minor scratch on bumper. $500 repair.'
    ```
 
@@ -115,7 +115,7 @@ Cedar policies enforce rules at the Gateway level — the agent cannot bypass th
 The existing `BlockExcessiveClaims` policy blocks claims ≥$100k. Let's see it in action and trace what happens:
 
 ```bash
-python3 scripts/test_invoke.py --region us-west-2 \
+python3 scripts/test_invoke.py --region eu-west-1 \
   --prompt 'File a claim for POL-67890. Major house fire. $150,000 damage.'
 ```
 
@@ -337,7 +337,7 @@ You don't need to redeploy for every code change. Here's how to iterate locally:
 
 1. Deploy the stack first (so Gateway, Lambda, Cognito, and DynamoDB exist):
    ```bash
-   ./deploy.sh us-west-2
+   ./deploy.sh eu-west-1
    ```
 
 2. Get connection details from the deployed stack:
@@ -345,7 +345,7 @@ You don't need to redeploy for every code change. Here's how to iterate locally:
    aws cloudformation describe-stacks \
      --stack-name AgentCore-ClaimsAgent-dev \
      --query 'Stacks[0].Outputs' \
-     --region us-west-2 \
+     --region eu-west-1 \
      --output table
    ```
 

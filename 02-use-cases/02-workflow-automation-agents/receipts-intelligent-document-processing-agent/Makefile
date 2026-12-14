@@ -1,4 +1,4 @@
-REGION ?= us-west-2
+REGION ?= eu-west-1
 
 .PHONY: preflight lint format scan unit synth e2e test-user user-demo clean help
 
